@@ -207,11 +207,15 @@ for side,c in centers.items():
     lo=np.interp(x,arr[:,0],arr[:,1]);hi=np.interp(x,arr[:,0],arr[:,2])
     width=hi-lo;xm=(x-xx0)/max(xx1-xx0,1e-9)
     lateral=bump(xm,0,.22)*(1-bump(xm,.78,1))
-    upper=np.exp(-.5*((z-hi)/.0035)**2)*(z>(lo+hi)/2)
-    lower=np.exp(-.5*((z-lo)/.0035)**2)*(z<=(lo+hi)/2)
+    # Smooth signed transition across aperture midpoint; avoid discontinuous opposite offsets.
+    mid=(lo+hi)/2
+    blend=bump(z,mid-.0015,mid+.0015)
+    upper=np.exp(-.5*((z-hi)/.0035)**2)*blend
+    lower=np.exp(-.5*((z-lo)/.0035)**2)*(1-blend)
     field=np.zeros_like(v);field[:,2]=lateral*np.minimum(width*.18,.0012)*(lower-upper)
-    field[np.abs(z-c[2])>.014]=0
-    fields["lid_narrow_neg" if side<0 else "lid_narrow_pos"]=front_mask(field)
+    field*= (1-bump(np.abs(z-c[2]),.011,.014))[:,None]
+    # Conservative half-amplitude trial after H06-C endpoint normal flips; not a full blink.
+    fields["lid_narrow_neg" if side<0 else "lid_narrow_pos"]=front_mask(field)*.5
 # Brow lift, local forehead skin only; brow hair synchronization remains open.
 for side,c in centers.items():
     field=np.zeros_like(v);rho=np.sqrt(((x-c[0])/.020)**2+((z-(c[2]+.017))/.012)**2)
