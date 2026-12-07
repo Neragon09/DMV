@@ -1,0 +1,41 @@
+{
+  "status": "PACKAGE_INTEGRITY_VERIFIED_SOURCE_COMPATIBILITY_BLOCKED",
+  "run_id": 47869888397,
+  "artifact_id": 16083111112,
+  "main_commit": "90980ea01f091fb091038b0e6db51a1c82babda4",
+  "package": {
+    "files": 8,
+    "exact": 3,
+    "crlf_reconstructed_exact": 5,
+    "all_reconstructible": true,
+    "delta_sha256": "b903b35a39aab6fcf7d66997a459f6ef969d5254c36d9ff751312dcfcbf812d9"
+  },
+  "geometry": {
+    "canonical_world_sha256": "975df28d35dd058928e586ea184f17d80b6a42fc211b282ec0b4e4707f46d7b2",
+    "required_world_sha256": "6ccb095dd1be060586ba663b84c54cd64b2409720e8e8c2785880bbc962f7d1a",
+    "review_world_sha256": "8db654be03ba3e0cb32a5780338746150d936669971cbe62584836128e8636be",
+    "triangle_sha256": "b78bffed761be6d6c775e0de4be6589c7a36319546ada6994bc2ac4726b6f041",
+    "delta_shape": [
+      199600,
+      3
+    ],
+    "dtype": "float32",
+    "active_vertices": 34580,
+    "max_delta_mm": 2.899834394454956,
+    "max_abs_dy_mm": 0,
+    "canonical_frozen_nonzero_vertices": 0,
+    "rounded_anchor_max_difference_mm": 0.1915021244211809,
+    "source_unchanged": true,
+    "delta_applied": false
+  },
+  "legacy_shape_keys": {
+    "tested": 5,
+    "attempted_value": 0.9,
+    "driver_restored_to": 1,
+    "all_evaluated_body_motion_mm": 0,
+    "all_evaluated_head_motion_mm": 0,
+    "all_restored_exact": true,
+    "scope": "Driver-controlled values; not evidence of expression functionality. Other controls not exhausted."
+  },
+  "decision": "Do not bypass source guard. Obtain BODY005 and predecessor head operations or verified v791 composite. Work on independent gaze prototype while blocked."
+}
