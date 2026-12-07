@@ -1,0 +1,30 @@
+{
+  "status": "FUNCTIONAL_PROTOTYPE_NEUTRAL_ROUNDTRIP_PASS_NOT_APPROVED",
+  "run_id": 47870641864,
+  "artifact_id": 16082429615,
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "disposable_candidate_sha256": "5f13ff6587c996d4f3717acc47a83ea518a1f32f145118edb153352816681812",
+  "disposable_candidate_bytes": 362254145,
+  "tests": 8,
+  "control_values": [
+    -1,
+    0,
+    1
+  ],
+  "max_angle_deg": 5,
+  "max_movement_mm": 1.412368263117969,
+  "max_target_error_mm": 0.00012126587031472624,
+  "neutral_error_mm": 0,
+  "other_actor_meshes_unchanged": true,
+  "rig_unchanged": true,
+  "source_unchanged": true,
+  "visual": "Actual three native gaze renders produced. No visual acceptance or identity improvement claimed.",
+  "limitations": [
+    "Neutral head pose only",
+    "No continuous collision QA",
+    "Estimated pivots",
+    "Intermediate linear interpolation not exact rigid rotation",
+    "Disposable file not transferred; reproducible script stored"
+  ],
+  "next": "H06-B discrete pose transport and sampled surface overlap diagnostics."
+}
