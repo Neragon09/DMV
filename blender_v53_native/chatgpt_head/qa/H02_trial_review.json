@@ -1,0 +1,61 @@
+{
+  "status": "VISUAL_GAIN_MINOR_QA_FAILED_NOT_SELECTED",
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "run_id": 47860716335,
+  "artifact_id": 16079501019,
+  "trial_commit": "ce55c3a88cab304ba6566ae6661a7c4fa63a0e52",
+  "operation": {
+    "material": "Iris.001",
+    "source": "Image Texture.002 Color",
+    "base_color_gain": 1.5
+  },
+  "observed": {
+    "image_width": 768,
+    "image_height": 512,
+    "pixel_metric": "mean RGB display-space luma 0–255; Rec.709 weights on PNG values, not calibrated photometric luminance",
+    "roi": [
+      {
+        "name": "right_image_iris",
+        "xyxy": [
+          514,
+          250,
+          575,
+          279
+        ],
+        "before": 18.977,
+        "after": 22.713,
+        "mean_abs_RGB_delta": 3.746
+      },
+      {
+        "name": "left_image_iris",
+        "xyxy": [
+          190,
+          233,
+          254,
+          269
+        ],
+        "before": 12.995,
+        "after": 14.146,
+        "mean_abs_RGB_delta": 1.276
+      },
+      {
+        "name": "control_cheek",
+        "xyxy": [
+          325,
+          340,
+          445,
+          420
+        ],
+        "before": 163.305,
+        "after": 163.305,
+        "mean_abs_RGB_delta": 0
+      }
+    ],
+    "visual": "Minor iris readability gain, eyelid/brow/gaze and identity unresolved"
+  },
+  "failure": "Final compound assertion after two successful renders; exact failing operand not recorded. Warning from colorspace enum during image audit. Do not infer preservation PASS.",
+  "followup": {
+    "run_id": 47862227509,
+    "purpose": "Per-stage original-data diff, classify transient render result, native jaw clay comparison. Original scene unchanged; no production correction promoted."
+  }
+}
