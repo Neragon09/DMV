@@ -1,0 +1,51 @@
+name: DMV H06-A native gaze control prototype
+on:
+  workflow_dispatch:
+  push:
+    branches: ['chatgpt/head']
+    paths:
+      - '.github/workflows/dmv-head-gaze-prototype.yml'
+      - 'blender_v53_native/chatgpt_head/gaze_prototype.py'
+permissions:
+  contents: read
+concurrency:
+  group: dmv-chatgpt-head
+  cancel-in-progress: false
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verified official runtime
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/blender53"
+          cd "$RUNNER_TEMP/blender53"
+          base=https://download.blender.org/release/Blender5.3
+          pkg=blender-5.3.0-linux-x64.tar.xz
+          curl -fL --retry 3 -o "$pkg" "$base/$pkg"
+          curl -fL --retry 3 -o checksums "$base/blender-5.3.0.sha256"
+          grep -E "[ *]$pkg$" checksums > checksum-selected
+          sha256sum --check checksum-selected
+          tar -xJf "$pkg" --strip-components=1
+          echo "BLENDER=$PWD/blender" >> "$GITHUB_ENV"
+      - name: Verify immutable scene
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/head" evidence
+          cd "$RUNNER_TEMP/head"
+          curl -fL --retry 3 -o study.blend https://github.com/Neragon09/DMV/releases/download/v016-baseline/study.blend
+          echo "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb  study.blend" | sha256sum --check
+          chmod a-w study.blend
+          echo "SOURCE=$PWD/study.blend" >> "$GITHUB_ENV"
+      - name: Build and test reversible native gaze control
+        run: |
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/gaze_prototype.py" -- "$GITHUB_WORKSPACE/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dmv-head-H06A-gaze-evidence
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: warn
