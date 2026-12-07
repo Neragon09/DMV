@@ -1,0 +1,37 @@
+{
+  "status": "TRANSPORT_PASS_SURFACE_CONTACT_OPEN",
+  "run_id": 47874154378,
+  "artifact_id": 16084531640,
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "runtime": {
+    "version": "5.3.0",
+    "build": "02f0899d78e3",
+    "archive_sha256": "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05",
+    "transport": "owner-provided GitHub release",
+    "verified": true
+  },
+  "pose_tests": 15,
+  "head_local_y_deg": [
+    0,
+    15,
+    -15
+  ],
+  "gaze_normalized": [
+    -1,
+    -0.5,
+    0,
+    0.5,
+    1
+  ],
+  "max_transport_error_mm": 0.00020190228908949554,
+  "neutral_restored_exact": true,
+  "source_unchanged": true,
+  "contacts": {
+    "neutral_bvh_pairs": 0,
+    "eyes_max_new_bvh_pairs": 216,
+    "cornea_max_new_bvh_pairs": 0,
+    "scope": "BVH triangle surface overlap, not certified penetration depth or continuous collision"
+  },
+  "decision": "Retain as functional prototype only; full ±5 degree range not accepted. H06-C uses exact transverse crossing classifier and sampled conservative range selection, then separate expression fields.",
+  "next_run": 47875416179
+}
