@@ -153,6 +153,8 @@ for angle in (0,15,-15):
         for name in eye_names:
             q=summarize(state["Body"][0],state["Body"][1],state[name][0],state[name][1],cc[name]-bc[name])
             q.pop("transverse_pairs")
+            # Contact arithmetic may return NumPy scalars; retain the numeric value in JSON.
+            q["max_intersection_segment_mm"]=float(q["max_intersection_segment_mm"])
             row["eyes"][name]=dict(new_bvh_pairs=len(cc[name]-bc[name]),**q)
         gaze_scan.append(row)
         (out/"gaze_contact_scan.json").write_text(json.dumps(gaze_scan,indent=2))
