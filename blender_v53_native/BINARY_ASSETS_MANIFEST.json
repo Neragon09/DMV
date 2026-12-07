@@ -8,16 +8,20 @@
       "local_workspace_path": ".runtime/facefit/native_assembly_v791/study.blend",
       "bytes": 362208974,
       "sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB",
+      "release_tag": "v016-baseline",
+      "download_url": "https://github.com/Neragon09/DMV/releases/download/v016-baseline/study.blend",
       "description": "Blender 5.3 native full scene baseline (Body, Head, Eyes, Corneas, Lashes, Gray Unitard, 53-bone rig)",
-      "storage_note": "Stored locally / Google Drive (excluded from Git)"
+      "storage_note": "Hosted on GitHub Release v016-baseline (excluded from Git)"
     },
     {
       "id": "latest_review_v016_blend",
       "local_workspace_path": "05_Reviews/DMV_Reviews_And_Archive/reviews_exp001/DMV_NATIVE_PROGRESS_v016/DMV_NATIVE_PROGRESS_v016.blend",
       "bytes": 361112066,
       "sha256": "F5F23D6C0D360D66C5F37E3FE0D2079F01C6D2206B653908B4D45812B4172EBE",
+      "release_tag": "v016-baseline",
+      "download_url": "https://github.com/Neragon09/DMV/releases/download/v016-baseline/DMV_NATIVE_PROGRESS_v016.blend",
       "description": "Latest packaged 5-view review Blender source (WIP v016)",
-      "storage_note": "Stored locally / Google Drive (excluded from Git)"
+      "storage_note": "Hosted on GitHub Release v016-baseline (excluded from Git)"
     },
     {
       "id": "primary_identity_origin1",
