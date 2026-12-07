@@ -1,4 +1,5 @@
 # Changelog
+- v4.8 experimental batch: v4.7.2 curve fit (15 anchors + 73 heuristic samples), v4.7.3 eye preflight incomplete, v4.7.4 identity gate not accepted, v4.8 separate welded candidate. Numeric topology and body measurement gates pass; visible neck kink, no collision/Blender validation. Not production.
 - v4.7.1: constrained X/Z sculpt with 15 manual photo anchors; RMSE 4.2501 → 2.2998 px (same set and camera); actual comparison render and mesh committed. Neck and body unchanged. Identity still not approved; v4.8 blocked.
 - v4.8 preflight: read verified v4.7 OBJ and v4.4 body, measure neck sections; integration blocked pending actual visual acceptance and neck transition. No geometry changed.
 - v4.7: 8 manual semantic 2D landmarks từ ảnh gốc; camera cố định khi shape fit, 10 vòng lặp chấp nhận, RMSE 3.945 → 1.190 px. Head candidate giữ topology v4.6, chưa duyệt identity, chưa nối cổ.
