@@ -1,0 +1,58 @@
+{
+  "status": "TECHNICAL_GATES_PASS_VISUAL_GAIN_INSUFFICIENT_NOT_SELECTED",
+  "run_id": 47863407182,
+  "artifact_id": 16078719886,
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "helper_sha256": "1aa27f87f6d7b855a29d20714ff6a50c7d71434967ee78fafd2bf0b27ca208e5",
+  "delta_sha256": "b1c4f28de406bc28cbcaa3c7b311b06b8d4a25b63fb46c6ad3e62fa34348aed8",
+  "geometry": {
+    "roi_vertices": 13152,
+    "active_vertices": 13844,
+    "changed_vertices": 13810,
+    "affected_triangles": 28975,
+    "curvature_proxy_threshold_mm": [
+      0.01177178527614087,
+      0.020315331452514317
+    ],
+    "proxy_p95_mm_before": 0.020836643482834035,
+    "proxy_p95_mm_after": 0.015852019502910968,
+    "max_delta_mm": 0.1065836176276207,
+    "normal_flips": 0,
+    "edge_ratio_range": [
+      0.9772094331638266,
+      1.0067578522080263
+    ],
+    "min_affected_triangle_double_area_m2": 2.8242827477770672e-8,
+    "writeback_error_um": 0.05985840800803999,
+    "frozen_vertices": 60808,
+    "frozen_max_delta_m": 0,
+    "outside_mask_delta_mm": 0
+  },
+  "topology_unchanged": true,
+  "other_actor_meshes_unchanged": true,
+  "rig_unchanged": true,
+  "original_images_unchanged": true,
+  "source_unchanged": true,
+  "render": {
+    "views": [
+      "jaw_trial_native",
+      "jaw_trial_clay"
+    ],
+    "resolution": [
+      512,
+      640
+    ],
+    "samples": 12,
+    "comparison_baseline_run": 47862227509,
+    "source_saved": false
+  },
+  "observation": "Native/clay comparisons were inspected. Under-jaw contour and crease remain, visual difference is very small. Normal-Laplacian proxy decreased about 24%, not a likeness or shape accuracy metric.",
+  "decision": "Do not promote or repeat fine-scale smoothing alone. Diagnose broad-scale cross-section and Boolean transition; reconcile FACE009 source first. Exact local retained assets remain absent in the listed Release.",
+  "limitations": [
+    "No global self-intersection/collision check",
+    "Neutral pose only",
+    "No production candidate .blend saved",
+    "Reproducible delta generated on runner, not persisted as binary; recipe and hash retained",
+    "Visual acceptance remains open"
+  ]
+}
