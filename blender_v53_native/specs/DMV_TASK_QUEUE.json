@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "dispatch": "Roadmap only. Current action is DMV_RESUME_PLAN.json; no automatic dispatch.",
+  "tasks": [
+    {
+      "id": "INTAKE-001",
+      "owner": "oci_review",
+      "state": "EVIDENCE_RECORDED_DO_NOT_REPEAT",
+      "action": "Inspect existing head comparison and rejected body against origins/gray reference; produce defect ledger before any render",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/intake_001.json"
+    },
+    {
+      "id": "HEAD-PILOT-001",
+      "owner": "gemini_worker",
+      "depends_on": "INTAKE-001",
+      "state": "TECHNICAL_COMPONENT_ONLY_VISUAL_HEAD_INCOMPLETE",
+      "action": "One verified head defect, new source revision and small matched preview; prove Gemini head workflow before larger work",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/HEAD002_v002_review.json"
+    },
+    {
+      "id": "HAIR001",
+      "owner": "gemini_worker",
+      "state": "VISUAL_TRIAL_REJECTED_DO_NOT_REBUILD",
+      "task_id": "HAIR001-APPEARANCE-001",
+      "priority": "HISTORICAL",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/HAIR001_WORK_ORDER.md",
+      "action": "HAIR001 and HAIR002 trials already built/reviewed; full hairstyle still open. Do not relaunch old code.",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/HAIR002_v002_review.json"
+    },
+    {
+      "id": "FACE001",
+      "owner": "gemini_worker",
+      "state": "LOCAL_REFLECTANCE_GAIN_ACCEPTED_FULL_IDENTITY_OPEN",
+      "priority": "LOCAL_COMPONENT_RETAINED",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/FACE001_WORK_ORDER.md",
+      "packet": ".runtime/dmv_gemini_head/FACE001_001/FACE001_AUTHOR_001.task.json",
+      "action": "One evidenced eye-brow appearance improvement; code-only first, then matched preview and scoped QA.",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/FACE001_v001_review.json"
+    },
+    {
+      "id": "BODY-REPAIR-001",
+      "owner": "gemini_worker",
+      "depends_on": "INTAKE-001",
+      "state": "CHANGES_REQUIRED_NO_MORE_ENVELOPE_SWEEP",
+      "action": "One verified body/garment defect group at a time, no simultaneous writer",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/BODY001_v003_review.json"
+    },
+    {
+      "id": "HEAD-FINISH",
+      "owner": "gemini_worker",
+      "state": "WAIT_COMPONENT_REVIEWS",
+      "action": "Identity/skin/eyes/lashes/jaw/hair with editable source and portable proof"
+    },
+    {
+      "id": "BODY-FINISH",
+      "owner": "gemini_worker",
+      "state": "WAIT_COMPONENT_REVIEWS",
+      "action": "Anatomy/hands/feet/nails/gray fabric with defined measurements and geometry evidence"
+    },
+    {
+      "id": "INTEGRATE",
+      "owner": "gemini_worker",
+      "state": "WAIT_ACCEPTED_MODULES",
+      "action": "Combine accepted head/body modules without overwriting anchors; validate seams/rig/topology/measurements/contacts"
+    },
+    {
+      "id": "FINAL-QA",
+      "owner": "oci_review",
+      "state": "WAIT_INTEGRATION",
+      "action": "Independent five-view/closeup QA, native source and export verification; present to Gon, no self Master approval"
+    },
+    {
+      "id": "HAIR003",
+      "owner": "gemini_worker",
+      "state": "VISUAL_A_REJECTED",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/HAIR003_v001_review.json"
+    },
+    {
+      "id": "HAIR004",
+      "owner": "gemini_worker",
+      "state": "PARTIAL_CROWN_GAIN_FULL_HAIR_CHANGES_REQUIRED",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/HAIR004_v002_review.json"
+    },
+    {
+      "id": "BODY002",
+      "owner": "gemini_worker",
+      "state": "VISUAL_GAIN_B_SELF_CONTACT_FAIL",
+      "task_id": "BODY002-AUTHOR-001",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/BODY002_WORK_ORDER.md",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/BODY002_v001_review.json"
+    },
+    {
+      "id": "BODY003",
+      "owner": "gemini_worker",
+      "state": "ACCEPTED_LOCAL_TECHNICAL_REPAIR_ONLY",
+      "task_id": "BODY003-BUILD-002",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/BODY003_REVIEW_WORK_ORDER.md",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/BODY003_v002_review.json",
+      "action": "Do not rebuild. Full outfit/Body quality remains open."
+    },
+    {
+      "id": "JAW002",
+      "owner": "gemini_worker",
+      "state": "ACCEPTED_LOCAL_JAW_GAIN_FULL_HEAD_OPEN",
+      "task_id": "JAW002-BUILD-001",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/JAW002_REV002.md",
+      "packet": "03_Briefs/EXP-001/OCI_REVIEW/JAW002_BUILD_001.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/JAW002_v001_review.json"
+    },
+    {
+      "id": "INT001",
+      "task_id": "INT001-BUILD-005",
+      "owner": "oci_review",
+      "state": "ACCEPTED_WORKING_ASSEMBLY_TECHNICAL_ONLY",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/INT001_v005_REVIEW_WORK_ORDER.md",
+      "packet": "03_Briefs/EXP-001/OCI_REVIEW/INT001_BUILD_005.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/INT001_v005_review.json",
+      "action": "Retain v005, full quality open; do not rebuild."
+    },
+    {
+      "id": "HAIR005",
+      "task_id": "HAIR005-BUILD-002",
+      "owner": "gemini_worker",
+      "state": "CHANGES_REQUIRED_FRINGE_FAILED_FINE_FIBER_STUDY_ONLY",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/HAIR005_WORK_ORDER.md",
+      "packet": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR005_BUILD_002.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/HAIR005_v002_review.json"
+    },
+    {
+      "id": "HAIR006",
+      "task_id": "HAIR006-WIDE-QA-001",
+      "owner": "gemini_worker",
+      "state": "FRONT_NATIVE_PASSED_WHOLE_HAIR_OPEN",
+      "work_order": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR006_WORK_ORDER.md",
+      "packet": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR006_BUILD_003.task.json",
+      "evidence": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR006_v003_review.json"
+    },
+    {
+      "id": "HAIR007",
+      "task_id": "HAIR007-BUILD-001",
+      "owner": "gemini_worker",
+      "state": "VISUAL_LOWER_FLOW_GAIN_CONTACT_FAIL",
+      "work_order": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR007_WORK_ORDER.md",
+      "packet": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR007_BUILD_001.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/HAIR007_v001_review.json"
+    },
+    {
+      "id": "HAIR008",
+      "task_id": "HAIR008-RESIDUAL-BUILD-001",
+      "owner": "gemini_worker",
+      "state": "STATIC_POLY_CENTERLINE_ZERO_NATIVE_PRESERVATION_TO_NEXT_STAGE",
+      "work_order": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR008_WORK_ORDER.md",
+      "packet": "03_Briefs\\EXP-001\\OCI_REVIEW\\HAIR008_RESIDUAL_BUILD_001.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/HAIR008_v002_review.json"
+    },
+    {
+      "id": "INT002",
+      "task_id": "INT002-FRONT-QA-001",
+      "owner": "gemini_worker",
+      "state": "NATIVE_NEUTRAL_CONTACT_SCOPED_RETAINED_FRONT_REVIEWED_WHOLE_APPEARANCE_OPEN",
+      "work_order": "03_Briefs\\EXP-001\\OCI_REVIEW\\INT002_WORK_ORDER.md",
+      "packet": "03_Briefs\\EXP-001\\OCI_REVIEW\\INT002_CONTACT_BUILD_001.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/INT002_v007_front_review.json",
+      "action": "Do not rebuild or rerender completed front; current source2cd retained as BODY004 input."
+    },
+    {
+      "id": "BODY004",
+      "task_id": "BODY004-BUILD-002",
+      "owner": "gemini_worker",
+      "state": "ACCEPTED_LOCAL_FIT_NATIVE_NEUTRAL_SURFACE_ONLY",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/BODY004_WORK_ORDER.md",
+      "packet": "03_Briefs/EXP-001/OCI_REVIEW/BODY004_BUILD_002.task.json",
+      "action": "Retain f5c0df working scene; full model open. Do not rebuild.",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/BODY004_v002_review.json"
+    },
+    {
+      "id": "FACE002",
+      "task_id": "FACE002-BUILD-003",
+      "owner": "gemini_worker",
+      "state": "ACCEPTED_LOCAL_OCULAR_MATERIAL_ONLY_FULL_IDENTITY_OPEN",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/FACE002_WORK_ORDER.md",
+      "action": "Retain candidate387985; no rebuild. Geometry/whole identity open.",
+      "packet": "03_Briefs/EXP-001/OCI_REVIEW/FACE002_BUILD_003.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/FACE002_v003_review.json"
+    },
+    {
+      "id": "FACE003",
+      "task_id": "FACE003-BUILD-002",
+      "owner": "gemini_worker",
+      "state": "CHANGES_REQUIRED_FRONT_REGRESSION_PARTIAL3Q_GAIN_ONLY",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/FACE003_WORK_ORDER.md",
+      "action": "Do not promote/rebuild33c857; source387985 retained.",
+      "packet": "03_Briefs/EXP-001/OCI_REVIEW/FACE003_BUILD_002.task.json",
+      "evidence": "03_Briefs/EXP-001/OCI_REVIEW/FACE003_v002_review.json"
+    },
+    {
+      "id": "FACE004",
+      "task_id": "FACE004-PATCH-001",
+      "owner": "gemini_worker",
+      "state": "READY_CONSERVATIVE_GEOMETRY_AMPLITUDE_PATCH",
+      "work_order": "03_Briefs/EXP-001/OCI_REVIEW/FACE004_WORK_ORDER.md",
+      "action": "One source map; no speculative eye geometry edit or repeated optical-only sweep.",
+      "packet": ".runtime/dmv_gemini_head/FACE004_PATCH_001/FACE004_PATCH_001.task.json"
+    }
+  ],
+  "updated_at": "2026-12-04T15:16:55.980056+07:00"
+}

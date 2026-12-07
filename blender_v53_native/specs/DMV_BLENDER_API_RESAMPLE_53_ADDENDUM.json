@@ -1,0 +1,9 @@
+{
+  "node": "GeometryNodeResampleCurve",
+  "old_mode_property": false,
+  "new_mode_socket": "inputs[Mode].default_value = Count",
+  "mode_socket_type": "NodeSocketMenu",
+  "count_socket": "Count INT default10",
+  "length_socket": "Length Distance default0.1",
+  "local_factory_RNA_probe": "RESAMPLE_NODE_ACTUAL_API, Blender5.3 hash02f0899d78e3"
+}

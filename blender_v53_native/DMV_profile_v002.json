@@ -1,0 +1,257 @@
+{
+  "model_id": "DMV",
+  "profile_version": "v002",
+  "profile_status": "active_user_selected_v002_design_spec_not_physical_measurement",
+  "primary_identity_reference": "01_Raw/DMV_orgin_face_model (1).jpg",
+  "approved_identity_references": [
+    "01_Raw/DMV_orgin_face_model (1).jpg",
+    "01_Raw/DMV_orgin_face_model (2).jpg",
+    "01_Raw/DMV_orgin_face_model (3).jpg",
+    "01_Raw/DMV_orgin_face_model (4).jpg",
+    "01_Raw/DMV_orgin_face_model (5).jpg",
+    "01_Raw/DMV_orgin_face_model (6).jpg"
+  ],
+  "latest_design_reference": {
+    "path": "01_Raw/Vietnamese Lingerie Design Infographic.png",
+    "sha256": "17586D8F6390FDE456A1557314419709A3378C32A24D126DCAECD8DCA7379FD2",
+    "role": "latest_combined_model_garment_identity_marks_scene_and_view_reference",
+    "primary_face_origin_replaced": false,
+    "identity_match_with_origin": "CẦN XÁC MINH"
+  },
+  "character": {
+    "type": "Người mẫu nữ trưởng thành, được tạo bằng AI",
+    "appearance": "Gương mặt trẻ trung, đường nét mềm mại, phong cách Đông Á",
+    "hair": {
+      "length": "Dài, buông qua vai",
+      "color": "Nâu đen",
+      "texture": "Uốn sóng nhẹ"
+    },
+    "skin": "Tông sáng ấm, đồng đều",
+    "face": {
+      "shape": "Trái xoan",
+      "eyes": "To",
+      "nose": "Thanh",
+      "lips": "Đầy"
+    }
+  },
+  "body_parameters": {
+    "status": "active_design_values_not_measured_from_image",
+    "height_cm": 165,
+    "weight_kg": 49,
+    "bust_circumference_cm": 92,
+    "waist_circumference_cm": 58,
+    "hip_circumference_cm": 94,
+    "bra_size_label": null,
+    "briefs_size_label": "M",
+    "size_chart_system": "Triumph India reference chart; not a universal size conversion",
+    "bra_band_and_cup_size": null,
+    "source_images": [
+      "01_Raw/Vietnamese Lingerie Design Infographic.png"
+    ],
+    "basis": "Latest complete DMV definition supplied by the user; values stated on the design image are not measurements recovered from pixels.",
+    "underbust_circumference_cm": null
+  },
+  "garment_set": {
+    "id": "DMV_BLACK_LACE_SET",
+    "bra": {
+      "color": "Đen",
+      "materials": [
+        "Ren hoa",
+        "Nền lưới"
+      ],
+      "construction": [
+        "Hai cúp riêng biệt, có cấu trúc nâng đỡ",
+        "Dây mảnh, có bộ phận điều chỉnh chiều dài",
+        "Cơ cấu móc cài tháo rời và lắp lại được minh họa trong ảnh"
+      ],
+      "reference_views": [
+        "Mặt trước",
+        "Mặt sau"
+      ],
+      "technical_status": "visual_design_reference_not_production_spec"
+    },
+    "briefs": {
+      "style": "Thong",
+      "color": "Đen",
+      "materials": [
+        "Ren hoa",
+        "Dây mảnh"
+      ],
+      "front": "Mảng ren hình tam giác",
+      "back": "Kết cấu dây hẹp",
+      "requested_change": {
+        "region": "Quai quần bên phải theo góc nhìn người xem",
+        "lowering_cm": 3,
+        "implementation_status": "not_verified",
+        "baseline_reference": null,
+        "usage_note": "Không coi yêu cầu đã hoàn tất hoặc tự hạ thêm 3 cm khi chưa xác định bản gốc và trạng thái thực hiện."
+      }
+    }
+  },
+  "identity_marks": {
+    "butterfly_tattoo": {
+      "color": "Đen",
+      "location": "Vùng hông phía bên phải ảnh theo góc nhìn người xem",
+      "anatomical_side": null
+    },
+    "tattoo_text": {
+      "text": "chiếc Vy",
+      "position": "Bên dưới hình bướm",
+      "intended_color": "Đỏ nhạt",
+      "requested_scale_relative_to_initial": 0.5,
+      "initial_baseline_reference": null,
+      "applied_scale_verified": false,
+      "applied_color_verified": false
+    },
+    "anklet": {
+      "type": "Lắc chân nhỏ",
+      "color": "Bạc",
+      "anatomical_side": "CẦN XÁC MINH"
+    },
+    "other_reference_marks": [
+      "Vệt đỏ nhạt ở vùng cổ",
+      "Vệt đỏ nhạt gần xương quai xanh"
+    ]
+  },
+  "expression": {
+    "base": "Mềm mại, mắt nhìn về phía máy ảnh, môi hơi hé",
+    "requested_detail": {
+      "description": "Lưỡi chạm môi phải",
+      "side_convention": "CẦN XÁC MINH",
+      "implementation_status": "not_confirmed_by_successful_output"
+    }
+  },
+  "pose_and_views": {
+    "main_pose": "Ngồi ở mép giường, hai tay chống nhẹ xuống nệm, hai chân đặt gần nhau",
+    "review_pose": "Đứng thẳng, hai tay duỗi để đánh giá hình thể",
+    "required_standing_views": [
+      "Chính diện",
+      "Góc 3/4 trước",
+      "Nghiêng bên phải",
+      "Mặt sau",
+      "Góc 3/4 sau"
+    ]
+  },
+  "scene_and_layout": {
+    "space": "Phòng ngủ cổ điển, đầu giường gỗ chạm khắc, chăn màu xám",
+    "lighting": "Ánh đèn vàng ấm; tông tối ấm, chủ thể nổi bật hơn nền",
+    "palette": [
+      "Đen",
+      "Nâu trầm",
+      "Hồng ánh đồng"
+    ],
+    "composition": "Ảnh mẫu lớn bên trái; bảng thông số và bộ ảnh đa góc nhìn bên phải",
+    "detail_images": [
+      "Cận áo",
+      "Cận hình xăm và chữ",
+      "Quần trước",
+      "Quần sau"
+    ],
+    "technical_images": [
+      "Chất liệu ren",
+      "Bộ điều chỉnh dây",
+      "Móc cài tháo lắp",
+      "Áo trước/sau",
+      "Quần trước/sau"
+    ]
+  },
+  "unconfirmed_proportions": {
+    "status": "CẦN XÁC MINH",
+    "leg_length_cm": null,
+    "back_length_cm": null,
+    "leg_to_torso_ratio": null,
+    "measurement_landmarks": null,
+    "approved_full_body_proportion_reference": null
+  },
+  "pending_verification": [
+    "Hạ quai quần phía phải ảnh 3 cm đã được thể hiện chính xác hay chưa.",
+    "Chữ xăm đã bằng 50% bản ban đầu hay chưa; thiếu bản gốc để đối chiếu.",
+    "Mức màu đỏ nhạt của chữ xăm đã đáp ứng hay chưa.",
+    "Động tác lưỡi chạm môi phải chưa có kết quả thành công được xác nhận.",
+    "Vị trí giải phẫu và phương pháp đo body 3D chưa được duyệt.",
+    "Vòng chân ngực và band/cúp áo; M của quần là cỡ thử theo mông, cần chỉnh quai và kiểm tra độ vừa."
+  ],
+  "generation_gate": {
+    "current_state": "v005_proportion_adjustment_geometry_verified_pending_visual_review",
+    "requirement": "Read current profile, build to active design inputs and measure geometry independently before dimensional claims.",
+    "prompt_or_image_labels_are_measurement_evidence": false,
+    "allow_unverified_body_master": false,
+    "provisional_proportion_study_authorized": true,
+    "current_geometry_spec": "03_Briefs/EXP-001/DMV_BODY_STANDING_v005_spec.json",
+    "current_geometry_basis_profile": "02_Masters/Models/DMV/DMV_profile_v002.json",
+    "current_geometry_matches_design_targets_only": true,
+    "body_master_approved": false,
+    "physical_weight_verified": false,
+    "underbust_verified": false,
+    "current_photo_matches_geometry_verified": false
+  },
+  "usage_rules": [
+    "Ảnh origin (1) tiếp tục là gốc nhận diện theo quyết định trước; infographic là tham chiếu thiết kế tổng hợp mới. Không tự tuyên bố các nguồn hoàn toàn khớp mặt.",
+    "Dùng 165/49/92/58/94 làm giá trị thiết kế đang áp dụng; không gọi là số đo thực tế suy ra từ ảnh.",
+    "Không suy ra chiều dài chân, lưng hoặc cỡ cúp từ chiều cao, cân nặng, ba vòng hay nhãn M.",
+    "Không tự coi thay đổi 3 cm, tỷ lệ chữ 50% hoặc chi tiết lưỡi đã hoàn tất.",
+    "Không tự nâng ảnh minh họa hoặc bản hình học tạm thành Body Master, rập hay thông số sản xuất đã duyệt.",
+    "Chỉ dùng hồ sơ v002 qua DMV_profile_current.json. Không dùng bộ thử đã bị thay thế; bảo toàn toàn bộ 01_Raw."
+  ],
+  "updated_on": "2026-11-22",
+  "sizing": {
+    "checked_on": "2026-11-22",
+    "source": {
+      "title": "Triumph India — Size Charts",
+      "url": "https://in.triumph.com/pages/size-charts"
+    },
+    "measuring_source": {
+      "title": "Triumph — How to Measure",
+      "url": "https://au.triumph.com/pages/how-to-measure"
+    },
+    "bra": {
+      "status": "CẦN XÁC MINH",
+      "proposed_label": null,
+      "band_size": null,
+      "cup_size": null,
+      "required_input": "Vòng chân ngực theo cm và quy ước đo tương ứng; sau đó đối chiếu band/cúp với vòng ngực 92 cm.",
+      "reason": "Vòng ngực 92 cm, cân nặng và hình ảnh không xác định được vòng chân ngực. Không dùng nhãn M cho áo hai cúp có cấu trúc nâng đỡ khi chưa có hệ cỡ.",
+      "additional_image": {
+        "path": "01_Raw/Pose/Pose (3).jpg",
+        "sha256": "657DC93EE8E9177A9C48E3D368D28A6E67B64AAFEBD4A471C25212D165163D0D",
+        "reviewed": true,
+        "underbust_measurement_confirmed": false,
+        "identity_or_body_match_confirmed": false,
+        "limitation": "Không có thước đo, mốc kích thước hoặc thông số vòng chân ngực; không dùng ảnh này để gán số đo hoặc thay hình thể DMV."
+      }
+    },
+    "briefs": {
+      "status": "provisional_fitting_proposal_not_confirmed_size",
+      "proposed_label": "M",
+      "chart_hip_range_cm": [
+        87,
+        95
+      ],
+      "chart_waist_range_cm": [
+        61,
+        67
+      ],
+      "hip_matches_chart": true,
+      "waist_matches_chart": false,
+      "reason": "Mông 94 cm nằm trong dải M của bảng tham chiếu. Eo 58 cm nhỏ hơn dải M; không có một cỡ chuẩn trong bảng đồng thời khớp cả hai thông số.",
+      "recommendation": "Dùng M làm cỡ thử cho thong theo mông; điều chỉnh quai riêng theo vòng cơ thể tại đúng cao độ mặc, độ co giãn và mức ôm mong muốn.",
+      "production_size_confirmed": false,
+      "strap_length_cm": null,
+      "caution": "Không lấy eo tự nhiên 58 cm làm chiều dài quai ở hông, không tự trừ một số cm hoặc suy ra lượng co giãn."
+    }
+  },
+  "proportion_study": {
+    "status": "user_authorized_trial_pending_visual_review",
+    "revision": "v005",
+    "baseline": "v004",
+    "adjustment_cm": {
+      "waist_raise_cm": 2,
+      "pelvis_raise_cm": 3,
+      "knee_raise_cm": 1
+    },
+    "interpretation": "Raise waist 2 cm; raise pelvic cluster, hip maximum and crotch construction proxy 3 cm; raise knees 1 cm. Standing crown and floor fixed. Upper/lower leg axes increase 2/1 cm. Back reduction refers to vertical landmark spacing, not surface measurement.",
+    "design_circumferences_preserved": true,
+    "anatomical_measurement_landmarks_approved": false,
+    "body_master_approved": false
+  }
+}

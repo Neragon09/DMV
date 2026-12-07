@@ -1,0 +1,106 @@
+{
+  "version": 5,
+  "objective": "Dựng DMV 3D chuẩn chỉnh sửa và tái sử dụng được: giữ identity origin (1), số đo v002 (165 cm, 92–58–94 cm), dáng đứng thẳng, bộ đồ xám và 5 góc render đạt chất lượng tham chiếu. Tự động xử lý và QA kỹ thuật trọn gói; chỉ trình Gon duyệt tại đúng 2 cổng: (1) Chốt hướng ở ảnh front preview, (2) Chốt Master 5 góc.",
+  "policy": {
+    "workflow_mode": "autonomous_two_gate",
+    "gon_review_gates": [
+      "1_direction_front_preview",
+      "2_final_master_5view"
+    ],
+    "auto_fix_technical_defects": true,
+    "execution_agents": 1,
+    "reviewer_agents": 1,
+    "parallel_heavy_blender_jobs": 1,
+    "preview_views": [
+      "front"
+    ],
+    "additional_views_only_after_visual_gain": true,
+    "final_views": [
+      "front",
+      "front_three_quarter",
+      "right",
+      "back",
+      "rear_three_quarter"
+    ],
+    "final_resolution": [
+      1080,
+      1440
+    ],
+    "final_samples": 64,
+    "same_method_trials_before_replan": 2,
+    "repeat_full_QA_only_when_dependencies_changed": true,
+    "full_QA_before_final_delivery": true,
+    "never_reuse_changed_geometry": true,
+    "never_promote_without_Gon": true,
+    "resource_policy": "02_Masters/Models/DMV/specs/DMV_RESOURCE_POLICY.json"
+  },
+  "blender": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
+  "scratch": ".runtime/dmv_workload",
+  "canonical_scene": ".runtime/facefit/native_assembly_v791/study.blend",
+  "canonical_sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB",
+  "profile": "02_Masters/Models/DMV/DMV_profile_v002.json",
+  "profile_sha256": "D8F74BF5B748A7491E5FCE0B449316584F632BDCF96D58C5D6D99A4A3969A614",
+  "origin": "01_Raw/DMV_orgin_face_model (1).jpg",
+  "origin_sha256": "43969462D7F60B39C00A00545CE06137C6D036ADD04ED7BD26FC50E01A354AAB",
+  "component_names": [
+    "Body",
+    "DMV_CSG_Head_v289",
+    "Eyes_v288",
+    "DMV_Cornea_Left_v288",
+    "DMV_Cornea_Right_v288",
+    "DMV_Origin_Aligned_Lashes_v658",
+    "DMV_Gray_Unitard"
+  ],
+  "current_task": {
+    "id": "DMV-TWO-GATE-AUTO-001",
+    "stage": "AUTO_TECHNICAL_LOOP",
+    "status": "READY_AUTO_RUN_TO_GATE_1_OR_2",
+    "manual_prompt_handoff_required": false
+  },
+  "remaining": [
+    "Face identity / albedo / jaw geometry",
+    "Hair crown / flow / fuzz",
+    "Foot anatomy and nails",
+    "Gray cloth phom / material",
+    "Integrated clearance and five-view final QA"
+  ],
+  "rejected": [
+    "face831_extra_brow_tail",
+    "hair838_rope_locks",
+    "cloth842_skin_penetration"
+  ],
+  "selected_modules": {
+    "face_material": ".runtime/facefit/face_repair_v833/origin1_priority/study.blend",
+    "complete_actor_baseline": ".runtime/facefit/native_assembly_v791/study.blend",
+    "folded_gray": ".runtime/facefit/native_gray_source_v790/DMV_GRAY_UNITARD_spec.json"
+  },
+  "accepted_lowerface_operation": {
+    "script": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/repair_fit_photo_patched.py",
+    "script_sha256": "9a83a782f2ff8ba1cabf014cfaf76fd3d336f65b6f70c15c3ccc74d66458076f",
+    "delta": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/face009_fit_v002_delta.npy",
+    "delta_sha256": "b903b35a39aab6fcf7d66997a459f6ef969d5254c36d9ff751312dcfcbf812d9",
+    "native_body_world_sha256": "8db654be03ba3e0cb32a5780338746150d936669971cbe62584836128e8636be",
+    "domain": "lowerface only",
+    "source_sha256": "52821716935e88d443e362ab12e9779749919d6a1a5b93ac764b927a654db19d",
+    "review": "05_Reviews/DMV_Reviews_And_Archive/briefs_and_tools_legacy/OCI_REVIEW/FACE009_fit_v002_review.json"
+  },
+  "collaboration_contract": "02_Masters/Models/DMV/specs/DMV_COLLABORATION.json",
+  "lane_configs": {
+    "gemini_head": "02_Masters/Models/DMV/specs/GEMINI_HEAD/WORKLOAD.json",
+    "gemini_body": "05_Reviews/DMV_Reviews_And_Archive/briefs_and_tools_legacy/GEMINI_BODY/WORKLOAD.json",
+    "oci_review": "05_Reviews/DMV_Reviews_And_Archive/briefs_and_tools_legacy/OCI_REVIEW/WORKLOAD.json"
+  },
+  "targets": {
+    "A": {
+      "status": "GON_ORIGINAL_FINAL_TARGET",
+      "description": "Đích A chuẩn nghiệm thu cuối: DMV 3D chỉnh sửa được, identity origin (1), 165 cm / 92–58–94 cm, dáng đứng thẳng, đồ xám, 5 góc đạt tham chiếu, có QA và OBJ/GLB mở lại được."
+    },
+    "A_prime": {
+      "status": "GON_AUTHORIZED_PROVISIONAL_BUILD_TARGET",
+      "definition": "02_Masters/Models/DMV/specs/DMV_TARGET_DEFINITION_v001.json",
+      "board": "02_Masters/Models/DMV/specs/DMV_TARGET_REVIEW_v001.html",
+      "priority": "A takes precedence; final visual approval pending Gon"
+    }
+  },
+  "updated_date_local": "2026-12-07"
+}

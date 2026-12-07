@@ -1,0 +1,55 @@
+{
+  "version": 3,
+  "max_active_jobs": 1,
+  "max_active_per_owner": 1,
+  "cpu_threads_budget": 8,
+  "ram_reservations_budget_gib": 24,
+  "physical_headroom_gib": 3,
+  "poll_seconds": 0.5,
+  "default_wait_seconds": 3600,
+  "estimate_semantics": "Soft planned peak incl descendants, not an OS memory cap. A lone job uses minimum-start admission; concurrent admission reserves full estimated peaks and physical headroom. Observe peaks and tune estimates.",
+  "kinds": {
+    "metadata": {
+      "ram_gib": 1,
+      "minimum_start_gib": 0.5,
+      "threads": 1
+    },
+    "probe": {
+      "ram_gib": 3,
+      "minimum_start_gib": 1,
+      "threads": 4
+    },
+    "build": {
+      "ram_gib": 6,
+      "minimum_start_gib": 2,
+      "threads": 4
+    },
+    "validate": {
+      "ram_gib": 6,
+      "minimum_start_gib": 2,
+      "threads": 4
+    },
+    "preview": {
+      "ram_gib": 4,
+      "minimum_start_gib": 2,
+      "threads": 4
+    },
+    "render": {
+      "ram_gib": 12,
+      "minimum_start_gib": 4,
+      "threads": 4
+    },
+    "compute": {
+      "ram_gib": 4,
+      "minimum_start_gib": 1,
+      "threads": 4
+    },
+    "integration": {
+      "ram_gib": 4,
+      "minimum_start_gib": 1,
+      "threads": 4
+    }
+  },
+  "file_lock_semantics": "Only explicit shared write/integration job takes named file lock; independent lane files and read-only common assets do not take a common write lock.",
+  "operating_mode": "One Gemini executor, one heavy process; 4 threads default. Reads and code review may overlap. Increase thread count only with resource evidence, not by running duplicate studies."
+}

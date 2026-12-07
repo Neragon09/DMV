@@ -1,0 +1,74 @@
+{
+  "_template_only": true,
+  "work_item_id": "<WORK_ITEM>",
+  "task_id": "<EXACT_TASK_ID>",
+  "stage": "<AUTHOR_CODE|BUILD_PREVIEW|COMPONENT_HANDOFF|FINAL_DELIVERY>",
+  "status": "READY_FOR_REVIEW",
+  "change_summary": [
+    "<actual changes>"
+  ],
+  "input_manifest": "<input SHA manifest path>",
+  "artifacts": [
+    {
+      "role": "script|blend|render|report|export",
+      "path": "<actual relative path>",
+      "sha256": "<actual SHA256>"
+    }
+  ],
+  "images_to_review": [
+    {
+      "path": "<actual image; omit this entry if code-only>",
+      "role": "before|after|reference",
+      "recipe": "<recipe and hash>",
+      "region": "<region>",
+      "camera_match_verified": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "<check selected in work order>",
+      "status": "CXM",
+      "scope": "<exact scope>",
+      "evidence": null,
+      "reuse": null,
+      "note": "<reason or limitation; no PASS before execution>",
+      "reported_by": "Gemini"
+    }
+  ],
+  "open_defects": [
+    "<remaining defect IDs>"
+  ],
+  "unverified": [
+    "<unverified measurements/contact/appearance>"
+  ],
+  "measurement_metrics": {
+    "protocol": null,
+    "hull_cm": null,
+    "contour_cm": null,
+    "physical_tape_equivalence": "CXM"
+  },
+  "execution": {
+    "commands_report": null,
+    "model_requested": null,
+    "model_calls_for_work_item": null,
+    "build_seconds": null,
+    "qa_seconds": null,
+    "usage": {
+      "scope": "unknown|per_call|cumulative_conversation",
+      "conversation_id": null,
+      "provider_report_path": null,
+      "quota_percent": null
+    }
+  },
+  "scope_visual_accepted_by_oci": false,
+  "goal_achieved": false,
+  "master_approved": false,
+  "visual_result": {
+    "criteria_results": [],
+    "new_visible_gain": "CXM",
+    "technical_support_only": false,
+    "comparison_evidence": null
+  },
+  "next_action": null,
+  "_note": "Short decision index; link large logs. Equivalent complete handoff is acceptable. Self-checks are producer reports, never Oci acceptance."
+}

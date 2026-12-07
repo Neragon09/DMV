@@ -1,0 +1,36 @@
+{
+  "installed_version": [
+    5,
+    3,
+    0
+  ],
+  "scope": "Locally verified compatibility facts; not geometry/identity approval",
+  "integer_attributes": {
+    "INT16_2D": {
+      "RNA_field": "value",
+      "stride": 2,
+      "numpy_int16_and_int32_roundtrip": "PASS",
+      "evidence": ".runtime/dmv_oci_review/INT001_INTAKE/int16_attribute_probe.json"
+    }
+  },
+  "GN_parameters": {
+    "legacy_modifier_keys": "Unsupported on this build; do not guess values or blindly use interface defaults",
+    "container": "mod.properties.inputs (RNA pointer, not iterable collection)",
+    "access": "getattr(mod.properties.inputs, interface_socket.identifier)",
+    "state_fields": [
+      "value",
+      "type",
+      "attribute_name"
+    ],
+    "actual_normal_iterations": 28,
+    "actual_mode": "VALUE",
+    "instance_independence_and_setter": "Verified28→29→28 on QA instance; actual source unchanged",
+    "evidence": ".runtime/dmv_oci_review/INT001_INTAKE/nodes_v53_values_roundtrip.json"
+  },
+  "official_reference": "https://docs.blender.org/api/5.3/bpy.types.NodesModifier.html",
+  "rules": [
+    "Use actual source values and modes, not remembered older bpy API",
+    "Keep real API failures and fix Gemini code by exact small patch",
+    "Independent raw-Curves graph checker alone does not currently compare new GN typed parameter states; verify states when affected"
+  ]
+}

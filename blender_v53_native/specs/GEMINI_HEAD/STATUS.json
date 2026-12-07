@@ -1,0 +1,20 @@
+{
+  "owner": "gemini_worker",
+  "status": "HAIR_STYLE_OPEN_FACE_APPEARANCE_NEXT",
+  "goal_achieved": false,
+  "source_anchor": ".runtime\\dmv_gemini_head\\HEAD002_PATCH_001\\head_material_candidate_v002.blend",
+  "unreviewed_comparison": ".runtime/dmv_oci_head/jaw_local_fair_2/comparison.png",
+  "quality_accepted": false,
+  "active_task": null,
+  "native_conversation_id": "0be4de74-f9dd-4243-a09a-b5572f911f10",
+  "source_sha256": "58679e790bce6fad34fc980443adb49a1e3484a660dee6f9a4fffd9d23ddba14",
+  "accepted_component_review": "03_Briefs\\EXP-001\\OCI_REVIEW\\HEAD002_v002_review.json",
+  "native_conversations": {
+    "jaw_geometry": "9f2389c2-1864-4c18-b2cb-beab0cf599b9",
+    "head_material": "1b30107a-d186-4ced-ba0e-95e091395dec",
+    "head_hair": "0be4de74-f9dd-4243-a09a-b5572f911f10"
+  },
+  "next_step": "Reconcile no job pending, inspect existing after.png plus origin1 for primary face/eye-brow appearance. Inspect actual face-color shader path before issuing one Gemini appearance ticket; do not redo intake or render baseline.",
+  "working_study_source": ".runtime\\dmv_gemini_head\\HAIR002_PATCH_001\\hair_registered_candidate_v002.blend",
+  "working_study_sha256": "f41f836dff8cf370670d2606ddf61b248f158f398365bd0aa2624ff945c3167f"
+}

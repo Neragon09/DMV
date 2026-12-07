@@ -1,0 +1,39 @@
+{
+  "generated_date_local": "2026-12-07",
+  "source_workspace": "trjumph_project",
+  "blender_version": "5.3.0",
+  "assets": [
+    {
+      "id": "canonical_scene_v791",
+      "local_workspace_path": ".runtime/facefit/native_assembly_v791/study.blend",
+      "bytes": 362208974,
+      "sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB",
+      "description": "Blender 5.3 native full scene baseline (Body, Head, Eyes, Corneas, Lashes, Gray Unitard, 53-bone rig)",
+      "storage_note": "Stored locally / Google Drive (excluded from Git)"
+    },
+    {
+      "id": "latest_review_v016_blend",
+      "local_workspace_path": "05_Reviews/DMV_Reviews_And_Archive/reviews_exp001/DMV_NATIVE_PROGRESS_v016/DMV_NATIVE_PROGRESS_v016.blend",
+      "bytes": 361112066,
+      "sha256": "F5F23D6C0D360D66C5F37E3FE0D2079F01C6D2206B653908B4D45812B4172EBE",
+      "description": "Latest packaged 5-view review Blender source (WIP v016)",
+      "storage_note": "Stored locally / Google Drive (excluded from Git)"
+    },
+    {
+      "id": "primary_identity_origin1",
+      "local_workspace_path": "01_Raw/DMV_orgin_face_model (1).jpg",
+      "bytes": 100403,
+      "sha256": "43969462D7F60B39C00A00545CE06137C6D036ADD04ED7BD26FC50E01A354AAB",
+      "description": "Approved primary face identity reference (origin 1)",
+      "storage_note": "Stored locally / Google Drive (excluded from Git)"
+    },
+    {
+      "id": "profile_v002",
+      "local_workspace_path": "02_Masters/Models/DMV/DMV_profile_v002.json",
+      "bytes": 10856,
+      "sha256": "D8F74BF5B748A7491E5FCE0B449316584F632BDCF96D58C5D6D99A4A3969A614",
+      "description": "Active measurement & design specification (165 cm, 49 kg metadata, 92-58-94 cm)",
+      "storage_note": "Stored locally / Google Drive (excluded from Git)"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "blender": "5.3.0 02f0899d78e3",
+  "verification": "Factory-startup native ShaderNodeFresnel RNA probe, 2026-12-04",
+  "outputs": [
+    {
+      "name": "Factor",
+      "identifier": "Fac"
+    }
+  ],
+  "rule": "Compare stable socket.identifier with serialized graph IDs. Display .name may differ from identifier in5.3. Do not weaken graph preconditions; use correct schema.",
+  "frozen_primary_api_notes_unchanged": true
+}
