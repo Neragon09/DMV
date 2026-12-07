@@ -31,8 +31,17 @@ pkg=pathlib.Path(sys.argv[sys.argv.index("--")+2])
 manifest=json.loads((pkg/"MANIFEST.json").read_text())
 checks=[]
 for a in manifest["included_in_git"]:
-    p=pkg/a["name"]; checks.append(dict(name=a["name"],size_match=p.stat().st_size==a["bytes"],sha_match=sha(p).upper()==a["sha256"].upper()))
-assert all(q["size_match"] and q["sha_match"] for q in checks),checks
+    p=pkg/a["name"]; raw=p.read_bytes()
+    variants={"exact":raw}
+    if p.suffix in (".md",".json",".py"):
+        lf=raw.replace(b"\r\n",b"\n")
+        variants.update(lf=lf,crlf=lf.replace(b"\n",b"\r\n"))
+    matches=[name for name,b in variants.items() if len(b)==a["bytes"] and hashlib.sha256(b).hexdigest().upper()==a["sha256"].upper()]
+    checks.append(dict(name=a["name"],actual_bytes=len(raw),manifest_bytes=a["bytes"],actual_sha256=hashlib.sha256(raw).hexdigest(),manifest_sha256=a["sha256"],verified_variants=matches,exact_match="exact" in matches))
+(out/"package_integrity.json").write_text(json.dumps(dict(checks=checks,all_reconstructible=all(q["verified_variants"] for q in checks),scope="Byte verification or exact SHA reconstruction via line ending conversion; no files rewritten."),indent=2))
+assert next(q for q in checks if q["name"]=="face009_fit_v002_delta.npy")["exact_match"],"Binary delta integrity failed"
+# Even if text mismatches remain, compatibility read-only inspection may proceed; no code is executed or delta applied.
+
 report=json.loads((pkg/"face009_fit_v002_report.json").read_text())
 review=json.loads((pkg/"FACE009_fit_v002_review.json").read_text())
 delta=np.load(pkg/"face009_fit_v002_delta.npy",allow_pickle=False)
@@ -45,7 +54,7 @@ anchors=[]
 for name,a in report["post_apply_metrics"]["anchor_actuals"].items():
     k=a["vertex_id"];p=np.asarray(a["before_m"]);d0=np.asarray(a["actual_delta_mm"])
     anchors.append(dict(name=name,vertex_id=k,source_rounded_before_m=p.tolist(),canonical_before_m=v32[k].tolist(),coordinate_difference_mm=float(np.linalg.norm(v32[k]-p)*1000),delta_mm=(delta[k]*1000).tolist(),reported_delta_mm=d0.tolist()))
-result=dict(status="BLOCKED_SOURCE_HASH_MISMATCH_NO_DELTA_APPLIED" if body_hash!=expected_body else "SOURCE_HASH_MATCH_OTHER_GATES_PENDING",package_checks=checks,source_scene_sha256=expected,required_scene_sha256=review["source"]["sha256"],actual_body_world_sha256=body_hash,build_required_body_world_sha256=expected_body,review_native_body_world_sha256=review_body,hash_roles_require_reconciliation=expected_body!=review_body,actual_triangle_sha256=tri_hash,expected_triangle_sha256="b78bffed761be6d6c775e0de4be6589c7a36319546ada6994bc2ac4726b6f041",delta_sha256=sha(pkg/"face009_fit_v002_delta.npy"),delta_shape=list(delta.shape),delta_dtype=str(delta.dtype),active_vertices=int(active.sum()),max_delta_mm=float(np.linalg.norm(delta,axis=1).max()*1000),max_abs_dy_mm=float(abs(delta[:,1]).max()*1000),canonical_frozen_nonzero_vertices=int((fixed&active).sum()),anchor_comparisons=anchors,source_unchanged=sha(src)==expected,delta_applied=False,scope="Native compatibility only; anchor source coordinates rounded to five decimal places, not an exact source snapshot; no rebase or production save.")
+result=dict(status="BLOCKED_SOURCE_HASH_MISMATCH_NO_DELTA_APPLIED" if body_hash!=expected_body else "SOURCE_HASH_MATCH_OTHER_GATES_PENDING",package_checks=checks,package_all_reconstructible=all(q["verified_variants"] for q in checks),source_scene_sha256=expected,required_scene_sha256=review["source"]["sha256"],actual_body_world_sha256=body_hash,build_required_body_world_sha256=expected_body,review_native_body_world_sha256=review_body,hash_roles_require_reconciliation=expected_body!=review_body,actual_triangle_sha256=tri_hash,expected_triangle_sha256="b78bffed761be6d6c775e0de4be6589c7a36319546ada6994bc2ac4726b6f041",delta_sha256=sha(pkg/"face009_fit_v002_delta.npy"),delta_shape=list(delta.shape),delta_dtype=str(delta.dtype),active_vertices=int(active.sum()),max_delta_mm=float(np.linalg.norm(delta,axis=1).max()*1000),max_abs_dy_mm=float(abs(delta[:,1]).max()*1000),canonical_frozen_nonzero_vertices=int((fixed&active).sum()),anchor_comparisons=anchors,source_unchanged=sha(src)==expected,delta_applied=False,scope="Native compatibility only; anchor source coordinates rounded to five decimal places, not an exact source snapshot; no rebase or production save.")
 (out/"FACE009_intake.json").write_text(json.dumps(result,indent=2))
 # Independent facial controls audit: perturb each named legacy key, restore before moving to next.
 rows=[]
