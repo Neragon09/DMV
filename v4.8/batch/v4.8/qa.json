@@ -1,0 +1,29 @@
+{
+  "status": "EXPERIMENTAL_NECK_WELD_NOT_RELEASED",
+  "body_source_sha256": "0f137d4ace065a60f77db740be96104aec75e27219805dee88d794a6529bc2e8",
+  "head_source_sha256": "064f6f4b90ccc3eeacb8e5b4fcf49782d46d53c6c0fd09e3e19b1f12ec3e4a03",
+  "body_locked_vertices": 54991,
+  "body_locked_max_coordinate_delta_m": 0.0,
+  "body_cut_z_m": 1.398,
+  "head_cut_z_m": 1.417,
+  "body_loop_vertices": 264,
+  "head_loop_vertices": 88,
+  "seam_triangles": 352,
+  "vertices": 59547,
+  "triangles": 119090,
+  "watertight": true,
+  "winding_consistent": true,
+  "components": 1,
+  "degenerate_triangles": 0,
+  "height_cm": 164.9740914,
+  "cross_sections_cm": {
+    "bust": 91.99884848244322,
+    "waist": 58.00346941198975,
+    "hip": 93.99838388849557
+  },
+  "limitations": [
+    "Direct arclength zipper across 19 mm collar, unapproved head and visually unapproved seam",
+    "No global self-intersection or collision check, Blender runtime, eyes/teeth/hair/texture",
+    "Triangles in full-body export; not production topology"
+  ]
+}

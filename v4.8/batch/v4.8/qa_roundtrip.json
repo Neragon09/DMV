@@ -1,0 +1,13 @@
+{
+  "obj_vertices": 59547,
+  "obj_faces": 119090,
+  "obj_watertight": true,
+  "obj_winding_consistent": true,
+  "glb_vertices": 59547,
+  "glb_faces": 119090,
+  "glb_watertight": true,
+  "glb_winding_consistent": true,
+  "glb_y_height_cm": 164.9740916697283,
+  "obj_sha256": "607fa5a99c1bd8b728baab15db333d3341d76d7239532dab0b605961e1b6643a",
+  "glb_sha256": "bae8f434e9479e84e0776a15500f7006a317ee2e08150a4cf4a8d320237185d4"
+}

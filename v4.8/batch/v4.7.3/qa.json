@@ -1,0 +1,23 @@
+{
+  "status": "EYE_PLACEMENT_PREFLIGHT_ONLY",
+  "source": "MakeHuman hm08 joint-l-eye / joint-r-eye helper group centroids; upstream a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "centers_mm": [
+    [
+      30.346252945797318,
+      -63.75346001571088,
+      1530.9106136684995
+    ],
+    [
+      -30.368252945797316,
+      -63.75346001571088,
+      1530.9106136684995
+    ]
+  ],
+  "assumed_radius_mm": 12.0,
+  "visible_rim_sample_count": 35,
+  "rim_distance_mm_min": 16.731188719645143,
+  "rim_distance_mm_max": 23.027155255437084,
+  "rim_distance_mm_median": 19.18509931214994,
+  "sphere_inserted": false,
+  "reason": "Joint pivot is not validated eyeball geometry; rim mapping and clearance need collision analysis. No eyeball inserted."
+}
