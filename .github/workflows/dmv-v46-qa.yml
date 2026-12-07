@@ -1,0 +1,27 @@
+name: DMV v4.6 head QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'v4.6/**'
+      - '.github/workflows/dmv-v46-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify-head:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild preliminary head candidate
+        run: node v4.6/pipeline/fit_head.mjs
+      - name: Verify topology and numerical gates
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const q=JSON.parse(fs.readFileSync("v4.6/qa/fit_report.json")); if(q.vertices!==4264 || q.quads!==4238 || q.nonmanifold_edges!==0 || q.degenerate_triangles!==0 || q.normal_flips_vs_aligned!==0 || q.max_boundary_deformation_mm>0.000001 || q.mean_nearest_sample_mm>q.mean_nearest_sample_before_mm || q.edge_ratio_min<0.45 || q.edge_ratio_max>2.2) process.exit(1); console.log("Numerical gates passed; identity and neck integration NOT validated.")'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DMV-v46-head-candidate
+          path: |
+            v4.6/mesh/DMV_Head_candidate.obj
+            v4.6/qa/fit_report.json
+          retention-days: 7
