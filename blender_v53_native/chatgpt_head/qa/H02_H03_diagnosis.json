@@ -1,0 +1,107 @@
+{
+  "status": "PASS_ORIGINAL_DATA",
+  "run_id": 47862227509,
+  "artifact_id": 16078769378,
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "checks": [
+    {
+      "label": "after_baseline_render",
+      "geometry_equal": true,
+      "geometry_changed": [],
+      "rig_equal": true,
+      "source_equal": true,
+      "images": {
+        "missing": [],
+        "added": [
+          {
+            "name": "Render Result",
+            "source": "VIEWER",
+            "type": "RENDER_RESULT",
+            "packed": []
+          }
+        ],
+        "changed": []
+      },
+      "original_images_preserved": true,
+      "added_images_are_render_results": true
+    },
+    {
+      "label": "after_material_edit_before_render",
+      "geometry_equal": true,
+      "geometry_changed": [],
+      "rig_equal": true,
+      "source_equal": true,
+      "images": {
+        "missing": [],
+        "added": [
+          {
+            "name": "Render Result",
+            "source": "VIEWER",
+            "type": "RENDER_RESULT",
+            "packed": []
+          }
+        ],
+        "changed": []
+      },
+      "original_images_preserved": true,
+      "added_images_are_render_results": true
+    },
+    {
+      "label": "after_trial_render",
+      "geometry_equal": true,
+      "geometry_changed": [],
+      "rig_equal": true,
+      "source_equal": true,
+      "images": {
+        "missing": [],
+        "added": [
+          {
+            "name": "Render Result",
+            "source": "VIEWER",
+            "type": "RENDER_RESULT",
+            "packed": []
+          }
+        ],
+        "changed": []
+      },
+      "original_images_preserved": true,
+      "added_images_are_render_results": true
+    },
+    {
+      "label": "after_revert",
+      "geometry_equal": true,
+      "geometry_changed": [],
+      "rig_equal": true,
+      "source_equal": true,
+      "images": {
+        "missing": [],
+        "added": [
+          {
+            "name": "Render Result",
+            "source": "VIEWER",
+            "type": "RENDER_RESULT",
+            "packed": []
+          }
+        ],
+        "changed": []
+      },
+      "original_images_preserved": true,
+      "added_images_are_render_results": true
+    }
+  ],
+  "scope": "Independent reduced-resolution reproduction: original images preserved, only temporary Render Result added. Not proof of acceptance of original failed run or visual identity.",
+  "jaw": {
+    "status": "DIAGNOSTIC_RENDER_ONLY",
+    "view": "35_degree",
+    "resolution": [
+      512,
+      640
+    ],
+    "samples": 12,
+    "clay_scope": "entire view layer material override; may affect transparency and hair appearance; no geometry or source edit",
+    "observation": "Jaw/under-chin crease remains visible in clay, though dark contrast is stronger with native materials. Shape and shading both require investigation; not proof of root cause or collision.",
+    "source_unchanged": true
+  },
+  "promotion": "NONE",
+  "next": "Obtain retained FACE009 delta/source and compare compatible evaluated world hash; if unavailable, derive measured local defect mask from actual evaluated mesh before new geometry trial. Do not repeat generic jaw smoothing."
+}
