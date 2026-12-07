@@ -1,0 +1,73 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_SOURCE_SHAPE_PRIORITIZED",
+  "run_id": 47864519752,
+  "artifact_id": 16078843014,
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "sample": {
+    "stages": 6,
+    "rays_per_stage": 1044,
+    "total_rays": 6264,
+    "roi_rays_per_stage": 756,
+    "x_mm": [
+      -60,
+      -45,
+      -30,
+      -15,
+      0,
+      15,
+      30,
+      45,
+      60
+    ],
+    "z_mm": [
+      1385,
+      1500
+    ],
+    "step_mm": 1
+  },
+  "final": {
+    "vertices": 199600,
+    "triangles": 399196,
+    "roi_hits": {
+      "zero": 89,
+      "two": 667,
+      "more_than_two": 0
+    },
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "profile_residual_abs_p95_mm": 3.5162858664989494,
+    "largest_profile_residual": {
+      "x_mm": 0,
+      "z_mm": 1403,
+      "residual_mm": 7.569536566734314
+    }
+  },
+  "comparison": {
+    "head_operand": {
+      "vertices": 149251,
+      "triangles": 298498,
+      "front_profile_difference_p95_mm": 0.001798570156097411,
+      "front_profile_difference_max_mm": 0.0036954879760742188,
+      "profile_residual_abs_p95_mm": 3.516243398189547
+    },
+    "after_union_before_nape_nodes": {
+      "front_profile_difference_p95_mm": 0,
+      "front_profile_difference_max_mm": 0
+    },
+    "raw_body_roi_hit_histogram": {
+      "0": 105,
+      "2": 371,
+      "4": 278,
+      "6": 2
+    },
+    "after_remove_boolean_roi_hit_histogram": {
+      "0": 756
+    }
+  },
+  "source_unchanged": true,
+  "restored_evaluated_geometry_exact": true,
+  "interpretation": "At sampled common anterior ray intersections in the ROI, final profile matches CSG head operand within 0.0037 mm and matches post-union before nape node exactly. No multiple-shell signal from sampled final rays; edge incidence closed. Abrupt anterior profile transitions already occur on head operand. Prioritize source/head-bound shape correction; not proof of abnormal anatomy or full absence of self-intersection. Do not rebuild neck union on this evidence alone.",
+  "next": "Use measured profile transition trajectory (midline around Z1.403m; lateral transition rises with |X|) for a bounded shape-aware correction, preserve lip/chin contour and frozen neck. Compare native/clay render and independent geometry gates. Prefer exact accepted Local FACE009 assets when available. No further blind Laplacian iterations.",
+  "geometry_edit": false,
+  "head_master_approved": false
+}
