@@ -19,3 +19,6 @@ Candidate và pipeline: [v4.7](../v4.7). [Source landmark provenance](../v4.7/so
 
 ## v4.7.1
 [Mesh, QA, render and reproducible Python](../v4.7.1). [Manifest](../v4.7.1/manifest.json) records SHA-256 and Git blob IDs. Original photo retained privately; no photo committed. Temporary Drive transfer text files `DMV_v471_transfer_code.txt` and `DMV_v471_transfer_preview.txt` contain the same committed deliverables in base64; not new mesh baselines.
+
+## v4.8 experimental batch
+[Batch sources and QA](../v4.8/batch), [manifest](../v4.8/batch/manifest.json), [full ZIP on private Drive](https://drive.google.com/file/d/1SrVSzLaH8OmtpvseWgw48qkJM61gBoG5/view). OBJ/GLB in ZIP only. Transfer file DMV_v48_transfer.txt is a duplicate transport copy, not a new baseline. v4.4 and v4.7.1 remain intact; identity and neck approval pending.
