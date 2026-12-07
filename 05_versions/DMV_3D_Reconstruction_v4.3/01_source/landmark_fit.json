@@ -1,0 +1,341 @@
+{
+  "landmarks": [
+    {
+      "name": "visible_eye_inner",
+      "pixel_xy": [
+        350,
+        230
+      ],
+      "weight": 1,
+      "source_vertex_index": 195018,
+      "source_xyz_cm": [
+        2.03071,
+        -7.015078,
+        151.473769
+      ],
+      "baseline_projected_px": [
+        360.4940301016541,
+        233.4264051907494
+      ],
+      "refined_projected_px": [
+        360.3780828403464,
+        233.82292887490547
+      ],
+      "refined_xyz_cm": [
+        1.9562479772575503,
+        -7.015078,
+        150.92738020094248
+      ]
+    },
+    {
+      "name": "visible_eye_outer",
+      "pixel_xy": [
+        410,
+        242
+      ],
+      "weight": 0.85,
+      "source_vertex_index": 182199,
+      "source_xyz_cm": [
+        4.125251,
+        -7.034458000000001,
+        151.60531
+      ],
+      "baseline_projected_px": [
+        400.19783213634054,
+        236.32895143835762
+      ],
+      "refined_projected_px": [
+        401.81986820664366,
+        236.83909842173605
+      ],
+      "refined_xyz_cm": [
+        4.0522084951922395,
+        -7.034458000000001,
+        151.05554675067003
+      ]
+    },
+    {
+      "name": "visible_eye_center",
+      "pixel_xy": [
+        383,
+        234
+      ],
+      "weight": 0.8,
+      "source_vertex_index": 188678,
+      "source_xyz_cm": [
+        3.076008,
+        -7.449406,
+        151.62179700000002
+      ],
+      "baseline_projected_px": [
+        380.4450781504796,
+        229.7021183484402
+      ],
+      "refined_projected_px": [
+        379.9419657757846,
+        231.60662219577196
+      ],
+      "refined_xyz_cm": [
+        2.978461474696239,
+        -7.449406,
+        151.0718915149615
+      ]
+    },
+    {
+      "name": "partly_occluded_eye_inner",
+      "pixel_xy": [
+        290,
+        220
+      ],
+      "weight": 0.3,
+      "source_vertex_index": 349604,
+      "source_xyz_cm": [
+        -1.978784,
+        -7.0256929999999995,
+        151.682019
+      ],
+      "baseline_projected_px": [
+        285.8500732284628,
+        219.8186354693251
+      ],
+      "refined_projected_px": [
+        285.3659674950071,
+        219.58569173804835
+      ],
+      "refined_xyz_cm": [
+        -1.9055585458168396,
+        -7.0256929999999995,
+        151.1320608109128
+      ]
+    },
+    {
+      "name": "nose_tip",
+      "pixel_xy": [
+        306,
+        273
+      ],
+      "weight": 0.8,
+      "source_vertex_index": 118443,
+      "source_xyz_cm": [
+        0.019814,
+        -9.206175,
+        147.914435
+      ],
+      "baseline_projected_px": [
+        311.57245747880137,
+        267.7169503044974
+      ],
+      "refined_projected_px": [
+        308.68528996453523,
+        271.3786431411604
+      ],
+      "refined_xyz_cm": [
+        0.026507363040724,
+        -9.206175,
+        148.13124477709295
+      ]
+    },
+    {
+      "name": "nose_wing_image_left",
+      "pixel_xy": [
+        289,
+        280
+      ],
+      "weight": 0.8,
+      "source_vertex_index": 208552,
+      "source_xyz_cm": [
+        -0.8442130000000001,
+        -8.207572,
+        147.381927
+      ],
+      "baseline_projected_px": [
+        294.0226569172662,
+        283.3270290421386
+      ],
+      "refined_projected_px": [
+        290.99728182027656,
+        282.3358741628841
+      ],
+      "refined_xyz_cm": [
+        -0.9122526571778857,
+        -8.207572,
+        147.68884887550007
+      ]
+    },
+    {
+      "name": "nose_wing_image_right",
+      "pixel_xy": [
+        326,
+        286
+      ],
+      "weight": 0.8,
+      "source_vertex_index": 285622,
+      "source_xyz_cm": [
+        0.8426720000000001,
+        -8.201952,
+        147.36466800000002
+      ],
+      "baseline_projected_px": [
+        325.6371273915866,
+        287.8965689286902
+      ],
+      "refined_projected_px": [
+        326.6799526276485,
+        287.4802104922466
+      ],
+      "refined_xyz_cm": [
+        0.9108089699735329,
+        -8.201952,
+        147.67464436783933
+      ]
+    },
+    {
+      "name": "mouth_corner_image_left",
+      "pixel_xy": [
+        264,
+        324
+      ],
+      "weight": 1,
+      "source_vertex_index": 215611,
+      "source_xyz_cm": [
+        -2.232127,
+        -7.082376999999999,
+        144.822859
+      ],
+      "baseline_projected_px": [
+        260.6292649555354,
+        332.34043393518084
+      ],
+      "refined_projected_px": [
+        263.1486280655903,
+        327.3203825002115
+      ],
+      "refined_xyz_cm": [
+        -2.086722564076313,
+        -7.082376999999999,
+        145.47134802913797
+      ]
+    },
+    {
+      "name": "mouth_corner_image_right",
+      "pixel_xy": [
+        345,
+        336
+      ],
+      "weight": 1,
+      "source_vertex_index": 193993,
+      "source_xyz_cm": [
+        2.243343,
+        -7.098921,
+        144.87378099999998
+      ],
+      "baseline_projected_px": [
+        344.7857991366992,
+        342.579185001494
+      ],
+      "refined_projected_px": [
+        345.2846057441141,
+        337.40830960374046
+      ],
+      "refined_xyz_cm": [
+        2.0991533541901854,
+        -7.098921,
+        145.5210210874546
+      ]
+    },
+    {
+      "name": "mouth_center",
+      "pixel_xy": [
+        302,
+        332
+      ],
+      "weight": 1,
+      "source_vertex_index": 288083,
+      "source_xyz_cm": [
+        -0.012583,
+        -7.922824,
+        144.83859800000002
+      ],
+      "baseline_projected_px": [
+        302.12331576813654,
+        330.1136239457457
+      ],
+      "refined_projected_px": [
+        302.4395761181661,
+        328.40834556235046
+      ],
+      "refined_xyz_cm": [
+        0.008686334660993847,
+        -7.922824,
+        145.48673994054715
+      ]
+    },
+    {
+      "name": "chin",
+      "pixel_xy": [
+        298,
+        398
+      ],
+      "weight": 0.8,
+      "source_vertex_index": 118563,
+      "source_xyz_cm": [
+        -0.037602000000000003,
+        -6.717840999999999,
+        142.001115
+      ],
+      "baseline_projected_px": [
+        293.5031935771533,
+        387.8762740427314
+      ],
+      "refined_projected_px": [
+        293.3110461708935,
+        397.6375150300487
+      ],
+      "refined_xyz_cm": [
+        -0.037162756208762436,
+        -6.717840999999999,
+        142.1815046706435
+      ]
+    }
+  ],
+  "fit": {
+    "method": "manual 2D anchors + weak-perspective camera + regularized symmetric warp",
+    "parameter_order": [
+      "chin_z",
+      "mouth_z",
+      "nose_z",
+      "eye_z",
+      "mouth_halfwidth",
+      "nose_halfwidth",
+      "eye_spacing_half"
+    ],
+    "shape_delta_cm": [
+      0.1619744324923882,
+      0.6499999999999997,
+      0.22746072491146346,
+      -0.5499999999999999,
+      -0.1480221252046541,
+      0.0715554927152091,
+      -0.09758987798836281
+    ],
+    "camera_baseline": [
+      -0.0969828880719153,
+      -0.48256339088291555,
+      -0.17801544711039904,
+      19.008029094998598,
+      319.78355047300727,
+      315.65309349863156
+    ],
+    "camera_refined": [
+      -0.14891989803915198,
+      -0.2320802921933186,
+      -0.16929530723231434,
+      19.980566166960884,
+      334.14069007918414,
+      281.32962378750346
+    ],
+    "rmse_px_baseline": 7.831815653971277,
+    "rmse_px_refined": 5.556920945251465,
+    "note": "In-sample anchor reprojection before local eyelid adjustment; not identity accuracy."
+  }
+}

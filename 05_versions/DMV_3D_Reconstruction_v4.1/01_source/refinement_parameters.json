@@ -1,0 +1,23 @@
+{
+  "units": "cm",
+  "axis": "Z up, anterior -Y",
+  "eye_center_xyz": {
+    "R": [
+      -3.05,
+      -6.48,
+      151.65
+    ],
+    "L": [
+      3.05,
+      -6.48,
+      151.65
+    ]
+  },
+  "eye_radius": 1.24,
+  "eye_aperture_semiaxes": [
+    1.15,
+    0.44
+  ],
+  "reference": "original DMV turnaround only; new attachment not available for file-based fit",
+  "status": "H: designed hypotheses, not measured"
+}

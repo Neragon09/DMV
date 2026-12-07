@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "character": "DMV v005",
+  "locked": {
+    "height_cm": 165,
+    "weight_kg": 49,
+    "bust_cm": 92,
+    "waist_cm": 58,
+    "hip_cm": 94
+  },
+  "derived": {
+    "WHR": 0.617,
+    "WBR": 0.6304,
+    "BMI": 17.998
+  },
+  "units": "cm",
+  "coordinate_system": {
+    "X": "subject right positive (front image left)",
+    "Y": "posterior positive (right profile image left)",
+    "Z": "up from floor",
+    "origin": "floor beneath estimated pelvis midline"
+  },
+  "status_legend": {
+    "L": "locked user target",
+    "E": "2D visual estimate, approximate",
+    "H": "hypothesis for proxy geometry, not a measurement",
+    "U": "unknown"
+  },
+  "source": "01_sources/turnaround_original.png",
+  "calibration": {
+    "front_and_right_crop_crown_y_px": 16,
+    "floor_y_px": 790,
+    "cm_per_pixel": 0.2131782945736434,
+    "warning": "Hair crown used as proxy for vertex; perspective, pose and view alignment not verified. This is not camera calibration."
+  },
+  "views": {
+    "front": {
+      "crop_box_source_px": [
+        45,
+        75,
+        315,
+        875
+      ],
+      "status": "E",
+      "orthographic_verified": false
+    },
+    "front_3q": {
+      "crop_box_source_px": [
+        400,
+        75,
+        640,
+        875
+      ],
+      "status": "E",
+      "orthographic_verified": false
+    },
+    "right": {
+      "crop_box_source_px": [
+        730,
+        75,
+        925,
+        875
+      ],
+      "status": "E",
+      "orthographic_verified": false
+    },
+    "back": {
+      "crop_box_source_px": [
+        1035,
+        75,
+        1305,
+        875
+      ],
+      "status": "E",
+      "orthographic_verified": false
+    },
+    "rear_3q": {
+      "crop_box_source_px": [
+        1390,
+        75,
+        1605,
+        875
+      ],
+      "status": "E",
+      "orthographic_verified": false
+    }
+  },
+  "missing_views": [
+    "left",
+    "top",
+    "bottom"
+  ],
+  "source_sha256": {
+    "turnaround_original.png": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1",
+    "previous_AI_sheet_unverified.png": "79f0d6b40dffca462804bb6d9181ad13166c37b386abb5c27763fd80bcd0a3b9"
+  }
+}

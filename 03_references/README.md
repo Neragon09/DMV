@@ -1,0 +1,2 @@
+# Danh mục tham chiếu
+Ảnh gốc và sheet dẫn xuất nằm trong ZIP shared và các ZIP riêng; xem [asset manifest](../09_asset_registry/manifest.json) để lấy chính xác tên member và SHA-256. Không copy ảnh gốc lên Git. Các JSON landmark lịch sử có trong 05_versions; landmark ước tính không phải đo 3D thật. Ảnh áo dài ngữ cảnh không được xác nhận là nguồn fitting. Cần thêm ảnh chính diện/nghiêng không bị tóc che nếu muốn tăng độ tin cậy.

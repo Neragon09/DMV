@@ -1,0 +1,19 @@
+{
+  "RUN_V45_WINDOWS.bat": "40cfeae4377b2443a5375337f4916be17f965ca07eab65ce47554abf4abe2891",
+  "README_VI.md": "d075116e248120f234747f7750c28fd8b12ec168d6b328706d1831a192b72541",
+  "requirements.txt": "a96cb5e34e27e995f9e7cf6c2dcb8b4ab1b1e17d6b97b025ccb7aa3d13927e4d",
+  "06_pipeline/run_v45.py": "5d628574a46f591f5c5fc730101b26a719d6d582debbcd7f22373e70bd824d3a",
+  "01_source/target_landmarks.json": "182c532b7515d80d1945932bc5e1471a735464ea97582a1d583adddc66b8ccb1",
+  "01_source/target_head_points.npz": "6e298c374d65c187e73bec780fa8be75372f93b48039dd8a56ac124d9cdeae25",
+  "01_source/face_right_crop.png": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983",
+  "01_source/SOURCE.md": "042dc582680885f1f89a139b6c61e4c8719abb31e2deb966208bc79060460dc4",
+  "01_source/face_front_crop.png": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b",
+  "01_source/landmark_fit.json": "cafc35f9d7fd6026f53d40a1c4b128b96fd1cf596081121c627935a3042c936e",
+  "01_source/primary_face.jpg": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab",
+  "04_qa/v44_validation_reference.json": "6460ba2617dcb0bfb8a688c277617fa2862b60c40583c621e404f7ef8c00ea62",
+  "04_qa/pipeline_self_test.json": "a4d042fdabbf2769044a59852d032361e190755dc08c42849b7a94bd809ccb7e",
+  "04_qa/baseline_body.json": "a05741ee49e2608922ef9e19b1f14ef6bd3d7a3501f2b07d14a5f1fd1cab1b66",
+  "04_qa/validation.json": "b4517a98a2d56c4eaded0479f32d4bd58941ef898ed811a645ed2d3ab75f9e26",
+  "05_preview/v44_baseline_NOT_v45.png": "4496078d19dcf19bff9bacda1d8ad86f1edc31f59ff1c82ae345c536bea55d18",
+  "03_blender/preview_candidate.py": "fb4946839e3a4f348ae38204bc4ceee2405a5cf7b9bda5a67c928c7c2ae3a91d"
+}

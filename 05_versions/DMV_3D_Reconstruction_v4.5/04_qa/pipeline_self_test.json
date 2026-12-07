@@ -1,0 +1,23 @@
+{
+  "vertices": 642,
+  "polygons": 1280,
+  "quads": 0,
+  "components": 1,
+  "scale_to_m": 0.1268406709035238,
+  "mean_nearest_target_before_mm": 12.2895460149526,
+  "mean_nearest_target_after_mm": 6.432905494158818,
+  "max_displacement_mm": 12.00000000000001,
+  "neck_base_max_delta_mm": 0.0,
+  "degenerate_triangles": 0,
+  "edge_ratio_min": 0.663426956544216,
+  "edge_ratio_max": 1.1716990984247582,
+  "winding_consistent": true,
+  "watertight": true,
+  "warnings": [
+    "Open neck expected; nearest surface fit is not semantic landmark fitting or identity verification.",
+    "No neck weld, eye collision, self-intersection, image reprojection or Blender runtime test."
+  ],
+  "status": "PASS_SYNTHETIC_FIXTURE_ONLY",
+  "nonbody_filter_pass": true,
+  "obj_roundtrip_pass": true
+}

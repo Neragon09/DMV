@@ -1,0 +1,75 @@
+{
+  "version": "4.1",
+  "status": "procedural refinement; identity not accepted",
+  "weight_kg_metadata": 49,
+  "body": {
+    "vertices": 360721,
+    "triangles": 721438,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler": 2,
+    "height_cm": 164.99829899999997,
+    "max_body_vertex_delta_mm": 2.2388016169968657e-13,
+    "cross_sections": {
+      "bust": {
+        "target_cm": 92,
+        "actual_cm": 91.99884848244322,
+        "error_cm": -0.0011515175567780034,
+        "pass": true
+      },
+      "waist": {
+        "target_cm": 58,
+        "actual_cm": 58.00346941198976,
+        "error_cm": 0.00346941198976225,
+        "pass": true
+      },
+      "hip": {
+        "target_cm": 94,
+        "actual_cm": 93.99838388849558,
+        "error_cm": -0.001616111504418427,
+        "pass": true
+      }
+    },
+    "max_delta_from_v4_original_body_vertices_mm": 0.0,
+    "body_vertices_compared": 54991
+  },
+  "eye_objects": [
+    {
+      "name": "Eye_R",
+      "vertices": 10242,
+      "triangles": 20480,
+      "watertight": true
+    },
+    {
+      "name": "Eye_L",
+      "vertices": 10242,
+      "triangles": 20480,
+      "watertight": true
+    }
+  ],
+  "roundtrip": {
+    "obj_body_watertight": true,
+    "obj_body_faces": 721438,
+    "glb_geometry_names": [
+      "DMV_Body",
+      "Eye_R",
+      "Eye_L"
+    ],
+    "glb_geometry_count": 3
+  },
+  "not_verified": [
+    "new user photo unavailable as file at build time",
+    "metric identity similarity",
+    "true eyelid opening topology",
+    "body/eye intentional intersections",
+    "other self-intersection",
+    "Blender runtime",
+    "animation deformation"
+  ],
+  "python_syntax": {
+    "06_generator/render_preview.py": "PASS",
+    "06_generator/refine_face.py": "PASS",
+    "03_blender/build_dmv_blend.py": "PASS"
+  }
+}

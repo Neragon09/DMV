@@ -1,0 +1,134 @@
+{
+  "version": "4.2",
+  "status": "single-photo fit prototype; identity not accepted",
+  "source": "primary_face.jpg",
+  "image_size_px": [
+    612,
+    915
+  ],
+  "weight_kg_metadata": 49,
+  "fit": {
+    "method": "manual 2D anchors + weak-perspective camera + regularized symmetric warp",
+    "parameter_order": [
+      "chin_z",
+      "mouth_z",
+      "nose_z",
+      "eye_z",
+      "mouth_halfwidth",
+      "nose_halfwidth",
+      "eye_spacing_half"
+    ],
+    "shape_delta_cm": [
+      0.1619744324923882,
+      0.6499999999999997,
+      0.22746072491146346,
+      -0.5499999999999999,
+      -0.1480221252046541,
+      0.0715554927152091,
+      -0.09758987798836281
+    ],
+    "camera_baseline": [
+      -0.0969828880719153,
+      -0.48256339088291555,
+      -0.17801544711039904,
+      19.008029094998598,
+      319.78355047300727,
+      315.65309349863156
+    ],
+    "camera_refined": [
+      -0.14891989803915198,
+      -0.2320802921933186,
+      -0.16929530723231434,
+      19.980566166960884,
+      334.14069007918414,
+      281.32962378750346
+    ],
+    "rmse_px_baseline": 7.831815653971277,
+    "rmse_px_refined": 5.556920945251465,
+    "note": "In-sample anchor reprojection before local eyelid adjustment; not identity accuracy.",
+    "shape_parameters_at_bounds": [
+      "mouth_z",
+      "eye_z"
+    ]
+  },
+  "body": {
+    "vertices": 360721,
+    "triangles": 721438,
+    "watertight": true,
+    "winding_consistent": true,
+    "euler": 2,
+    "height_cm": 164.99829899999997,
+    "locked_vertices": 54991,
+    "max_locked_vertex_delta_mm": 2.2388016169968657e-13,
+    "cross_sections": {
+      "bust": {
+        "target_cm": 92,
+        "actual_cm": 91.99884848244322,
+        "pass": true
+      },
+      "waist": {
+        "target_cm": 58,
+        "actual_cm": 58.00346941198976,
+        "pass": true
+      },
+      "hip": {
+        "target_cm": 94,
+        "actual_cm": 93.99838388849558,
+        "pass": true
+      }
+    },
+    "degenerate_faces_lt_1e-14_m2": 0,
+    "normal_reversals_vs_v41": 2
+  },
+  "eyes": [
+    {
+      "name": "Eye_R",
+      "old_cm": [
+        -3.05,
+        -6.48,
+        151.65
+      ],
+      "new_cm": [
+        -2.9524101220115497,
+        -6.48,
+        151.1
+      ]
+    },
+    {
+      "name": "Eye_L",
+      "old_cm": [
+        3.05,
+        -6.48,
+        151.65
+      ],
+      "new_cm": [
+        2.9524101220115497,
+        -6.48,
+        151.1
+      ]
+    }
+  ],
+  "unverified": [
+    "true eyelid topology",
+    "self-intersection",
+    "3D depth and asymmetry",
+    "identity match",
+    "Blender runtime",
+    "rig deformation"
+  ],
+  "roundtrip": {
+    "obj_watertight": true,
+    "obj_faces": 721438,
+    "glb_geometry_names": [
+      "DMV_Body",
+      "Eye_R",
+      "Eye_L"
+    ]
+  },
+  "python_syntax": {
+    "06_generator/render_preview.py": "PASS",
+    "06_generator/fit_photo.py": "PASS",
+    "03_blender/build_dmv_blend.py": "PASS"
+  },
+  "source_sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab"
+}

@@ -1,0 +1,82 @@
+{
+  "version": "4.0",
+  "status": "procedural facial relief prototype, identity not verified",
+  "weight_kg_metadata": 49,
+  "checks_not_performed": [
+    "self-intersection",
+    "anatomist review",
+    "identity similarity",
+    "Blender execution",
+    "animation deformation"
+  ],
+  "dense": {
+    "vertices": 798653,
+    "triangles": 1597302,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler": 2,
+    "height_cm": 165.0,
+    "max_body_vertex_delta_mm": 2.2388016169968657e-13,
+    "cross_sections": {
+      "bust": {
+        "target_cm": 92,
+        "actual_cm": 92.00000000339818,
+        "error_cm": 3.3981848446273943e-09,
+        "pass": true
+      },
+      "waist": {
+        "target_cm": 58,
+        "actual_cm": 57.99999962039462,
+        "error_cm": -3.796053817950451e-07,
+        "pass": true
+      },
+      "hip": {
+        "target_cm": 94,
+        "actual_cm": 93.99999992668474,
+        "error_cm": -7.33152631937628e-08,
+        "pass": true
+      }
+    }
+  },
+  "standard": {
+    "vertices": 360667,
+    "triangles": 721330,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler": 2,
+    "height_cm": 164.99829899999997,
+    "max_body_vertex_delta_mm": 2.2388016169968657e-13,
+    "cross_sections": {
+      "bust": {
+        "target_cm": 92,
+        "actual_cm": 91.99884848244322,
+        "error_cm": -0.0011515175567780034,
+        "pass": true
+      },
+      "waist": {
+        "target_cm": 58,
+        "actual_cm": 58.00346941198976,
+        "error_cm": 0.00346941198976225,
+        "pass": true
+      },
+      "hip": {
+        "target_cm": 94,
+        "actual_cm": 93.99838388849558,
+        "error_cm": -0.001616111504418427,
+        "pass": true
+      }
+    }
+  },
+  "roundtrip": {
+    "obj": {
+      "faces": 721330,
+      "watertight": true
+    },
+    "glb": {
+      "faces": 721330,
+      "watertight": true
+    }
+  }
+}

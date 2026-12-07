@@ -1,0 +1,99 @@
+{
+  "version": "3.0",
+  "status": "procedural anatomical proxy, not verified identity",
+  "tolerance_cm": 0.5,
+  "dense": {
+    "vertices": 370127,
+    "triangles": 740250,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler_number": 2,
+    "height_cm": 165.0,
+    "floor_z_cm": 0.0,
+    "cross_sections": {
+      "bust": {
+        "z_cm": 119.593,
+        "target_cm": 92,
+        "mesh_cm": 91.99999999991762,
+        "error_cm": -8.238032478402602e-11,
+        "pass": true,
+        "loop_count": 3
+      },
+      "waist": {
+        "z_cm": 104.671,
+        "target_cm": 58,
+        "mesh_cm": 58.000000000013344,
+        "error_cm": 1.3343992577574681e-11,
+        "pass": true,
+        "loop_count": 3
+      },
+      "hip": {
+        "z_cm": 87.616,
+        "target_cm": 94,
+        "mesh_cm": 93.99999999999986,
+        "error_cm": -1.4210854715202004e-13,
+        "pass": true,
+        "loop_count": 3
+      }
+    }
+  },
+  "standard": {
+    "vertices": 60002,
+    "triangles": 120000,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler_number": 2,
+    "height_cm": 164.99829946135287,
+    "floor_z_cm": 0.0004188003658782691,
+    "cross_sections": {
+      "bust": {
+        "z_cm": 119.593,
+        "target_cm": 92,
+        "mesh_cm": 91.9988483583882,
+        "error_cm": -0.0011516416117984818,
+        "pass": true,
+        "loop_count": 3
+      },
+      "waist": {
+        "z_cm": 104.671,
+        "target_cm": 58,
+        "mesh_cm": 58.00346936796373,
+        "error_cm": 0.003469367963731429,
+        "pass": true,
+        "loop_count": 3
+      },
+      "hip": {
+        "z_cm": 87.616,
+        "target_cm": 94,
+        "mesh_cm": 93.9983843205971,
+        "error_cm": -0.0016156794029029697,
+        "pass": true,
+        "loop_count": 3
+      }
+    }
+  },
+  "discarded_components_faces": [],
+  "weight_kg_metadata": 49,
+  "checks_not_performed": [
+    "Blender execution",
+    "self intersection",
+    "deformation",
+    "camera calibrated overlay",
+    "physical mass",
+    "anatomical validation by specialist"
+  ],
+  "roundtrip": {
+    "obj": {
+      "faces": 120000,
+      "watertight": true,
+      "height_m": 1.64998299
+    },
+    "glb": {
+      "faces": 120000,
+      "watertight": true,
+      "height_m": 1.6499830327607015
+    }
+  }
+}

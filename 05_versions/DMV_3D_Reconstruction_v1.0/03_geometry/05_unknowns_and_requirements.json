@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "priority_P0": [
+    "True aligned orthographic front/right/back/left or calibrated multi-view photographs",
+    "Neutral closeups face front/right/left with ears visible",
+    "Measured underbust, shoulder width, torso depths, limb lengths, head dimensions",
+    "Hand and foot calibrated front/side/top views",
+    "Approval of silhouette and cross-section hypotheses"
+  ],
+  "priority_P1": [
+    "A-pose rest reference or validated pose conversion",
+    "Manifold unified quad mesh and retopology",
+    "Joint centers, rotation axes, fingers and toes",
+    "UV and skin weights"
+  ],
+  "priority_P2": [
+    "PBR textures, eye materials, hair groom, deformation tests"
+  ],
+  "no_fabrication": [
+    "No left/top/bottom view is synthesized as observation",
+    "No actual facial depth is asserted",
+    "No bra size asserted",
+    "Weight is metadata, not mesh mass"
+  ],
+  "acceptance_targets_proposed": {
+    "height_cm_tolerance": 0.5,
+    "bust_waist_hip_cm_tolerance": 0.5,
+    "note": "Proposed for final mesh in neutral pose; not an achieved reconstruction result."
+  }
+}

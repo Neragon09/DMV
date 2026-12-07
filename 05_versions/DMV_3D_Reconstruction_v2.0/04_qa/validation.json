@@ -1,0 +1,98 @@
+{
+  "tolerance_cm": 0.5,
+  "60k": {
+    "vertices": 30002,
+    "triangles": 60000,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler_number": 2,
+    "height_cm": 165.00210463581607,
+    "floor_z_cm": -0.002074118237942457,
+    "height_pass": true,
+    "cross_sections": {
+      "bust": {
+        "z_cm": 119.593,
+        "target_cm": 92,
+        "mesh_cm": 91.9899264020896,
+        "error_cm": -0.010073597910405852,
+        "pass": true,
+        "loop_count": 3
+      },
+      "waist": {
+        "z_cm": 104.671,
+        "target_cm": 58,
+        "mesh_cm": 58.02181538964082,
+        "error_cm": 0.02181538964082108,
+        "pass": true,
+        "loop_count": 3
+      },
+      "hip": {
+        "z_cm": 87.616,
+        "target_cm": 94,
+        "mesh_cm": 93.85342638561931,
+        "error_cm": -0.14657361438068506,
+        "pass": true,
+        "loop_count": 3
+      }
+    }
+  },
+  "dense": {
+    "vertices": 234916,
+    "triangles": 469828,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler_number": 2,
+    "height_cm": 165.00003004074097,
+    "floor_z_cm": 4.76837158203125e-07,
+    "height_pass": true,
+    "cross_sections": {
+      "bust": {
+        "z_cm": 119.593,
+        "target_cm": 92,
+        "mesh_cm": 91.98944159282428,
+        "error_cm": -0.010558407175722095,
+        "pass": true,
+        "loop_count": 3
+      },
+      "waist": {
+        "z_cm": 104.671,
+        "target_cm": 58,
+        "mesh_cm": 58.01618663013256,
+        "error_cm": 0.016186630132558832,
+        "pass": true,
+        "loop_count": 3
+      },
+      "hip": {
+        "z_cm": 87.616,
+        "target_cm": 94,
+        "mesh_cm": 93.85845887945584,
+        "error_cm": -0.14154112054416146,
+        "pass": true,
+        "loop_count": 3
+      }
+    }
+  },
+  "checks_not_performed": [
+    "Blender execution",
+    "self-intersection test",
+    "deformation",
+    "identity match",
+    "camera calibrated overlay",
+    "physical weight"
+  ],
+  "weight_kg_metadata": 49,
+  "file_roundtrip": {
+    "obj": {
+      "height_m": 1.65002105,
+      "triangles": 60000,
+      "watertight": true
+    },
+    "glb": {
+      "height_m_y_up": 1.6500210749691178,
+      "triangles": 60000,
+      "watertight": true
+    }
+  }
+}

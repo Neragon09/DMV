@@ -1,0 +1,14 @@
+# Changelog
+- v4.6.1: consolidation, import lịch sử văn bản nguyên byte, manifest 209 member, Drive bổ sung v4.5; không thay đổi mesh.
+- v4.6: hm08 thật, crop đầu/cổ, fitting sơ bộ trên 600 điểm từ v4.4, candidate riêng; Actions build #2 thành công. Chưa duyệt identity.
+- v4.5: kit tự tải/tách/fit, test fixture tổng hợp; nguồn tải bị chặn tại thời điểm phát hành.
+- v4.4: làm mượt mesh v4.3, kit template; fallback full-body.
+- v4.3: local facial topology prototype.
+- v4.2: reference-based facial fitting prototype.
+- v4.1: facial refinement prototype.
+- v4.0: facial sculpt prototype.
+- v3.0: anatomical body mesh.
+- v2.0: human base mesh.
+- v1.0: reconstruction dataset.
+
+Các bản v1.0–v4.5 là snapshot nhập lại; không phải lịch sử commit nguyên bản. Xem README và QA theo từng phiên bản để phân biệt kết quả và giới hạn.

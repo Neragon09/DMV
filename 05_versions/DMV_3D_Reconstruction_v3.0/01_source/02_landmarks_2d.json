@@ -1,0 +1,256 @@
+{
+  "version": "1.0",
+  "units": "cm",
+  "coordinate_system": {
+    "X": "subject right positive (front image left)",
+    "Y": "posterior positive (right profile image left)",
+    "Z": "up from floor",
+    "origin": "floor beneath estimated pelvis midline"
+  },
+  "status_legend": {
+    "L": "locked user target",
+    "E": "2D visual estimate, approximate",
+    "H": "hypothesis for proxy geometry, not a measurement",
+    "U": "unknown"
+  },
+  "source": "01_sources/turnaround_original.png",
+  "calibration": {
+    "front_and_right_crop_crown_y_px": 16,
+    "floor_y_px": 790,
+    "cm_per_pixel": 0.2131782945736434,
+    "warning": "Hair crown used as proxy for vertex; perspective, pose and view alignment not verified. This is not camera calibration."
+  },
+  "landmarks": [
+    {
+      "id": "hair_crown_proxy",
+      "front_px": [
+        142,
+        16
+      ],
+      "right_px": [
+        96,
+        16
+      ],
+      "projected_z_cm": 165.0,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "chin",
+      "front_px": [
+        143,
+        130
+      ],
+      "right_px": [
+        139,
+        126
+      ],
+      "projected_z_cm": 140.698,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "neck_base",
+      "front_px": [
+        142,
+        158
+      ],
+      "right_px": [
+        94,
+        152
+      ],
+      "projected_z_cm": 134.729,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "shoulder_R",
+      "front_px": [
+        62,
+        176
+      ],
+      "right_px": [
+        88,
+        175
+      ],
+      "projected_z_cm": 130.891,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "shoulder_L",
+      "front_px": [
+        220,
+        176
+      ],
+      "right_px": null,
+      "projected_z_cm": 130.891,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "elbow_R",
+      "front_px": [
+        43,
+        296
+      ],
+      "right_px": [
+        88,
+        299
+      ],
+      "projected_z_cm": 105.31,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "elbow_L",
+      "front_px": [
+        237,
+        296
+      ],
+      "right_px": null,
+      "projected_z_cm": 105.31,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "wrist_R",
+      "front_px": [
+        29,
+        418
+      ],
+      "right_px": [
+        113,
+        412
+      ],
+      "projected_z_cm": 79.302,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "wrist_L",
+      "front_px": [
+        245,
+        418
+      ],
+      "right_px": null,
+      "projected_z_cm": 79.302,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "waist_center",
+      "front_px": [
+        140,
+        299
+      ],
+      "right_px": [
+        114,
+        299
+      ],
+      "projected_z_cm": 104.671,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "hip_level",
+      "front_px": [
+        140,
+        379
+      ],
+      "right_px": [
+        98,
+        379
+      ],
+      "projected_z_cm": 87.616,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "crotch_surface",
+      "front_px": [
+        140,
+        416
+      ],
+      "right_px": null,
+      "projected_z_cm": 79.729,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "knee_R",
+      "front_px": [
+        109,
+        572
+      ],
+      "right_px": [
+        96,
+        572
+      ],
+      "projected_z_cm": 46.473,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "knee_L",
+      "front_px": [
+        171,
+        572
+      ],
+      "right_px": null,
+      "projected_z_cm": 46.473,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "ankle_R",
+      "front_px": [
+        108,
+        748
+      ],
+      "right_px": [
+        89,
+        748
+      ],
+      "projected_z_cm": 8.953,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "ankle_L",
+      "front_px": [
+        171,
+        748
+      ],
+      "right_px": null,
+      "projected_z_cm": 8.953,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "floor_R",
+      "front_px": [
+        108,
+        790
+      ],
+      "right_px": [
+        95,
+        790
+      ],
+      "projected_z_cm": 0.0,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    },
+    {
+      "id": "floor_L",
+      "front_px": [
+        171,
+        790
+      ],
+      "right_px": null,
+      "projected_z_cm": 0.0,
+      "status": "E",
+      "warning": "surface/pose proxy; not joint center"
+    }
+  ]
+}

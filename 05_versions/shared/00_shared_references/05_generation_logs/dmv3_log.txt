@@ -1,0 +1,106 @@
+field (268, 160, 706)
+parts [740250]
+dense 740250 [('bust', (91.99999999991762, 3)), ('waist', (58.000000000013344, 3)), ('hip', (93.99999999999986, 3))]
+/mnt/data/DMV_3D_Reconstruction_v3.0/06_generator/generate.py:68: DeprecationWarning: Call to deprecated method SetCells. (Use ImportLegacyFormat or SetData instead.) -- Deprecated since version 9.6.0.
+  poly=vtk.vtkPolyData();pts=vtk.vtkPoints();pts.SetData(numpy_to_vtk(np.ascontiguousarray(m.vertices),deep=True));poly.SetPoints(pts);cells=vtk.vtkCellArray();arr=np.column_stack((np.full(len(m.faces),3),m.faces)).astype(np.int64).ravel();cells.SetCells(len(m.faces),numpy_to_vtk(arr,deep=True,array_type=vtk.VTK_ID_TYPE));poly.SetPolys(cells);d=vtk.vtkQuadricDecimation();d.SetInputData(poly);d.SetTargetReduction(1-count/len(m.faces));d.VolumePreservationOn();d.Update();o=d.GetOutput();return trimesh.Trimesh(vtk_to_numpy(o.GetPoints().GetData()),vtk_to_numpy(o.GetPolys().GetData()).reshape(-1,4)[:,1:],process=True)
+/mnt/data/DMV_3D_Reconstruction_v3.0/06_generator/generate.py:68: DeprecationWarning: Call to deprecated method GetData. (Use ExportLegacyFormat, or GetOffsetsArray/GetConnectivityArray instead.) -- Deprecated since version 9.6.0.
+  poly=vtk.vtkPolyData();pts=vtk.vtkPoints();pts.SetData(numpy_to_vtk(np.ascontiguousarray(m.vertices),deep=True));poly.SetPoints(pts);cells=vtk.vtkCellArray();arr=np.column_stack((np.full(len(m.faces),3),m.faces)).astype(np.int64).ravel();cells.SetCells(len(m.faces),numpy_to_vtk(arr,deep=True,array_type=vtk.VTK_ID_TYPE));poly.SetPolys(cells);d=vtk.vtkQuadricDecimation();d.SetInputData(poly);d.SetTargetReduction(1-count/len(m.faces));d.VolumePreservationOn();d.Update();o=d.GetOutput();return trimesh.Trimesh(vtk_to_numpy(o.GetPoints().GetData()),vtk_to_numpy(o.GetPolys().GetData()).reshape(-1,4)[:,1:],process=True)
+{
+  "version": "3.0",
+  "status": "procedural anatomical proxy, not verified identity",
+  "tolerance_cm": 0.5,
+  "dense": {
+    "vertices": 370127,
+    "triangles": 740250,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler_number": 2,
+    "height_cm": 165.0,
+    "floor_z_cm": 0.0,
+    "cross_sections": {
+      "bust": {
+        "z_cm": 119.593,
+        "target_cm": 92,
+        "mesh_cm": 91.99999999991762,
+        "error_cm": -8.238032478402602e-11,
+        "pass": true,
+        "loop_count": 3
+      },
+      "waist": {
+        "z_cm": 104.671,
+        "target_cm": 58,
+        "mesh_cm": 58.000000000013344,
+        "error_cm": 1.3343992577574681e-11,
+        "pass": true,
+        "loop_count": 3
+      },
+      "hip": {
+        "z_cm": 87.616,
+        "target_cm": 94,
+        "mesh_cm": 93.99999999999986,
+        "error_cm": -1.4210854715202004e-13,
+        "pass": true,
+        "loop_count": 3
+      }
+    }
+  },
+  "standard": {
+    "vertices": 60002,
+    "triangles": 120000,
+    "watertight": true,
+    "winding_consistent": true,
+    "connected_components": 1,
+    "euler_number": 2,
+    "height_cm": 164.99829946135287,
+    "floor_z_cm": 0.0004188003658782691,
+    "cross_sections": {
+      "bust": {
+        "z_cm": 119.593,
+        "target_cm": 92,
+        "mesh_cm": 91.9988483583882,
+        "error_cm": -0.0011516416117984818,
+        "pass": true,
+        "loop_count": 3
+      },
+      "waist": {
+        "z_cm": 104.671,
+        "target_cm": 58,
+        "mesh_cm": 58.00346936796373,
+        "error_cm": 0.003469367963731429,
+        "pass": true,
+        "loop_count": 3
+      },
+      "hip": {
+        "z_cm": 87.616,
+        "target_cm": 94,
+        "mesh_cm": 93.9983843205971,
+        "error_cm": -0.0016156794029029697,
+        "pass": true,
+        "loop_count": 3
+      }
+    }
+  },
+  "discarded_components_faces": [],
+  "weight_kg_metadata": 49,
+  "checks_not_performed": [
+    "Blender execution",
+    "self intersection",
+    "deformation",
+    "camera calibrated overlay",
+    "physical mass",
+    "anatomical validation by specialist"
+  ],
+  "roundtrip": {
+    "obj": {
+      "faces": 120000,
+      "watertight": true,
+      "height_m": 1.64998299
+    },
+    "glb": {
+      "faces": 120000,
+      "watertight": true,
+      "height_m": 1.6499830327607015
+    }
+  }
+}

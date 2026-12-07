@@ -1,3 +1,11 @@
-# DMV 3D reconstruction
+# DMV 3D Master — v4.6.1
+Kho phát triển private. Đây là bản consolidation, không phải mesh release mới.
 
-Private development repository. Google Drive stores historical versions v1.0–v4.4 and large assets; v4.5 is an automation kit. v4.6 targets actual MakeHuman hm08 extraction and preliminary head fitting. Body v4.4 remains the fallback until identity and neck integration are validated.
+Bắt đầu với [AGENTS.md](AGENTS.md), [roadmap](00_project/ROADMAP.md), [requirements](02_requirements/locked_measurements.md), [changelog](CHANGELOG.md), [asset registry](09_asset_registry/README.md).
+- [05_versions](05_versions): bản sao nguyên byte tài liệu, script, JSON, CSV và log từ v1.0–v4.5; thư mục phiên bản ngang hàng.
+- [v4.6](v4.6): MakeHuman head candidate, QA, preview và pipeline hiện hành; giữ nguyên đường dẫn cho Actions.
+- [Google Drive](https://drive.google.com/drive/folders/1MztjMF102dTtCGEdlKeC3qnutH317QrE): 10 ZIP lịch sử, ảnh nguồn, mesh lớn, dữ liệu nhị phân. [Manifest](09_asset_registry/manifest.json) ghi SHA-256 từng ZIP và từng member.
+- v4.4 là full-body fallback; v4.6 chỉ là đầu ứng viên, chưa duyệt nhận diện, chưa nối cổ.
+- Rebuild v4.6: `node v4.6/pipeline/fit_head.mjs`; [QA workflow](.github/workflows/dmv-v46-qa.yml).
+
+Khôi phục bản build lịch sử: tải ZIP từ Drive, giữ cấu trúc thư mục gốc, đọc README riêng của phiên bản. Bản Git chỉ chứa phần văn bản của các ZIP lịch sử, không phải môi trường build độc lập. Không thay đổi quyền chia sẻ hoặc công khai dữ liệu mẫu.

@@ -1,0 +1,2 @@
+# Kiến trúc
+GitHub private: tài liệu, script, tham số, QA, version snapshot; Drive private: ZIP nguồn và tài sản nhị phân. v4.6 giữ layout hiện hữu. Bản build lịch sử cần giải nén ZIP ngang hàng vì script có phụ thuộc tương đối. v4.6 Node script đọc head hm08 crop + target_sample_mm.json, ghi aligned/candidate và fit_report. Actions kiểm thử numerical gates, không chứng minh nhận diện hay Blender runtime.

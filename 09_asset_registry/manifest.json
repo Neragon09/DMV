@@ -1,0 +1,1410 @@
+{
+  "archives": [
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "bytes": 3862781,
+      "sha256": "0172fef05d43f3ea82bc494d4a29980cb0fc5b2ad711909b8c987ecf4a9f4e20"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "bytes": 11142187,
+      "sha256": "c22d2694d4052db192c2dc0dc4348d7e0ee31dcb920ebdf1ea91496e58cc8f54"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "bytes": 8958932,
+      "sha256": "02c627fc3bdbfd2aac429868ee445c42f543b9deab91ec0c0f426128421f1ff3"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "bytes": 8202907,
+      "sha256": "d9b052f3ab188153647bcec06fc4bf6dac28192f6ab08bd3b1f6263535a121d9"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "bytes": 15859100,
+      "sha256": "d4a8ab1d1385ba306ef1e244185505666810a535b67b1da48a559164fa642632"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "bytes": 43814682,
+      "sha256": "0bbe70cfa1d7c8e780857c4127d9c7b3a486fbafd9e6c1101112b12ace5bd5c9"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "bytes": 23444168,
+      "sha256": "4f2844c3997f00fb4a8fd8a0911c1ed62267f04f0c5aa27a58e3db4806099a59"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "bytes": 26060846,
+      "sha256": "1291116038dd91e1710b883309866e23316b921e810d47abf8a2a6f5141f9931"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "bytes": 33875717,
+      "sha256": "83c59aa5a0e2a838bd74fbe5636ce551cc123d2cf0b9e56f6e05a70e324cf004"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "bytes": 33922934,
+      "sha256": "1f3399909c3b8b4cfbfb7fe708c5fa1b1267c86c0b5e9266049f63d05f296072"
+    }
+  ],
+  "members": [
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/RUN_V45_WINDOWS.bat",
+      "bytes": 152,
+      "sha256": "40cfeae4377b2443a5375337f4916be17f965ca07eab65ce47554abf4abe2891",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/RUN_V45_WINDOWS.bat"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/README_VI.md",
+      "bytes": 3122,
+      "sha256": "d075116e248120f234747f7750c28fd8b12ec168d6b328706d1831a192b72541",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/README_VI.md"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/requirements.txt",
+      "bytes": 37,
+      "sha256": "a96cb5e34e27e995f9e7cf6c2dcb8b4ab1b1e17d6b97b025ccb7aa3d13927e4d",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/requirements.txt"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/MANIFEST.json",
+      "bytes": 1697,
+      "sha256": "dc48df0e293645e0d9764cf095953780abff623eb1ae12a60dd8f98018afad5a",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/MANIFEST.json"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/06_pipeline/run_v45.py",
+      "bytes": 7245,
+      "sha256": "5d628574a46f591f5c5fc730101b26a719d6d582debbcd7f22373e70bd824d3a",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/06_pipeline/run_v45.py"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/01_source/target_landmarks.json",
+      "bytes": 2432,
+      "sha256": "182c532b7515d80d1945932bc5e1471a735464ea97582a1d583adddc66b8ccb1",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/01_source/target_landmarks.json"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/01_source/target_head_points.npz",
+      "bytes": 3277761,
+      "sha256": "6e298c374d65c187e73bec780fa8be75372f93b48039dd8a56ac124d9cdeae25"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/01_source/SOURCE.md",
+      "bytes": 525,
+      "sha256": "042dc582680885f1f89a139b6c61e4c8719abb31e2deb966208bc79060460dc4",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/01_source/SOURCE.md"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/01_source/landmark_fit.json",
+      "bytes": 7250,
+      "sha256": "cafc35f9d7fd6026f53d40a1c4b128b96fd1cf596081121c627935a3042c936e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/01_source/landmark_fit.json"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/01_source/primary_face.jpg",
+      "bytes": 100403,
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/04_qa/v44_validation_reference.json",
+      "bytes": 2127,
+      "sha256": "6460ba2617dcb0bfb8a688c277617fa2862b60c40583c621e404f7ef8c00ea62",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/04_qa/v44_validation_reference.json"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/04_qa/pipeline_self_test.json",
+      "bytes": 782,
+      "sha256": "a4d042fdabbf2769044a59852d032361e190755dc08c42849b7a94bd809ccb7e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/04_qa/pipeline_self_test.json"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/04_qa/baseline_body.json",
+      "bytes": 648,
+      "sha256": "a05741ee49e2608922ef9e19b1f14ef6bd3d7a3501f2b07d14a5f1fd1cab1b66",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/04_qa/baseline_body.json"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/04_qa/validation.json",
+      "bytes": 358,
+      "sha256": "b4517a98a2d56c4eaded0479f32d4bd58941ef898ed811a645ed2d3ab75f9e26",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/05_preview/v44_baseline_NOT_v45.png",
+      "bytes": 429632,
+      "sha256": "4496078d19dcf19bff9bacda1d8ad86f1edc31f59ff1c82ae345c536bea55d18"
+    },
+    {
+      "archive": "DMV_3D_Reconstruction_v4.5.zip",
+      "member": "DMV_3D_Reconstruction_v4.5/03_blender/preview_candidate.py",
+      "bytes": 913,
+      "sha256": "fb4946839e3a4f348ae38204bc4ceee2405a5cf7b9bda5a67c928c7c2ae3a91d",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.5/03_blender/preview_candidate.py"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/01_original_references/DMV_BODY_STANDING_v005_photo_review_v001.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/01_original_references/DMV_origin_face_model.jpg",
+      "bytes": 100403,
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/02_visual_sheets/anatomical_anthropometric_AI_unverified.png",
+      "bytes": 2258497,
+      "sha256": "79f0d6b40dffca462804bb6d9181ad13166c37b386abb5c27763fd80bcd0a3b9"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/02_visual_sheets/DMV_v42_facial_identity_AI_unverified.png",
+      "bytes": 2287379,
+      "sha256": "69758fcd57ec4c5a1511882c93c99d57cbad015e7e9cd15b0b4c7b62085fb2c3"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/03_earlier_context/ao_dai_original.png",
+      "bytes": 780646,
+      "sha256": "633ff97a5c8d7b6e4b19006531f0b9592c5545ac6ef7b6f5d21ff81a66010306"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/03_earlier_context/ao_dai_AI_outpaint.png",
+      "bytes": 2067973,
+      "sha256": "fe9e2c28c2d07b04d682c9fa8dbbac2ea8bc577b2290fef2e8bb9c329d9ce625"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/04_inspection_images/check_dmv_sheet.png",
+      "bytes": 361443,
+      "sha256": "05add837f4bbba6da92ba8656b04d9fcdf0dab8f1c994da83153bae81e5066fa"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/04_inspection_images/face_front_crop_v4inspect.png",
+      "bytes": 132300,
+      "sha256": "c92a6ae152703a4096326a1817bbeff84276649c850d87b7c26e3c80c7dc9eef"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/04_inspection_images/face_right_crop_v4inspect.png",
+      "bytes": 156804,
+      "sha256": "527de822ba0639893ca753607c2f9a84fd842aebc5e284347041acef86f59e65"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/04_inspection_images/face_grid_temp.png",
+      "bytes": 330582,
+      "sha256": "d410579757bf1e258f814eff2ce53cbfd4ba9cf2e1edf4baf86039dfba86af78"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/04_inspection_images/face_inspect.png",
+      "bytes": 150122,
+      "sha256": "5bd0dbfe5fcd43baccd1ff135d9b436b78a3ce2c2b2256c8539a41e90fb57e17"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/04_inspection_images/front_inspect.png",
+      "bytes": 268890,
+      "sha256": "3018f6004d417e053b9546c841ab73f1b2a44c1cc99c0d4fa8a35117d8e5c92f"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/04_inspection_images/side_inspect.png",
+      "bytes": 194984,
+      "sha256": "4b5a13a0f8be0854f003900bc94dc4a3bb953596a6fed13e29125fb0b6e07f2e"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/05_generation_logs/dmv3_log.txt",
+      "bytes": 4183,
+      "sha256": "d65b84d85d049277a88d5d8b02e66f4192e74cde97c7fa0186b2dde0a5b1a722",
+      "git_path": "05_versions/shared/00_shared_references/05_generation_logs/dmv3_log.txt"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/05_generation_logs/dmv42_log.txt",
+      "bytes": 2676,
+      "sha256": "b8d6aa9fcdf7324d1ad4124dbbff0f126121319a99a6e26dd9343fd771814ad2",
+      "git_path": "05_versions/shared/00_shared_references/05_generation_logs/dmv42_log.txt"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/05_generation_logs/dmv43_log.txt",
+      "bytes": 2351,
+      "sha256": "63d81e15c4aec555ec9dab1829f28629a49dcc40dddbaa8f51555a9ae63907e7",
+      "git_path": "05_versions/shared/00_shared_references/05_generation_logs/dmv43_log.txt"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/00_shared_references/05_generation_logs/dmv44_log.txt",
+      "bytes": 1840,
+      "sha256": "526fb7e62928301241a5f04204f7d0014b906d8879cef23136e1e87fa5cc5bea",
+      "git_path": "05_versions/shared/00_shared_references/05_generation_logs/dmv44_log.txt"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/README_VI.md",
+      "bytes": 2727,
+      "sha256": "aef517f6eaa7a041d9900ea49a42168a9c0226dbebcce05be37dde7092d25f4a",
+      "git_path": "05_versions/shared/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_shared.zip",
+      "member": "DMV_3D_MASTER/MANIFEST.json",
+      "bytes": 39021,
+      "sha256": "3c5ce9937b34f34433b506ecc9f0bc883915bf22fe63de868a555bef10b70599",
+      "git_path": "05_versions/shared/MANIFEST.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/01_sources/previous_AI_sheet_unverified.png",
+      "bytes": 2258497,
+      "sha256": "79f0d6b40dffca462804bb6d9181ad13166c37b386abb5c27763fd80bcd0a3b9"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/01_sources/turnaround_original.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/back.png",
+      "bytes": 232079,
+      "sha256": "b8192c873092d15d730c72ec156272e29b36ba6290b05d711433e04eaffdc380"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/front.png",
+      "bytes": 238489,
+      "sha256": "9f936ca0b9229e9d3f80939a4c3ace9c174240ce62544c6d5567dbf3995d1b73"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/front_3q.png",
+      "bytes": 211733,
+      "sha256": "4c556a29c55b27c77c610c34720f2ecfea20ec7d97d7b3a0e783cce036063f9b"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/rear_3q.png",
+      "bytes": 195603,
+      "sha256": "cddbb800ad0bd4b7c8f4692bceefcd6087387d04676e9eb4bff892fda6dcab6a"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/right.png",
+      "bytes": 173284,
+      "sha256": "810e6d3e3664bb8f69af4f918bce386db24fb3371c2b43c09f9890688786437a"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/sheet_01_aligned_views.png",
+      "bytes": 1674548,
+      "sha256": "7b89e37fb2d7efc9db87ba36f4698326e7e8eefe6f05fb488e67347cbaf568ee"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/sheet_02_cross_sections.png",
+      "bytes": 749127,
+      "sha256": "77a9d1f47fd71f7d4d0667d02574590da6fddffe654e34d73d0f7d72d4a038e0"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/02_reference_views/sheet_03_facial_geometry.png",
+      "bytes": 864606,
+      "sha256": "88abc3cd463dc75bea0a03a4f230c1f84f02d777d0b1f0f3e452b522a67f91da"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/03_geometry/00_manifest.json",
+      "bytes": 2144,
+      "sha256": "3084392c98e9bd2bad6033328890aa7ecd737cb36bd08fe3401a6114f6904aec",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/03_geometry/00_manifest.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/03_geometry/01_cross_sections.csv",
+      "bytes": 1542,
+      "sha256": "ad22027342e40c7fea817f1b442d678b14c165b7856f2b64993e51f3f81826de",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/03_geometry/01_cross_sections.csv"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/03_geometry/01_cross_sections.json",
+      "bytes": 327266,
+      "sha256": "c9c74f5cbd421fb6a34fce505d3ad379cc7cf49112e1a4ce082801c0dbc63583",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/03_geometry/01_cross_sections.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/03_geometry/02_landmarks_2d.json",
+      "bytes": 5135,
+      "sha256": "1023bd297df1973df80499e992a711abddcf88dd6c7b022c734597c80256d3b4",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/03_geometry/02_landmarks_2d.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/03_geometry/03_facial_geometry.json",
+      "bytes": 2966,
+      "sha256": "4a503f8c5fa992accca64f9761ac37e05c66b9448cb898b397a5edd7e8051d9e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/03_geometry/03_facial_geometry.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/03_geometry/04_joint_coordinates.json",
+      "bytes": 6077,
+      "sha256": "23a8040236d070232a5b1783aa76d4df5a3af0cbca6662b0e2b56b26a48d7b25",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/03_geometry/04_joint_coordinates.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/03_geometry/05_unknowns_and_requirements.json",
+      "bytes": 1105,
+      "sha256": "c032041ade2b4dd754d7e79d4fee7835f1a48dc8a46f2408218ae839b38a21dc",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/03_geometry/05_unknowns_and_requirements.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/04_blender/build_reference_scene.py",
+      "bytes": 6189,
+      "sha256": "0898ec16d5158ddd275104c80d1d914f2adccc892cfe676664076341a513c037",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/04_blender/build_reference_scene.py"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/05_qa/validation.json",
+      "bytes": 881,
+      "sha256": "e0c9d4be6f35df656fce8a687a57c48057f5e5c2793d516ae56a05be7f7b1948",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/05_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v1.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v1.0/README_VI.md",
+      "bytes": 5117,
+      "sha256": "b1e2463aa070f668b9553d41759d0a8ce127241e44beb5db8d3cbd2a814b7ff0",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v1.0/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/00_manifest.json",
+      "bytes": 2144,
+      "sha256": "3084392c98e9bd2bad6033328890aa7ecd737cb36bd08fe3401a6114f6904aec",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/01_source/00_manifest.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/01_cross_sections.json",
+      "bytes": 327266,
+      "sha256": "c9c74f5cbd421fb6a34fce505d3ad379cc7cf49112e1a4ce082801c0dbc63583",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/01_source/01_cross_sections.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/02_landmarks_2d.json",
+      "bytes": 5135,
+      "sha256": "1023bd297df1973df80499e992a711abddcf88dd6c7b022c734597c80256d3b4",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/01_source/02_landmarks_2d.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/03_facial_geometry.json",
+      "bytes": 2966,
+      "sha256": "4a503f8c5fa992accca64f9761ac37e05c66b9448cb898b397a5edd7e8051d9e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/01_source/03_facial_geometry.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/04_joint_coordinates.json",
+      "bytes": 6077,
+      "sha256": "23a8040236d070232a5b1783aa76d4df5a3af0cbca6662b0e2b56b26a48d7b25",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/01_source/04_joint_coordinates.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/05_unknowns_and_requirements.json",
+      "bytes": 1105,
+      "sha256": "c032041ade2b4dd754d7e79d4fee7835f1a48dc8a46f2408218ae839b38a21dc",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/01_source/05_unknowns_and_requirements.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/back.png",
+      "bytes": 232079,
+      "sha256": "b8192c873092d15d730c72ec156272e29b36ba6290b05d711433e04eaffdc380"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/front.png",
+      "bytes": 238489,
+      "sha256": "9f936ca0b9229e9d3f80939a4c3ace9c174240ce62544c6d5567dbf3995d1b73"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/front_3q.png",
+      "bytes": 211733,
+      "sha256": "4c556a29c55b27c77c610c34720f2ecfea20ec7d97d7b3a0e783cce036063f9b"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/rear_3q.png",
+      "bytes": 195603,
+      "sha256": "cddbb800ad0bd4b7c8f4692bceefcd6087387d04676e9eb4bff892fda6dcab6a"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/right.png",
+      "bytes": 173284,
+      "sha256": "810e6d3e3664bb8f69af4f918bce386db24fb3371c2b43c09f9890688786437a"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/01_source/v2_profile_parameters.json",
+      "bytes": 5594,
+      "sha256": "4d84200e761df920022a03656118f9883bdb222432da46d060dd530d5ee3e57e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/01_source/v2_profile_parameters.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/02_mesh/DMV_BaseMesh_60k.glb",
+      "bytes": 1081068,
+      "sha256": "4ebc92b03727b595fc7b61c78915fd7ca5a7187711e72ca8fdd87c616f13d17a"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/02_mesh/DMV_BaseMesh_60k.obj",
+      "bytes": 2214415,
+      "sha256": "82bb96a22ffada0e53207399eabc2828eb631316f6c36e8fef2262c919827bc0"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/02_mesh/DMV_BaseMesh_dense.obj",
+      "bytes": 18600569,
+      "sha256": "dd0147f14ee0ab0190d0ed3f1bc0b790feeca366324d8492508c0e43cb57ea4b"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/02_mesh/DMV_gray.mtl",
+      "bytes": 76,
+      "sha256": "bf82fd3614245141e74621fe49c9703ea808b8c8e4aa836baf329a98f692081c"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/03_blender/build_dmv_blend.py",
+      "bytes": 3815,
+      "sha256": "5260ca1fadd69625c83f165a919afae86a269c5dcc1ecc9212ba3297ff537829",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/03_blender/build_dmv_blend.py"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/04_qa/validation.json",
+      "bytes": 2295,
+      "sha256": "a3af214ea98b73b57742d56051ad92dadeac14227fd64dfd46d54ce971853981",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/05_preview/DMV_v2_mesh_preview.png",
+      "bytes": 267693,
+      "sha256": "2f88c3483bdc303c556cb1c5cf79d9c93fd982c213c8b4d2453d1f905adea109"
+    },
+    {
+      "archive": "DMV_MASTER_v2.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v2.0/README_VI.md",
+      "bytes": 2941,
+      "sha256": "45ad8ceb768983c62b38ed0b4d56342b552440c37c495dd6e315819d2a14f932",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v2.0/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/00_manifest.json",
+      "bytes": 2144,
+      "sha256": "3084392c98e9bd2bad6033328890aa7ecd737cb36bd08fe3401a6114f6904aec",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/00_manifest.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/01_cross_sections.json",
+      "bytes": 327266,
+      "sha256": "c9c74f5cbd421fb6a34fce505d3ad379cc7cf49112e1a4ce082801c0dbc63583",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/01_cross_sections.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/02_landmarks_2d.json",
+      "bytes": 5135,
+      "sha256": "1023bd297df1973df80499e992a711abddcf88dd6c7b022c734597c80256d3b4",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/02_landmarks_2d.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/03_facial_geometry.json",
+      "bytes": 2966,
+      "sha256": "4a503f8c5fa992accca64f9761ac37e05c66b9448cb898b397a5edd7e8051d9e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/03_facial_geometry.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/04_joint_coordinates.json",
+      "bytes": 6077,
+      "sha256": "23a8040236d070232a5b1783aa76d4df5a3af0cbca6662b0e2b56b26a48d7b25",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/04_joint_coordinates.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/05_unknowns_and_requirements.json",
+      "bytes": 1105,
+      "sha256": "c032041ade2b4dd754d7e79d4fee7835f1a48dc8a46f2408218ae839b38a21dc",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/05_unknowns_and_requirements.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/back.png",
+      "bytes": 232079,
+      "sha256": "b8192c873092d15d730c72ec156272e29b36ba6290b05d711433e04eaffdc380"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/front.png",
+      "bytes": 238489,
+      "sha256": "9f936ca0b9229e9d3f80939a4c3ace9c174240ce62544c6d5567dbf3995d1b73"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/front_3q.png",
+      "bytes": 211733,
+      "sha256": "4c556a29c55b27c77c610c34720f2ecfea20ec7d97d7b3a0e783cce036063f9b"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/rear_3q.png",
+      "bytes": 195603,
+      "sha256": "cddbb800ad0bd4b7c8f4692bceefcd6087387d04676e9eb4bff892fda6dcab6a"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/right.png",
+      "bytes": 173284,
+      "sha256": "810e6d3e3664bb8f69af4f918bce386db24fb3371c2b43c09f9890688786437a"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/turnaround_original.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/v2_profile_parameters.json",
+      "bytes": 5594,
+      "sha256": "4d84200e761df920022a03656118f9883bdb222432da46d060dd530d5ee3e57e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/v2_profile_parameters.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/01_source/v3_anatomical_parameters.json",
+      "bytes": 4915,
+      "sha256": "5f42e477215e428d856a7629ad64ed09d15677ac5dc5afd05f5368e3a84867ee",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/01_source/v3_anatomical_parameters.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/02_mesh/DMV_Anatomical_120k.glb",
+      "bytes": 2401064,
+      "sha256": "cdc0b423dbe42c4ca48a59386ccec12275b310bc307169258949c6ff88613524"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/02_mesh/DMV_Anatomical_120k.obj",
+      "bytes": 4497275,
+      "sha256": "e7ac68aa85675ef21250c296d53f4f19a6de71c50eb8b04f5c28fd67053a947f"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/02_mesh/DMV_Anatomical_dense.obj",
+      "bytes": 29690290,
+      "sha256": "addcf7ba9d8aec9f65ef84d985b44abc567c9316c05c71a11bb00f36c59fc098"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/03_blender/build_dmv_blend.py",
+      "bytes": 3869,
+      "sha256": "03906ba4ab89bb0a5456ec481a4b9073836d3dcc8e6e38d354d18f0c4ced5c07",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/03_blender/build_dmv_blend.py"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/04_qa/digit_topology.json",
+      "bytes": 800,
+      "sha256": "b62ac31f058c4e883c0f27e5555898408aa3aa10f520c01554bcbcbc3d9b4044",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/04_qa/digit_topology.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/04_qa/validation.json",
+      "bytes": 2351,
+      "sha256": "b7637c7e8797d4f7d71d2ce3d15ef0de3611a59947be397c2aa9e23b621ca3a3",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/05_preview/DMV_v3_digit_detail.png",
+      "bytes": 138600,
+      "sha256": "276cf77874a6d9bae889bca40d667dd5080cbcdf328ed859254b53f3e4a084e7"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/05_preview/DMV_v3_mesh_preview.png",
+      "bytes": 316299,
+      "sha256": "65e3b9348d625aac9324c0137cc411261dc2b899bb7607d21304781c914e9ac8"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/06_generator/generate.py",
+      "bytes": 8455,
+      "sha256": "50a24cf6213a0c831bf4de69ff72590761879f06474e32aa7f87f3d1e717afef",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/06_generator/generate.py"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/06_generator/render_preview.py",
+      "bytes": 2919,
+      "sha256": "c682347dc21f4dfae7e41308db1cac86488885827cc922733066d3545671a472",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/06_generator/render_preview.py"
+    },
+    {
+      "archive": "DMV_MASTER_v3.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v3.0/README_VI.md",
+      "bytes": 3160,
+      "sha256": "6ae73257cfc175102823c7c48c8227ec1a76900394b5e0483066151637589609",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v3.0/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/00_manifest.json",
+      "bytes": 2144,
+      "sha256": "3084392c98e9bd2bad6033328890aa7ecd737cb36bd08fe3401a6114f6904aec",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/01_source/00_manifest.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/03_facial_geometry.json",
+      "bytes": 2966,
+      "sha256": "4a503f8c5fa992accca64f9761ac37e05c66b9448cb898b397a5edd7e8051d9e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/01_source/03_facial_geometry.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/facial_sculpt_parameters.json",
+      "bytes": 1274,
+      "sha256": "89415656e516a1893381c5823291fd27f100a64fc2c77db0565d6cba753d7071",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/01_source/facial_sculpt_parameters.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/front.png",
+      "bytes": 238489,
+      "sha256": "9f936ca0b9229e9d3f80939a4c3ace9c174240ce62544c6d5567dbf3995d1b73"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/right.png",
+      "bytes": 173284,
+      "sha256": "810e6d3e3664bb8f69af4f918bce386db24fb3371c2b43c09f9890688786437a"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/turnaround_original.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/01_source/v3_validation.json",
+      "bytes": 2351,
+      "sha256": "b7637c7e8797d4f7d71d2ce3d15ef0de3611a59947be397c2aa9e23b621ca3a3",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/01_source/v3_validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/02_mesh/DMV_Facial_v4.glb",
+      "bytes": 14427656,
+      "sha256": "6db68d35675227c77efd996fd51cad71d035032b6f1a6aa1eafaa89c4177b954"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/02_mesh/DMV_Facial_v4.obj",
+      "bytes": 28917951,
+      "sha256": "26f9ad4c5ba8c3443d94e22928e0b6fd48b032993ebe90d183fe8a94ec093b8b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/02_mesh/DMV_Facial_v4_dense.obj",
+      "bytes": 64836882,
+      "sha256": "13938f6411990d9a12264cfc24714d8d656cb9e59102de0aa7e73d268a6507b0"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/03_blender/build_dmv_blend.py",
+      "bytes": 3841,
+      "sha256": "551b5f927335acd1e5c8bae8266ef86dbdb055357f3c4ac25abd570356dd8108",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/03_blender/build_dmv_blend.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/04_qa/validation.json",
+      "bytes": 1942,
+      "sha256": "dfbcda71356d5bacf83fee8e280e2112c560ee09924416e1f38c988d0e01e2c3",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/05_preview/DMV_v4_face_preview.png",
+      "bytes": 456440,
+      "sha256": "be0b649d7ef88f92169a280efb35c0b5a4d845c6f19b837b3d338eb329cd256d"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/06_generator/render_preview.py",
+      "bytes": 2875,
+      "sha256": "1ae5cc636b501f4792cb8a4be9d28f13ad2e2e2ec7b4e61cf46d5652b44e35a4",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/06_generator/render_preview.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/06_generator/sculpt_face.py",
+      "bytes": 6120,
+      "sha256": "aabd5ac5655e228238c71e96688dd1e480c77f19c6df2e37fa8d21fa38f1d8ba",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/06_generator/sculpt_face.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.0.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.0/README_VI.md",
+      "bytes": 3266,
+      "sha256": "11d3b209101bb16c75c0f81661ec2716dec4579775462e1ec0ac1847200e1413",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.0/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/00_manifest.json",
+      "bytes": 2144,
+      "sha256": "3084392c98e9bd2bad6033328890aa7ecd737cb36bd08fe3401a6114f6904aec",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/01_source/00_manifest.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/03_facial_geometry.json",
+      "bytes": 2966,
+      "sha256": "4a503f8c5fa992accca64f9761ac37e05c66b9448cb898b397a5edd7e8051d9e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/01_source/03_facial_geometry.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/front.png",
+      "bytes": 238489,
+      "sha256": "9f936ca0b9229e9d3f80939a4c3ace9c174240ce62544c6d5567dbf3995d1b73"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/refinement_parameters.json",
+      "bytes": 412,
+      "sha256": "b78a3ef240cb9d8763a9a2b2c9e2a7a547ab1f6f3c68834946304244aef0ee96",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/01_source/refinement_parameters.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/right.png",
+      "bytes": 173284,
+      "sha256": "810e6d3e3664bb8f69af4f918bce386db24fb3371c2b43c09f9890688786437a"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/01_source/turnaround_original.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/02_mesh/DMV_Facial_v41.glb",
+      "bytes": 14963572,
+      "sha256": "0a678a2dfed6609a9872153113ad1b17ab9bfd56f9cfa298e82751db4c586cd1"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/02_mesh/DMV_Facial_v41_body.obj",
+      "bytes": 28922337,
+      "sha256": "8b2ac672f1c24af2f62ade86c034aaedfbc7671877e339f5153a26917d6afd37"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/02_mesh/Eye_L.obj",
+      "bytes": 1049744,
+      "sha256": "9ba247ed4502c30464a564f30e1140815a155db8517a6fcb47325b6d7966225c"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/02_mesh/Eye_R.obj",
+      "bytes": 1059986,
+      "sha256": "e30bd4189101987b3d99d3a8ebc97510794f8c9591053ab511cb95590850a3a5"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/03_blender/build_dmv_blend.py",
+      "bytes": 2238,
+      "sha256": "a409abcb61698ec83e6cee24bd8bf9c6d5c43169a7fcdafcffce8a51ad74080e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/03_blender/build_dmv_blend.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/04_qa/validation.json",
+      "bytes": 1831,
+      "sha256": "04daf6048224aa666f10c69eac4fea8ea8b2c3552547c11f58ba7479fbbb483b",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/05_preview/DMV_v41_face_preview.png",
+      "bytes": 521095,
+      "sha256": "aa1bc72bed321490fc9ee9b5c9729c085d514814b6c9a912b9efae66ecc7690e"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/06_generator/refine_face.py",
+      "bytes": 7303,
+      "sha256": "39e21eb00463ab87db1aaed1d8a99e2b548255d2a4c867b38f54a87cff1ac782",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/06_generator/refine_face.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/06_generator/render_preview.py",
+      "bytes": 3233,
+      "sha256": "501d70558f720733ca4298308ab85ad59460813f7d607e2cd095dc650db746e0",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/06_generator/render_preview.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.1.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.1/README_VI.md",
+      "bytes": 3027,
+      "sha256": "fc8bc4ba8a5d454fa3fbe0dc910499614c31ffe59cdc6fc9e4d3d18132ab6c2f",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.1/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/00_manifest.json",
+      "bytes": 410,
+      "sha256": "f06050b56c2a1170967289f5dc1a1afa19196a6ab9becec969c2663eaf32ee9c",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/01_source/00_manifest.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/AI_visual_reference_unverified.png",
+      "bytes": 2287379,
+      "sha256": "69758fcd57ec4c5a1511882c93c99d57cbad015e7e9cd15b0b4c7b62085fb2c3"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/landmark_fit.json",
+      "bytes": 7250,
+      "sha256": "cafc35f9d7fd6026f53d40a1c4b128b96fd1cf596081121c627935a3042c936e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/01_source/landmark_fit.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/primary_face.jpg",
+      "bytes": 100403,
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/turnaround_original.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/v1_manifest_inherited.json",
+      "bytes": 2144,
+      "sha256": "3084392c98e9bd2bad6033328890aa7ecd737cb36bd08fe3401a6114f6904aec",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/01_source/v1_manifest_inherited.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/01_source/v41_validation.json",
+      "bytes": 1831,
+      "sha256": "04daf6048224aa666f10c69eac4fea8ea8b2c3552547c11f58ba7479fbbb483b",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/01_source/v41_validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/02_mesh/DMV_Facial_v42.glb",
+      "bytes": 14963584,
+      "sha256": "bd620e5eb4c0df9ee8a73eb8e9115a38ae16bc581c0a9c4fb6c5f7bcd6d03693"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/02_mesh/DMV_Facial_v42_body.obj",
+      "bytes": 40826118,
+      "sha256": "4bcabac75ae249c4b244f837fddbe6b9e9d33ee01dcb36dec527b7081846057c"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/02_mesh/Eye_L.obj",
+      "bytes": 1049757,
+      "sha256": "07ca3644b122c5aa56fdea756e1bbfa16655ca4276c18d2a00626bdca0b4695b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/02_mesh/Eye_R.obj",
+      "bytes": 1059999,
+      "sha256": "4a0b3cb800450038c6e3d674e5af2106357e08d104614464aba8af86b7980011"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/03_blender/build_dmv_blend.py",
+      "bytes": 2263,
+      "sha256": "3b9a4165717543a4d1e817ddc7e4c2ae2157ffde66029b4193ac474f5bb48a9c",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/03_blender/build_dmv_blend.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/04_qa/validation.json",
+      "bytes": 2993,
+      "sha256": "57936ed9ef26d6b03f3966cb244305f7ea9aa552ac02fdd335e38c2ac60f2674",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/05_preview/DMV_v42_face_preview.png",
+      "bytes": 455819,
+      "sha256": "3f825916b46ac5338000d254530c2b8876a5f54bc5a1efe55e2b3ed383de4b50"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/05_preview/landmark_overlay.png",
+      "bytes": 307788,
+      "sha256": "f19e0a05ce2eaea8caeaff1df783fb60ec931dbdcd800e33054f9114384c774d"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/06_generator/fit_photo.py",
+      "bytes": 7710,
+      "sha256": "078884371e126bf92994a3a0eca14ab017d07934e11aaf5e52f8d7625b1ae46d",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/06_generator/fit_photo.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/06_generator/render_preview.py",
+      "bytes": 3248,
+      "sha256": "50eb79dc3a53cb1b83553c3167a816edc7123c5e821b9d6f8c3c709c788f9157",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/06_generator/render_preview.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.2.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.2/README_VI.md",
+      "bytes": 3567,
+      "sha256": "38f2e344f23cc94c521810522ffc6026882a06b599146f68be0431abcc70193b",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.2/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/00_manifest.json",
+      "bytes": 447,
+      "sha256": "85fa19c2b3e0746d7e7191f583e216702a5ea3a7c2863420920e00192ef2d243",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/01_source/00_manifest.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/landmark_fit.json",
+      "bytes": 7250,
+      "sha256": "cafc35f9d7fd6026f53d40a1c4b128b96fd1cf596081121c627935a3042c936e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/01_source/landmark_fit.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/patch_rings.json",
+      "bytes": 21510,
+      "sha256": "2151795a912849ed66aa84a27466d7477ec6e0064603e0b4bb2621d8f865efb7",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/01_source/patch_rings.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/primary_face.jpg",
+      "bytes": 100403,
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/turnaround_original.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/01_source/v42_validation.json",
+      "bytes": 2993,
+      "sha256": "57936ed9ef26d6b03f3966cb244305f7ea9aa552ac02fdd335e38c2ac60f2674",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/01_source/v42_validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/02_mesh/DMV_Facial_v43.glb",
+      "bytes": 15046280,
+      "sha256": "aaa3586518f84aca3997eeda7ca734f312ca92265ad73b37dd3bced6d70b2d95"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/02_mesh/DMV_Facial_v43_body.obj",
+      "bytes": 40867896,
+      "sha256": "fe4c7100e0d73d2d8a70b54483cc83ef56db4895b7153c40d70f64f39d4ea176"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/02_mesh/DMV_Head_edit_reference.obj",
+      "bytes": 34537102,
+      "sha256": "4529a8944e87e7b231967a257ab41a5030e6996d850d0a07fdf647e0d2174056"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/02_mesh/Eye_L.obj",
+      "bytes": 1049757,
+      "sha256": "0adca0b2a8a5ff7ecdabb2232fd594479c810e528a74c294e7a3e10440ec4190"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/02_mesh/Eye_R.obj",
+      "bytes": 1059999,
+      "sha256": "f2976b36bdec90edf04faee31ff5ed8a0eead564778724f7c282c406397720ef"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/02_mesh/Teeth_Lower.obj",
+      "bytes": 127092,
+      "sha256": "687980452f5698974e29ac77eb79c702b2ee96b3bfcb1e74d3ba486d3f061b96"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/02_mesh/Teeth_Upper.obj",
+      "bytes": 127092,
+      "sha256": "7d67d123ca59a97103affc33527c5007a92037011e1ca07cfa2677f3cfc23fa7"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/03_blender/build_dmv_blend.py",
+      "bytes": 2261,
+      "sha256": "6160c10df9e4d0c637158a4266baba647bc35ed346a393019e921901cd82010b",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/03_blender/build_dmv_blend.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/04_qa/validation.json",
+      "bytes": 3053,
+      "sha256": "e64492cd72f11a7840ecd979313fbb4f5e1c751ae057a7db6d7510bb95b15bfe",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/05_preview/DMV_v43_face_preview.png",
+      "bytes": 398819,
+      "sha256": "86357d96d920d57c80cb0086a7e419ae6b5e9d8a89f887e36c7121481162ec6f"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/06_generator/reconstruct.py",
+      "bytes": 8697,
+      "sha256": "d11feef9aedc0298e37abaa67e543bddd621c23948d4f125d12d0cb1756b40c6",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/06_generator/reconstruct.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/06_generator/render_preview.py",
+      "bytes": 4114,
+      "sha256": "bc35cfbc23063509fd2b603869a9b89dac50e47790902a90e499bf31947f9dd2",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/06_generator/render_preview.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.3.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.3/README_VI.md",
+      "bytes": 3252,
+      "sha256": "f54cb59dc0e44406288032e3cfa514273252c7fd2901fea062b8df5a2323e9de",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.3/README_VI.md"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/01_source/face_front_crop.png",
+      "bytes": 19360,
+      "sha256": "c277843feaca1f4f590dcd1737a0be10b1fb0365b31d4ec22fd10b5e12b5d29b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/01_source/face_right_crop.png",
+      "bytes": 24989,
+      "sha256": "38131e9c53181719d39980c0e965472d3ff3d96e49280aeb9a35ede0d2b6d983"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/01_source/landmark_fit.json",
+      "bytes": 7250,
+      "sha256": "cafc35f9d7fd6026f53d40a1c4b128b96fd1cf596081121c627935a3042c936e",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/01_source/landmark_fit.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/01_source/patch_rings.json",
+      "bytes": 21510,
+      "sha256": "2151795a912849ed66aa84a27466d7477ec6e0064603e0b4bb2621d8f865efb7",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/01_source/patch_rings.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/01_source/primary_face.jpg",
+      "bytes": 100403,
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/01_source/turnaround_original.png",
+      "bytes": 2445487,
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/02_mesh/DMV_Head_target.obj",
+      "bytes": 34537099,
+      "sha256": "c0193c17fb8885e18018e9edc2031d47657d26664dbfa6f9f81048fb060e3a06"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/02_mesh/DMV_Refined_v44.glb",
+      "bytes": 15046348,
+      "sha256": "11e5b80580e163c81013c7d2c2adccd3adb48ed00fa23bcbd7896a053fdef571"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/02_mesh/DMV_Refined_v44_body.obj",
+      "bytes": 40867893,
+      "sha256": "0f137d4ace065a60f77db740be96104aec75e27219805dee88d794a6529bc2e8"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/02_mesh/Eye_L.obj",
+      "bytes": 1049757,
+      "sha256": "0adca0b2a8a5ff7ecdabb2232fd594479c810e528a74c294e7a3e10440ec4190"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/02_mesh/Eye_R.obj",
+      "bytes": 1059999,
+      "sha256": "f2976b36bdec90edf04faee31ff5ed8a0eead564778724f7c282c406397720ef"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/02_mesh/Teeth_Lower.obj",
+      "bytes": 127111,
+      "sha256": "2baa2fa8448ec001b30a005f65af3d8cc3996eae029d86218fccd78a837ee11a"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/02_mesh/Teeth_Upper.obj",
+      "bytes": 127111,
+      "sha256": "2397772348c128be6a117bb01f89c99a9b6aea714708f0c67389f75064e8e37b"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/03_blender/build_dmv_blend.py",
+      "bytes": 2251,
+      "sha256": "ae6976e81c5c7243e0b4e70018f358ca62c2a6c29db85fb033d29b9515d3dd62",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/03_blender/build_dmv_blend.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/04_qa/template_synthetic_test.json",
+      "bytes": 659,
+      "sha256": "7e2eb3836b749e9da66f6eb09e49e43462693049b7e3adafc71777b84fd60b42",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/04_qa/template_synthetic_test.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/04_qa/validation.json",
+      "bytes": 2127,
+      "sha256": "6460ba2617dcb0bfb8a688c277617fa2862b60c40583c621e404f7ef8c00ea62",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/04_qa/validation.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/05_preview/DMV_v44_preview.png",
+      "bytes": 429632,
+      "sha256": "4496078d19dcf19bff9bacda1d8ad86f1edc31f59ff1c82ae345c536bea55d18"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/06_generator/refine.py",
+      "bytes": 4790,
+      "sha256": "71e9bec436575ddd63219f53ca0b786bd8a25412db5cd58d9ed63e14c86d7254",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/06_generator/refine.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/06_generator/render_preview.py",
+      "bytes": 3935,
+      "sha256": "22054c7814b85608dad70899265346a9dcc23ccaca1d1d90c58158a377a37d56",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/06_generator/render_preview.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/07_template/SOURCE.md",
+      "bytes": 832,
+      "sha256": "f593c7115cf98e74774b83c09f3be87d0af93cfcaa1b2f23e4e7d12ada40571d",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/07_template/SOURCE.md"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/07_template/fit_template.py",
+      "bytes": 4132,
+      "sha256": "8b88f9b59eedb318e2f6acd1966be98a0e620b015a292f7cebe64f1c3a8599bf",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/07_template/fit_template.py"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/07_template/mapping_example.json",
+      "bytes": 411,
+      "sha256": "dfa75e108312e30e77a7ebe94ecec572e56996b12a5b53a2d788fd6550c47591",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/07_template/mapping_example.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/07_template/target_landmarks.json",
+      "bytes": 2432,
+      "sha256": "182c532b7515d80d1945932bc5e1471a735464ea97582a1d583adddc66b8ccb1",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/07_template/target_landmarks.json"
+    },
+    {
+      "archive": "DMV_MASTER_v4.4.zip",
+      "member": "DMV_3D_MASTER/DMV_3D_Reconstruction_v4.4/README_VI.md",
+      "bytes": 5505,
+      "sha256": "ff02b3ec409ce52a7034d544104aed8c8dd6b462bce68faa6a6950dabce19a95",
+      "git_path": "05_versions/DMV_3D_Reconstruction_v4.4/README_VI.md"
+    }
+  ]
+}
