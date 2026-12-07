@@ -1,0 +1,61 @@
+{
+  "status": "PASS_DISPOSABLE_EDIT_SAVE_REOPEN_AND_NATIVE_BASELINE_RENDER",
+  "source": "v016-baseline/study.blend",
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "roundtrip_sha256": "51ee8f6c477b2b667c8d223a89c2aaf32340dcb33a9b8d0759159d547b2377a2",
+  "roundtrip_bytes": 362197149,
+  "run_id": 47859150949,
+  "artifact_id": 16076817835,
+  "material_edit": {
+    "name": "DMV_Source1_Face_With_UV_Neck_Bridge_v705",
+    "property": "diffuse_color",
+    "before": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1
+    ],
+    "after": [
+      0.2,
+      0.800000011920929,
+      0.800000011920929,
+      1
+    ],
+    "scope": "disposable roundtrip test only, not visual correction"
+  },
+  "evaluated_geometry": {
+    "Body": {
+      "vertices": 199600,
+      "triangles": 399196,
+      "world_sha256": "975df28d35dd058928e586ea184f17d80b6a42fc211b282ec0b4e4707f46d7b2",
+      "triangles_sha256": "b78bffed761be6d6c775e0de4be6589c7a36319546ada6994bc2ac4726b6f041"
+    }
+  },
+  "all_seven_actor_meshes_same_index_topology": true,
+  "max_world_delta_m": 0,
+  "frozen_body_vertices": 60808,
+  "neck_band_vertices": 5051,
+  "rig_unchanged": true,
+  "source_unchanged": true,
+  "render": {
+    "engine": "CYCLES_CPU",
+    "views": [
+      "front",
+      "three_quarter",
+      "right"
+    ],
+    "resolution": [
+      512,
+      640
+    ],
+    "samples": 12,
+    "ortho_scale_m": 0.36
+  },
+  "head_master_approved": false,
+  "first_visual_candidate_created": false,
+  "limitations": [
+    "Material diffuse_color property edit proves persistence only, no production shader change.",
+    "No new collision/identity/pose acceptance.",
+    "Local retained FACE009/eye material and rest-coordinate material assets unavailable in Release and exact-name Drive search. No application of incompatible local deltas."
+  ]
+}
