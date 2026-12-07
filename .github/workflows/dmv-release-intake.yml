@@ -1,0 +1,143 @@
+name: DMV v016 release intake bridge
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dmv-release-intake.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: canonical
+            name: study.blend
+            bytes: 362208974
+            sha: 250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb
+          - id: review
+            name: DMV_NATIVE_PROGRESS_v016.blend
+            bytes: 361112066
+            sha: f5f23d6c0d360d66c5f37e3fe0d2079f01c6d2206b653908b4d45812b4172ebe
+    steps:
+      - name: Download immutable release asset and check integrity
+        env:
+          FILE: ${{ matrix.name }}
+          EXPECTED_SHA: ${{ matrix.sha }}
+          EXPECTED_BYTES: ${{ matrix.bytes }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --output "$FILE" "https://github.com/Neragon09/DMV/releases/download/v016-baseline/$FILE"
+          test "$(stat -c %s "$FILE")" = "$EXPECTED_BYTES"
+          echo "$EXPECTED_SHA  $FILE" | sha256sum --check
+          mkdir -p parts
+          split -b 33554432 -d -a 2 "$FILE" parts/part-
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          src=pathlib.Path(os.environ["FILE"])
+          def sha(p):
+              with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
+          parts=[dict(name=p.name, bytes=p.stat().st_size, sha256=sha(p)) for p in sorted(pathlib.Path("parts").iterdir())]
+          assert len(parts)==11 and sum(p["bytes"] for p in parts)==src.stat().st_size
+          with src.open("rb") as f: header=f.read(32).hex()
+          report=dict(file=src.name,bytes=src.stat().st_size,sha256=sha(src),header_hex=header,parts=parts,scope="byte integrity only; Blender scene not yet loaded")
+          pathlib.Path("intake.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - name: Upload intake report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-intake
+          path: intake.json
+          retention-days: 1
+      - name: Upload part 00
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-00
+          path: parts/part-00
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 01
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-01
+          path: parts/part-01
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 02
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-02
+          path: parts/part-02
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 03
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-03
+          path: parts/part-03
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 04
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-04
+          path: parts/part-04
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 05
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-05
+          path: parts/part-05
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 06
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-06
+          path: parts/part-06
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 07
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-07
+          path: parts/part-07
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 08
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-08
+          path: parts/part-08
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 09
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-09
+          path: parts/part-09
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Upload part 10
+        uses: actions/upload-artifact@v4
+        with:
+          name: dmv-${{ matrix.id }}-part-10
+          path: parts/part-10
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
