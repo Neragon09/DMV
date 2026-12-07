@@ -20,7 +20,7 @@ def rig_sig():
     a=bpy.data.objects["Armature"]
     return hashlib.sha256(json.dumps(dict(world=[list(r) for r in a.matrix_world],bones=[(b.name,[list(r) for r in b.matrix_local]) for b in a.data.bones],pose=[(b.name,[list(r) for r in b.matrix_basis]) for b in a.pose.bones]),sort_keys=True).encode()).hexdigest()
 def image_sig():
-    return {im.name:dict(colorspace=im.colorspace_settings.name,packed=[hashlib.sha256(bytes(p.data)).hexdigest() for p in im.packed_files]) for im in bpy.data.images}
+    return {im.name:dict(colorspace=im.colorspace_settings.name,packed=[hashlib.sha256(bytes(p.packed_file.data)).hexdigest() for p in im.packed_files]) for im in bpy.data.images}
 names=["Body","DMV_CSG_Head_v289","DMV_Gray_Unitard","Eyes_v288","DMV_Cornea_Left_v288","DMV_Cornea_Right_v288","DMV_Origin_Aligned_Lashes_v658"]
 base={n:mesh_sig(bpy.data.objects[n]) for n in names};rig=rig_sig();images=image_sig()
 eye=bpy.data.objects["Eyes_v288"]; mat=bpy.data.materials["Iris.001"]
