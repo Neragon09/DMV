@@ -1,0 +1,25 @@
+{
+  "edge_ratio_min": 0.7334850987418291,
+  "edge_ratio_max": 1.6365644924788616,
+  "degenerate_triangles": 0,
+  "normal_flips_vs_aligned": 0,
+  "mean_nearest_sample_mm": 10.893173393048318,
+  "status": "PRELIMINARY_SAMPLE_FIT_NOT_IDENTITY_VALIDATED",
+  "vertices": 4264,
+  "quads": 4238,
+  "target_sample_points": 600,
+  "mean_nearest_sample_before_mm": 11.476829496604358,
+  "max_deformation_mm": 0.8239029992987581,
+  "max_boundary_deformation_mm": 0,
+  "boundary_edges": 50,
+  "nonmanifold_edges": 0,
+  "components": 1,
+  "scale_mm_per_source_unit": 98.64257659073051,
+  "accepted_step_factor": 0.25,
+  "body_modified": false,
+  "limitations": [
+    "Sample of v4.4 target cloud, not direct photograph fitting",
+    "No semantic landmark correspondence, collision, self-intersection, neck weld or Blender test",
+    "Nearest-sample distance is not identity accuracy"
+  ]
+}
