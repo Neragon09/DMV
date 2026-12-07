@@ -1,0 +1,13 @@
+{
+  "status": "AWAITING_OFFICIAL_ARCHIVE_DIGEST",
+  "version": "5.3.0",
+  "build_hash": "02f0899d78e3",
+  "platform": "linux-x64",
+  "archive": "blender-5.3.0-linux-x64.tar.xz",
+  "checksum_file": "blender-5.3.0.sha256",
+  "archive_sha256": null,
+  "checksum_file_sha256": null,
+  "release_tag": "blender-runtime-5.3.0",
+  "official_base": "https://download.blender.org/release/Blender5.3",
+  "policy": "Pin archive SHA256 from trusted official checksum evidence before executing. Release is transport, not independent authenticity proof. Never fall back to unverified binary."
+}
