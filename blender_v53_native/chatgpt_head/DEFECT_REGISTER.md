@@ -15,3 +15,6 @@ HEAD-002 PASS for disposable material property edit, save, reopen and geometry/r
 
 ## H02 iteration outcome
 Run [47860716335](https://github.com/Neragon09/DMV/actions/runs/47860716335) rendered two native eye closeups. Direct iris color gain 1.5x produced minor improvement in iris readability but not eyelid shape, brow or identity. The original compound preservation assertion failed; source remained read-only, no saved candidate. Reject promotion. See [QA report](qa/H02_trial_review.json). A separate diagnostic run [47862227509](https://github.com/Neragon09/DMV/actions/runs/47862227509) records per-stage differences and renders original/clay jaw comparison to distinguish geometry from shading. No production change is claimed until actual results. Do not repeat gain-only trials for appearance without new evidence.
+
+## H02/H03 diagnostic result
+Run 47862227509 succeeded. Four explicit snapshots show unchanged original image metadata/packed bytes, actor mesh signatures, rig and source hash; the only extra image is Blender's transient Render Result. This explains the failure mechanism reproduced under the diagnostic recipe. H02 gain remains not selected (minor visual gain only). Clay comparison retains jaw/under-chin crease, native materials amplify contrast. No geometry edit or promotion. See [diagnosis](qa/H02_H03_diagnosis.json).
