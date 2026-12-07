@@ -1,0 +1,32 @@
+{
+  "v4.7.1/README.md": {
+    "size": 2252,
+    "sha256": "8e08693106daf4887193a247d6f4b5b5acf8e6d2eef86564de714bba5ee16ac9",
+    "git_blob": "c7dbf65290040d74b96c1ed84b5a68a4e7d2dadc"
+  },
+  "v4.7.1/pipeline/sculpt.py": {
+    "size": 6098,
+    "sha256": "d99e9574305a3c4b7cb1da2fecfd1951e460e77def8f9e21aba1c024a2d1974d",
+    "git_blob": "49bf0d300d18c36a4c81d7c3a6dc2a097bfdb7f9"
+  },
+  "v4.7.1/pipeline/render_review.py": {
+    "size": 2469,
+    "sha256": "2c948a741069bdc011b3f22ecc5155941752ee838b18fd6d915f9e153faf2b7f",
+    "git_blob": "0df9db709386cc226db4b7d9778ace2c785bf7b8"
+  },
+  "v4.7.1/mesh/DMV_Head_candidate.obj": {
+    "size": 256363,
+    "sha256": "4080e9151761d8c4f9296f773d8dd9d7972476ff969c66a98007f0a3ab541a5b",
+    "git_blob": "24aae57ecc381896ce8aa176020d61de12ce97c9"
+  },
+  "v4.7.1/qa/fit_report.json": {
+    "size": 8248,
+    "sha256": "2f59f01b1ccbd1cea84640c7f892d3948e5c552dca63bd68b8c982c432e81970",
+    "git_blob": "011cf58ede3e147cc40774716b628a79809e6a14"
+  },
+  "v4.7.1/preview/DMV_v471_mesh_review.png": {
+    "size": 402799,
+    "sha256": "484c521422a6f3c99900405207fa89ed61947cc9182ed1f11b8b6cbf4bb6c938",
+    "git_blob": "424e9a284843d120c1a9cbf8ff715cd2edcabb03"
+  }
+}
