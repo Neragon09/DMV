@@ -1,4 +1,5 @@
 # Changelog
+- v4.7.1: constrained X/Z sculpt with 15 manual photo anchors; RMSE 4.2501 → 2.2998 px (same set and camera); actual comparison render and mesh committed. Neck and body unchanged. Identity still not approved; v4.8 blocked.
 - v4.8 preflight: read verified v4.7 OBJ and v4.4 body, measure neck sections; integration blocked pending actual visual acceptance and neck transition. No geometry changed.
 - v4.7: 8 manual semantic 2D landmarks từ ảnh gốc; camera cố định khi shape fit, 10 vòng lặp chấp nhận, RMSE 3.945 → 1.190 px. Head candidate giữ topology v4.6, chưa duyệt identity, chưa nối cổ.
 - v4.6.1: consolidation, import lịch sử văn bản nguyên byte, manifest 209 member, Drive bổ sung v4.5; không thay đổi mesh.
