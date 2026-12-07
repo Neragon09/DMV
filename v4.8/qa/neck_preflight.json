@@ -1,0 +1,104 @@
+{
+  "version": "4.8-preflight",
+  "status": "BLOCKED_VISUAL_ACCEPTANCE_AND_NECK_TRANSITION",
+  "head_git_blob": "472d851ee66a62086a744fbe8c987a6c0e4d87e6",
+  "body_obj_sha256": "0f137d4ace065a60f77db740be96104aec75e27219805dee88d794a6529bc2e8",
+  "head_obj_sha256": "18babb6028386cc1d09d898540caa2ae5954ab36f782b91962eed5dc07b8ea8a",
+  "body": {
+    "vertices": 361083,
+    "triangles": 722162,
+    "watertight": true,
+    "locked_vertex_count": 54991
+  },
+  "head": {
+    "vertices": 4264,
+    "triangulated_faces": 8476,
+    "boundary_edges": 50,
+    "boundary_z_range_mm": [
+      1398.843,
+      1416.292872
+    ],
+    "watertight": false,
+    "winding_consistent": true
+  },
+  "body_section": {
+    "z_m": 1.398,
+    "closed": true,
+    "points": 265,
+    "bbox_center_mm": [
+      -0.0003739495,
+      -0.4007912216
+    ],
+    "bbox_size_mm": [
+      82.0820803654,
+      86.9886370626
+    ],
+    "perimeter_mm": 265.0223550119
+  },
+  "head_section": {
+    "z_m": 1.417,
+    "closed": true,
+    "points": 89,
+    "bbox_center_mm": [
+      -0.0156315135,
+      27.9196351626
+    ],
+    "bbox_size_mm": [
+      94.5109231308,
+      98.953126285
+    ],
+    "perimeter_mm": 314.1057716382
+  },
+  "transition": {
+    "vertical_span_mm": 19,
+    "bbox_center_delta_xy_mm": [
+      -0.015257564,
+      28.3204263843
+    ],
+    "perimeter_delta_mm": 49.0834166263,
+    "perimeter_ratio": 1.18520481649
+  },
+  "head_section_checks": [
+    {
+      "z": 1.4,
+      "closed": false
+    },
+    {
+      "z": 1.408,
+      "closed": false
+    },
+    {
+      "z": 1.416293,
+      "closed": true,
+      "loops": 1
+    },
+    {
+      "z": 1.417,
+      "closed": true,
+      "loops": 1
+    },
+    {
+      "z": 1.42,
+      "closed": true,
+      "loops": 1
+    },
+    {
+      "z": 1.425,
+      "closed": true,
+      "loops": 1
+    },
+    {
+      "z": 1.43,
+      "closed": true,
+      "loops": 2
+    }
+  ],
+  "body_modified": false,
+  "head_modified": false,
+  "weld_performed": false,
+  "limitations": [
+    "Planar sections only; no collision/self-intersection or Blender runtime tests",
+    "Candidate trim plane provisional; avoid chin geometry",
+    "Visual acceptance must use actual OBJ render; prior generated portrait was illustrative only"
+  ]
+}
