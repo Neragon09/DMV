@@ -1,0 +1,34 @@
+{
+  "status": "INVENTORY_VERIFIED_FACIAL_RIG_NOT_CERTIFIED",
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "run_id": 47867363041,
+  "artifact_id": 16080013501,
+  "armature": {
+    "bones": 53,
+    "head_bone": "head",
+    "neck_bone": "neck_01",
+    "dedicated_eye_jaw_lid_bones_found": false,
+    "bone_pose_constraints_found": false,
+    "armature_object_drivers_found": false
+  },
+  "shape_keys": {
+    "Body": {
+      "count_including_basis": 12,
+      "face_related": [
+        "DMV_Standing_Mouth",
+        "DMV_Primary_3D_Face_v021",
+        "DMV_Origin1_Jaw_Width_v050"
+      ]
+    },
+    "DMV_CSG_Head_v289": {
+      "count_including_basis": 3,
+      "keys": [
+        "Basis",
+        "DMV_Jaw_Microfair_v673",
+        "DMV_Jaw_Microfair_v690"
+      ]
+    }
+  },
+  "scope": "Actual inventory JSON from run 1 before failed unit-scale guard. Other datablock drivers, shape-key influence on evaluated Boolean output, gaze/blink/lip/jaw function not yet verified. No rig edit or functional certification.",
+  "next": "Probe existing face-related key values, relative keys, animation drivers and evaluated geometry changes under isolated temporary perturbations. Beware pre-Boolean body head removal. Preserve source and existing bone hierarchy."
+}
