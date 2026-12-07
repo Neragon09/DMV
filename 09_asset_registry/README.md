@@ -16,3 +16,6 @@ File DMV_v461_source_transfer.txt trên Drive là bản vận chuyển/recovery 
 
 ## v4.7
 Candidate và pipeline: [v4.7](../v4.7). [Source landmark provenance](../v4.7/source/landmarks_photo.json) ghi SHA-256 ảnh nguồn và blob của mesh v4.6. [QA report](../v4.7/qa/fit_report.json). Candidate OBJ Git blob `472d851ee66a62086a744fbe8c987a6c0e4d87e6`; QA blob `12f6ca9aa5fdd6de5fb51746b69c1104719ab840`. Ảnh gốc không commit lại; manifest lịch sử 209 member giữ nguyên.
+
+## v4.7.1
+[Mesh, QA, render and reproducible Python](../v4.7.1). [Manifest](../v4.7.1/manifest.json) records SHA-256 and Git blob IDs. Original photo retained privately; no photo committed. Temporary Drive transfer text files `DMV_v471_transfer_code.txt` and `DMV_v471_transfer_preview.txt` contain the same committed deliverables in base64; not new mesh baselines.
