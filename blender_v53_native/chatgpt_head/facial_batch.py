@@ -238,7 +238,6 @@ def install_field(name,delta):
     helper=bpy.data.objects.new(data.name,data);bpy.context.scene.collection.objects.link(helper);helper.hide_render=True;helper.display_type="WIRE"
     ng=bpy.data.node_groups.new("DMV_Facial_"+name,"GeometryNodeTree")
     ng.interface.new_socket(name="Geometry",in_out="INPUT",socket_type="NodeSocketGeometry")
-    sock=ng.interface.new_socket(name="Amount",in_out="INPUT",socket_type="NodeSocketFloat");sock.default_value=0.;sock.min_value=0.;sock.max_value=1.
     ng.interface.new_socket(name="Geometry",in_out="OUTPUT",socket_type="NodeSocketGeometry")
     n,l=ng.nodes,ng.links;gi=n.new("NodeGroupInput");go=n.new("NodeGroupOutput")
     info=n.new("GeometryNodeObjectInfo");info.inputs["Object"].default_value=helper;info.inputs["As Instance"].default_value=False
@@ -250,11 +249,11 @@ def install_field(name,delta):
     if matrix is None:
         comb=n.new("FunctionNodeCombineTransform");l.new(hi.outputs["Rotation"],comb.inputs["Rotation"]);l.new(hi.outputs["Scale"],comb.inputs["Scale"]);matrix=next(q for q in comb.outputs if q.type=="MATRIX")
     direction=n.new("FunctionNodeTransformDirection");l.new(sample.outputs["Value"],next(q for q in direction.inputs if q.type=="VECTOR"));l.new(matrix,next(q for q in direction.inputs if q.type=="MATRIX"))
-    scale=n.new("ShaderNodeVectorMath");scale.operation="SCALE";l.new(direction.outputs[0],scale.inputs[0]);l.new(gi.outputs["Amount"],scale.inputs["Scale"])
+    scale=n.new("ShaderNodeVectorMath");scale.operation="SCALE";l.new(direction.outputs[0],scale.inputs[0]);amount=n.new("ShaderNodeValue");amount.name="DMV Amount";amount.outputs[0].default_value=0.;l.new(amount.outputs[0],scale.inputs["Scale"])
     pos=n.new("GeometryNodeSetPosition");l.new(gi.outputs["Geometry"],pos.inputs["Geometry"]);l.new(scale.outputs["Vector"],pos.inputs["Offset"]);l.new(pos.outputs["Geometry"],go.inputs["Geometry"])
-    mod=body.modifiers.new("DMV Facial "+name,"NODES");mod.node_group=ng;mod[sock.identifier]=0.
+    mod=body.modifiers.new("DMV Facial "+name,"NODES");mod.node_group=ng
     ctrl[name]=0.;ctrl.id_properties_ui(name).update(min=0.,max=1.,description="Experimental local movement, not certified expression")
-    fc=mod.driver_add('["'+sock.identifier+'"]');dr=fc.driver;dr.type="SCRIPTED";var=dr.variables.new();var.name="a";var.type="SINGLE_PROP";var.targets[0].id=ctrl;var.targets[0].data_path='["'+name+'"]';dr.expression="max(0,min(a,1))"
+    fc=amount.outputs[0].driver_add("default_value");dr=fc.driver;dr.type="SCRIPTED";var=dr.variables.new();var.name="a";var.type="SINGLE_PROP";var.targets[0].id=ctrl;var.targets[0].data_path='["'+name+'"]';dr.expression="max(0,min(a,1))"
     return mod
 mods={};active_fields={}
 for name,delta in fields.items():
