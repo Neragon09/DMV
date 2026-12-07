@@ -1,0 +1,29 @@
+name: DMV v4.7 semantic head QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'v4.7/**'
+      - 'v4.6/mesh/DMV_Head_candidate.obj'
+      - '.github/workflows/dmv-v47-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild v4.7 from fixed baseline and manual anchors
+        run: node v4.7/pipeline/fit_semantic.mjs
+      - name: Check numerical gates and connectivity
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const q=JSON.parse(fs.readFileSync("v4.7/qa/fit_report.json")); const faces=p=>fs.readFileSync(p,"utf8").split("\n").filter(l=>l.startsWith("f ")); assert.deepEqual(faces("v4.7/mesh/DMV_Head_candidate.obj"),faces("v4.6/mesh/DMV_Head_candidate.obj")); assert(q.vertices===4264 && q.quads===4238 && q.fit_anchors===8 && q.nonmanifold_edges===0 && q.boundary_edges===50 && q.degenerate_triangles===0 && q.normal_flips===0 && q.max_displacement_mm<=4.000001 && q.max_boundary_displacement_mm<1e-9 && q.edge_ratio_min>=.55 && q.edge_ratio_max<=1.8 && q.weighted_rmse_px_after<q.weighted_rmse_px_before && q.body_modified===false); console.log("Numerical gates passed; identity and neck integration not validated.");'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DMV-v47-head-candidate
+          path: |
+            v4.7/mesh/DMV_Head_candidate.obj
+            v4.7/qa/fit_report.json
+            v4.7/preview/*.svg
+          retention-days: 7
