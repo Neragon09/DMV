@@ -1,0 +1,25 @@
+name: DMV head offline QA
+on:
+  workflow_dispatch:
+  push:
+    branches: ['chatgpt/head']
+    paths:
+      - '.github/workflows/dmv-head-offline-qa.yml'
+      - 'blender_v53_native/chatgpt_head/contact_geometry.py'
+      - 'blender_v53_native/chatgpt_head/runtime/**'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile Python sources without importing Blender
+        run: python3 -m compileall -q blender_v53_native/chatgpt_head
+      - name: Synthetic transverse contact tests
+        run: python3 blender_v53_native/chatgpt_head/contact_geometry.py
+      - name: Offline runtime trust tests
+        run: python3 blender_v53_native/chatgpt_head/runtime/test_runtime_bootstrap.py
