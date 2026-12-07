@@ -46,7 +46,7 @@ records=[];data=[]
 for name in hair_names:
     ob=bpy.data.objects[name];d=ob.data;assert ob.type=="CURVES" and not ob.hide_render and len(ob.modifiers)==0 and d.attributes.get("radius")
     count=len(d.curves);N=len(d.points)//count;assert N*count==len(d.points) and all(len(q.points)==N for q in d.curves)
-    M=np.asarray(ob.matrix_world);scales=np.linalg.norm(M[:3,:3],axis=0);assert np.max(abs(scales-1))<1e-5
+    M=np.asarray(ob.matrix_world);scales=np.linalg.norm(M[:3,:3],axis=0);assert np.all(scales>0) and abs(np.linalg.det(M[:3,:3]))>1e-12
     p=get_positions(d);r=get_radius(d);assert np.all(np.isfinite(p)) and np.all(r>=0)
     root=p[::N]@M[:3,:3].T+M[:3,3]
     rng=np.random.default_rng(20261207);sample=np.sort(rng.choice(count,min(count,600),replace=False))
@@ -58,7 +58,7 @@ for name in hair_names:
     assert distance
     # Target the high crown only, leave temple/forehead silhouette, lengths and root positions intact.
     mask=(root[:,2]>1.585)
-    raw=dict(name=name,curves=count,points=len(p),points_per_curve=N,root_z_mm=quant(root[:,2]*1000),radius_mm=quant(r*1000),root_distance_mm=quant(distance),root_normal_signed_distance_mm=quant(signed),sample_count=len(distance),crown_curves=int(mask.sum()),position_sha256=digest(p),radius_sha256=digest(r),materials=[m.name for m in d.materials if m])
+    raw=dict(name=name,curves=count,points=len(p),points_per_curve=N,root_z_mm=quant(root[:,2]*1000),radius_local_units=quant(r),object_scale=scales.tolist(),world_matrix=M.tolist(),root_distance_mm=quant(distance),root_normal_signed_distance_mm=quant(signed),sample_count=len(distance),crown_curves=int(mask.sum()),position_sha256=digest(p),radius_sha256=digest(r),materials=[m.name for m in d.materials if m])
     records.append(raw);data.append((name,N,mask,raw))
     del p,r
 (out/"hair_intake.json").write_text(json.dumps(dict(source_sha256=expected,domains=records,scope="Unsigned sampled root distance; signed normal projection diagnostic only; not continuous collision"),indent=2))
@@ -80,7 +80,7 @@ for name,N,mask,record in data:
     for start in range(0,len(mask),512):
         ii=np.flatnonzero(mask[start:start+512])+start
         if not len(ii):continue
-        q=pp[ii];arc=np.c_[np.zeros(len(ii)),np.cumsum(np.linalg.norm(np.diff(q,axis=1),axis=2),axis=1)]
+        q=pp[ii]; world_segments=np.diff(q,axis=1)@np.asarray(ob.matrix_world)[:3,:3].T; arc=np.c_[np.zeros(len(ii)),np.cumsum(np.linalg.norm(world_segments,axis=2),axis=1)]
         t=np.clip(arc/.025,0,1);gain=1+.2*(1-t*t*(3-2*t))
         new[ii]=(rr[ii]*gain).astype(np.float32)
         assert np.array_equal(new[ii][arc>=.025],rr[ii][arc>=.025])
@@ -89,11 +89,11 @@ for name,N,mask,record in data:
     assert np.array_equal(new[~mask],rr[~mask])
     d.attributes["radius"].data.foreach_set("value",new.ravel());d.update_tag()
     check=get_radius(d);assert np.array_equal(check,new.ravel())
-    changes.append(dict(name=name,modified_radius_points=changed,maximum_gain=max_gain,max_radius_delta_mm=max_radius_delta*1000,position_sha256_unchanged=digest(get_positions(d))==record["position_sha256"],unselected_curves_unchanged=True,tail_radius_unchanged=True,radius_after_sha256=digest(check)))
+    changes.append(dict(name=name,modified_radius_points=changed,maximum_gain=max_gain,max_radius_delta_local_units=max_radius_delta,object_transform_unchanged=np.array_equal(np.asarray(ob.matrix_world),np.asarray(record["world_matrix"])),position_sha256_unchanged=digest(get_positions(d))==record["position_sha256"],unselected_curves_unchanged=True,tail_radius_unchanged=True,radius_after_sha256=digest(check)))
     del p,r,pp,rr,new,check
 bpy.context.view_layer.update()
 render("crown_trial")
 for name,a in base.items():
     b=capture(name);assert np.array_equal(a[0],b[0]) and np.array_equal(a[1],b[1]),name
-assert all(q["position_sha256_unchanged"] for q in changes) and rig()==r0 and images()==im0 and sha(src)==expected
+assert all(q["position_sha256_unchanged"] and q["object_transform_unchanged"] for q in changes) and rig()==r0 and images()==im0 and sha(src)==expected
 (out/"hair_trial.json").write_text(json.dumps(dict(status="TECHNICAL_GATES_PASS_VISUAL_REVIEW_REQUIRED",source_sha256=expected,changes=changes,geometry_unchanged=True,rig_unchanged=True,packed_images_unchanged=True,source_unchanged=True,render=dict(resolution=[512,640],samples=16,ortho_scale=.29),operation="Crown-only radius gain up to 20%, taper over first 25mm arc, no movement of strands",limitations=["Radius change may affect strand-surface collision; no continuous clearance validation","No candidate saved; no identity or hair acceptance","Root coverage geometry and parting design still unresolved"],goal_achieved=False),indent=2))
