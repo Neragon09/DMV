@@ -1,0 +1,156 @@
+{
+  "task_id": "FACE009-FIT-BUILD-002",
+  "work_item": "FACE009",
+  "reviewer": "Oci",
+  "producer": "Gemini",
+  "decision": "ACCEPTED_FOR_NEXT_STAGE",
+  "scope": "LOCAL_ORIGIN1_PHOTO_LOWERFACE_GEOMETRY_ONLY; whole head/identity and whole model NOT approved",
+  "source": {
+    "path": ".runtime/dmv_gemini_body/BODY005_001/body_candidate_body005_v001.blend",
+    "sha256": "52821716935e88d443e362ab12e9779749919d6a1a5b93ac764b927a654db19d"
+  },
+  "candidate": {
+    "path": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/face009_fit_v002.blend",
+    "sha256": "71dda20674161cb0b1f6caf91d908be94008e021908ee6b2575d1ba106d21fe8"
+  },
+  "images_opened": [
+    ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/lowerface_before_after_2x.png",
+    ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/front_context.png",
+    ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/three_quarter.png",
+    ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/three_quarter_before_after.png",
+    ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/face_identity_overlay.png"
+  ],
+  "visual_findings": {
+    "A1": "Modest visible shorter/narrower chin and slightly fuller upper lip in matched front region/context; not a resolved overall identity.",
+    "A2": "Matched3q retains mandibular flow and previous local scar repair without obvious new ripple; existing mild groove and CG appearance remain open.",
+    "A3": "Actual original UV/material/rig/rawHead/eyes/hair/garment state and frozen world regions independently preserved; genuine local geometry change, no comparison camera/light/pose change."
+  },
+  "actual_vertex_anchor_changes_mm": {
+    "max_deformation": 2.899866,
+    "chin_anchor_z_lift": 2.098,
+    "jaw_anchor_width_before": 64.74,
+    "jaw_anchor_width_after": 62.87,
+    "upper_lip_anchor_height_before": 6.49,
+    "upper_lip_anchor_height_after": 6.78,
+    "mouth_gap_change": 0.02
+  },
+  "anchor_measurement_limit": "These are tracked actual mesh-vertex/world-coordinate differences from estimated image landmarks, not approved clinical anatomy or physical tape measurements.",
+  "matched_photo_recipe": {
+    "front": {
+      "camera_matrix_world": true,
+      "camera_ortho_scale": true,
+      "resolution": true,
+      "samples": true,
+      "use_denoising": true,
+      "render_config_sha256": true
+    },
+    "3q": {
+      "camera_matrix_world": true,
+      "camera_ortho_scale": true,
+      "resolution": true,
+      "samples": true,
+      "use_denoising": true,
+      "render_config_sha256": true
+    }
+  },
+  "independent_evidence": [
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/native_geometry_assets.json",
+      "sha256": "f264f934d55ac7c29a8e46635acb2969d434f2c075897eabbeccb614cd73df66"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/vector_arithmetic_resolution.json",
+      "sha256": "27a988c5be55d2674b24899a975e626fd7a3f8afe81a097b581250823c53bf59"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/native_geometry_assets_resolution.json",
+      "sha256": "dbe11c1b7154c8e4bf17ecee385835506f7657ed3bf4c0ae49e81cb2e32ee61b"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/frozen_surface_plane_witness.json",
+      "sha256": "a7873fba4f2aa17a93218da4d08f8450b78f97d5613eca89ad75cc0bb93e0023"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/body_self_surface.json",
+      "sha256": "a0df8a16ed1d9553196085464bb231e5059a02db554b2b421a6c2d301b3c4991"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/hair_centerline_contacts.json",
+      "sha256": "f5ed0533aa3cdcc7782e6396fe211b76a9c1f2e94f33b08f8d0b9c5eaaf0c927"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/garment_skin_clearance.json",
+      "sha256": "c151f2f379205ab21358b8ccf864d8e424d51e77312a5a1abfad0793232e74de"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/native_scene_screen.json",
+      "sha256": "3c0891c5e67255d26fc3621551b6d99a17c5188969b33211d5d357dc3339be41"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/face_identity.json",
+      "sha256": "5e0f9f89a83ef8f7459ef799e44fae7d44e79d58af4c4d05a44683e9c7316546"
+    },
+    {
+      "path": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/face_identity_overlay.png",
+      "sha256": "1b40f2ac8342aeb1dce9a5e2836af6459e561ba8c097e4c7743d38cdb5255267"
+    }
+  ],
+  "native_resolution": "Original native FAIL retained. Expected-vector discrepancy proved to be QA float64 promotion vs unchanged operator float32 arithmetic; actual buffer exactly matches native arithmetic SHA. No production/tolerance change.",
+  "contact_results": {
+    "body_self_strict_crossings_over_0_05mm": 0,
+    "body_degenerate_triangles": 0,
+    "skin_garment_triangle_intersections": 0,
+    "garment_vertices_inside_over_0_05mm": 0,
+    "hair_transverse_centerline_hits": 0,
+    "visible_hair_curves": 28830,
+    "visible_hair_points": 940088,
+    "finite_radius_and_dynamic_transport": "CXM"
+  },
+  "identity_diagnostic": {
+    "cosine_before": 0.2584,
+    "cosine_after": 0.2609,
+    "classifier_after": "MISMATCH (khac nhan dien)",
+    "chin_ratio_error_pct_before": 27.87,
+    "chin_ratio_error_pct_after": 21.57,
+    "upperlip_ratio_error_pct_before": -12.13,
+    "upperlip_ratio_error_pct_after": -7.33,
+    "face_width_ipd_error_pct_before": 12.05,
+    "face_width_ipd_error_pct_after": 12.29,
+    "limit": "Uncalibrated photo-vs-render heuristic and pose/crop/detection-sensitive2D ratios; no identity PASS; small cosine change not proof of global resemblance."
+  },
+  "generic_raw_scene_screen": {
+    "errors": 10,
+    "warnings": 16,
+    "interpretation": "Preserve original findings. Old raw meshes/transforms/rig bindings unchanged by this edit; two high-polygon flags and zero-vertex-group flags need role-specific Connection Map review (bone parenting/deformation targets/hidden operands) before final rig approval. Raw Head/lashes degeneracy and transforms remain open; deliberate point-data helpers are not renderable mesh surfaces. No blanket benign classification or overall QA PASS."
+  },
+  "measurements_reused_with_original_verdicts": {
+    "witness": ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_002/native_geometry_assets_resolution.json",
+    "reason": "Canonical triangle indices unchanged, Body below1.30m byte-exact and all changed triangles above1.387m; original BWH fixed-plane/grid ranges below1.30m unaffected. Height endpoints frozen.",
+    "reports": [
+      ".runtime/dmv_oci_review/INT001_PREVIEW_004/measurements_fixed_protocol.json",
+      ".runtime/dmv_oci_review/INT001_PREVIEW_004/region_scan.json",
+      ".runtime/dmv_oci_review/INT001_PREVIEW_004/continuous_extrema_diagnostic.json"
+    ],
+    "original_grid_status": "REGION_CHECK_FAILED",
+    "limits": "Hull/contour/fixed/grid/local diagnostic remain separate; no physical tape/approved anatomical landmarks/manufacturing tolerance or bra-size claim."
+  },
+  "accepted_operation": {
+    "script": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/repair_fit_photo_patched.py",
+    "script_sha256": "9a83a782f2ff8ba1cabf014cfaf76fd3d336f65b6f70c15c3ccc74d66458076f",
+    "delta": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/face009_fit_v002_delta.npy",
+    "delta_sha256": "b903b35a39aab6fcf7d66997a459f6ef969d5254c36d9ff751312dcfcbf812d9",
+    "native_body_world_sha256": "8db654be03ba3e0cb32a5780338746150d936669971cbe62584836128e8636be",
+    "domain": "lowerface only; old head and body modules/operations retained separately, no scene replacement of a lane"
+  },
+  "next_action": "Inspect upperface/lateral-cheek width against pose-matched primary-photo visible contours and occlusion confidence using saved calibrated input mapping/images; quantify the remaining width signal before one next Gemini macro-shape ticket. Do not repeat completed FACE009 trial/prep/QA.",
+  "remaining": [
+    "Whole identity (cosine remains low heuristic band), upperface width, eye naturalness and skin/UV look",
+    "Hair crown/flow/material and full finite-radius/posed contacts",
+    "Body/hands/feet/nails and gray-outfit appearance",
+    "Inherited raw scene/rig-binding diagnostics and native dynamic/rebuild behavior",
+    "Original measurements FAIL/CXM, full fiveview/closeups/native source/rebuild/OBJ/GLB and Gon approval"
+  ],
+  "goal_achieved": false,
+  "quality_accepted": false,
+  "master_approved": false
+}

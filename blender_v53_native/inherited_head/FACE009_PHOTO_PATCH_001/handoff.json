@@ -1,0 +1,32 @@
+{
+  "task_id": "FACE009-PHOTO-PATCH-001",
+  "stage": "AUTHOR_CODE_ONLY",
+  "status": "PATCH_READY_FOR_OCI_APPLY_AND_REVIEW",
+  "trial_budget_note": "Second and last native FACE009 trial (no counter reset).",
+  "base_script": ".runtime/dmv_gemini_head/FACE009_FIT_PATCH_001/repair_fit_raw_head_patched.py",
+  "base_script_sha256": "edf47916a8cb6a6cf8b8f0ff6761bc2c287c285871c4d2311380f7bf38894dc8",
+  "patch_file": "D:\\Gitlab\\po-doc\\trjumph_project\\.runtime\\dmv_gemini_head\\FACE009_PHOTO_PATCH_001\\patch.json",
+  "source_scene_pinned": {
+    "path": ".runtime/dmv_gemini_body/BODY005_001/body_candidate_body005_v001.blend",
+    "sha256": "52821716935e88d443e362ab12e9779749919d6a1a5b93ac764b927a654db19d"
+  },
+  "primary_photo_input": {
+    "path": ".runtime/dmv_gemini_head/FACE009_001/prep_v001/landmarks_478.npz",
+    "primary_key": "src_mapped_to_aligned_px",
+    "distinction": "Uses exact similarity-mapped original origin1 MediaPipe landmarks (src_mapped_to_aligned_px) rather than redetected aligned_pts_px; logs drift between them for provenance."
+  },
+  "summary_of_changes": [
+    "Added pure-NumPy SO(3) + uniform scalar scale + 2D translation weak-perspective pose fitter (fit_weak_perspective_pose) with multi-start Levenberg-Marquardt, orthonormality/conditioning/angle/RMSE rejection guards, and exact dY=0 X/Z residual inversion (invert_photo_residual_xz); zero SciPy and zero affine shear.",
+    "Replaced generic 3DDFA shape control targets with primary-photo lower-face residuals mapped to X/Z control offsets (Y strictly held at 0) for chin/jawline (JAW_BLEND_XZ=0.45) and mouth-relative outer-to-inner upper-lip photo shape anchored to current inner upper lip (MP 13, LIP_BLEND_XZ=0.70, signed range without directional fudge), retaining 3DDFA alignment strictly as diagnostic context.",
+    "Added contradictory/absent photo-evidence fail guard and post-apply before/after 2D photo residual & max_abs_dy_mm provenance reporting."
+  ],
+  "unchanged_scope": "RawHead active relative-shapekey domain block, exact Blender comparison camera rays, two-band low-rank Gaussian RBF solver, C1 quintic mask in z=(1.39,1.495), <=3.0mm technical CXM cap, face-fold backtracking, read-only apply_head_local_delta.py install, and all topology/rig/neck/crown/eyes/garment-rest/material/UV/old-pointcache guards remain untouched. Scene camera, FOV, lighting, and pose are not modified.",
+  "run_command_windows_after_oci_patch_apply": "blender -b -t 4 -P <oci_patched_script.py> -- --scene D:\\Gitlab\\po-doc\\trjumph_project\\.runtime\\dmv_gemini_body\\BODY005_001\\body_candidate_body005_v001.blend --out D:\\Gitlab\\po-doc\\trjumph_project\\.runtime\\dmv_gemini_head\\FACE009_PHOTO_PATCH_001\\face009_fit_v002.blend --delta D:\\Gitlab\\po-doc\\trjumph_project\\.runtime\\dmv_gemini_head\\FACE009_PHOTO_PATCH_001\\face009_fit_v002_delta.npy --report D:\\Gitlab\\po-doc\\trjumph_project\\.runtime\\dmv_gemini_head\\FACE009_PHOTO_PATCH_001\\face009_fit_v002_report.json",
+  "honest_limits_and_open_gates": [
+    "Code-only patch; not executed in this turn.",
+    "Weak-perspective upper-face pose is an estimated diagnostic input mapping, not physical camera calibration.",
+    "Monocular depth is unsupported so dY=0 strictly; MediaPipe 2D landmarks carry texture/detection uncertainty.",
+    "Visual QA (A1 front portrait, A2 3/4 mandibular curve and JAW002 seam retention, A3 frozen regions) and independent B-audit / 5-view / Gon remain open."
+  ],
+  "goal_achieved": false
+}

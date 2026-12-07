@@ -1,0 +1,31 @@
+{
+  "task_id": "FACE009-PHOTO-PATCH-001",
+  "work_item_id": "FACE009",
+  "stage": "AUTHOR_CODE_PATCH",
+  "component": "head_source_locked_lowerface_fit",
+  "workdir": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001",
+  "prompt_file": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/brief.md",
+  "model": "gemini-4-neon-high",
+  "effort": "high",
+  "conversation_id": "9f2389c2-1864-4c18-b2cb-beab0cf599b9",
+  "inputs": [
+    "03_Briefs/EXP-001/OCI_REVIEW/FACE009_PHOTO_CORRECTION_WORK_ORDER.md",
+    "03_Briefs/EXP-001/OCI_REVIEW/FACE009_fit_v001_review.json",
+    ".runtime/dmv_gemini_head/FACE009_FIT_PATCH_001/repair_fit_raw_head_patched.py",
+    ".runtime/dmv_gemini_head/FACE009_FIT_PATCH_001/face009_fit_v001_report.json",
+    ".runtime/dmv_gemini_head/FACE009_001/prep_v001/landmarks_and_transform.json",
+    ".runtime/dmv_oci_review/FACE009_FIT_INTAKE/native_landmarks_and_guide_indices.json"
+  ],
+  "read_files": [
+    ".runtime/dmv_gemini_head/FACE009_001/prep_v001/landmarks_478.npz",
+    ".runtime/dmv_oci_review/FACE009_FIT_PREVIEW_001/lowerface_before_after_2x.png",
+    ".runtime/dmv_gemini_head/FACE009_001/prep_v001/delight_align/delight_compare_strip.png"
+  ],
+  "expected_artifacts": [
+    ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/patch.json",
+    ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/handoff.json"
+  ],
+  "allowed_commands": [],
+  "timeout_seconds": 600,
+  "resume_hint": "One second/last photo-driven correction after actual opposite-direction sourceguide failure; original QA/profile/interface unchanged."
+}

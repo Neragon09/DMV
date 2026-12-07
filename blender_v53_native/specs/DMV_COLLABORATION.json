@@ -1,7 +1,7 @@
 {
-  "version": 3,
-  "updated_local": "2026-12-03",
-  "objective": "Đích A là yêu cầu gốc của Gon và là chuẩn nghiệm thu cuối. Dựng DMV trong workspace bằng nguồn 3D chỉnh sửa và tái sử dụng được, giữ identity origin (1), bộ số đo v002 165 cm và 92–58–94 cm, dáng đứng thẳng hai tay duỗi, bộ đồ xám và năm góc từ cùng model với chất lượng hình thể/nhận diện như ảnh tham chiếu, có QA, phép kiểm, nguồn tái dựng và OBJ/GLB mở lại được. Tạm dùng đích A′ do Oci cụ thể hóa trong DMV_TARGET_DEFINITION_v001.json và DMV_TARGET_REVIEW_v001.html để triển khai, ghi rõ ước lượng và mâu thuẫn, trình Gon khi cần quyết định. A′ không thay thế hoặc hạ chuẩn A. Gemini trực tiếp thực hiện toàn bộ sản xuất theo DMV_GEMINI_DIRECT_PROMPT_v001.md, lưu checkpoint để tiếp tục khi gián đoạn. Oci điều phối và kiểm độc lập khi có quota, Gon duyệt cuối. Ưu tiên tiết kiệm quota và hiệu năng máy, một Gemini thực thi, một job Blender nặng, 4 luồng mặc định, ảnh nhỏ trước và tái dùng bằng chứng còn hợp lệ. Bản tự kiểm của Gemini chờ kiểm độc lập, không tự duyệt Master.",
+  "version": 4,
+  "updated_local": "2026-12-07",
+  "objective": "Phân tách 2 làn song song theo chỉ thị ngày 2026-12-07 của Gon: (1) Làn Đầu (Z > 1.39 m) do ChatGPT trên GitHub đảm nhiệm theo CHATGPT_HEAD_MISSION.md; (2) Làn Thân (Z < 1.36 m: body, tay, chân/móng, đồ xám, rig 53 xương) do Oci trên workspace local đảm nhiệm. Hai bên khóa cứng dải cổ 1.36–1.39 m (sai lệch <= 3 micromet), bảo toàn số đo v002 (165 cm / 92–58–94 cm) và chỉ trình Gon duyệt chốt cuối.",
   "source": {
     "scene": ".runtime/facefit/native_assembly_v791/study.blend",
     "sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB"
@@ -55,8 +55,8 @@
     "version": 1,
     "units": "Blender world meters, +Z up, front toward -Y; inherit canonical world transforms and pose",
     "body_object": "Body",
-    "body_lower_owner": "gemini_worker",
-    "body_upper_owner": "gemini_worker",
+    "body_lower_owner": "oci_local",
+    "body_upper_owner": "chatgpt_github",
     "gemini_body_edit_z_max_exclusive_m": 1.36,
     "oci_head_edit_z_min_exclusive_m": 1.39,
     "shared_neck_band_z_m": [
@@ -78,10 +78,10 @@
   },
   "shared_compute": {
     "heavy_jobs_max": 1,
-    "runner": "03_Briefs/EXP-001/tools/dmv_serial.py",
+    "runner": "02_Masters/Models/DMV/tools/dmv_serial.py",
     "locking": "Per-job CPU/RAM admission; one heavy process total. No whole-batch resource lease. Separate source revisions and short shared-file lock only when needed.",
     "max_active_per_owner": 1,
-    "resource_policy": "03_Briefs/EXP-001/DMV_RESOURCE_POLICY.json"
+    "resource_policy": "02_Masters/Models/DMV/specs/DMV_RESOURCE_POLICY.json"
   },
   "integration": {
     "owner": "gemini_worker",
@@ -90,13 +90,13 @@
     "requires_Gon_for_master_promotion": true,
     "reviewer": "oci_review"
   },
-  "status": "ACTIVE_SINGLE_GEMINI_PRODUCER_OCI_REVIEW",
+  "status": "SPLIT_LANE_OCI_BODY_CHATGPT_HEAD",
   "coordination": {
-    "owner": "oci_review",
-    "protocol": "03_Briefs/EXP-001/DMV_GEMINI_CONTROL.md",
-    "config": "03_Briefs/EXP-001/DMV_GEMINI_CONTROL.json",
-    "gemini_submission": "READY_FOR_REVIEW",
-    "acceptance": "Gemini may self-check and iterate working candidates under direct handoff. Oci independent review when available; Gon final approval.",
+    "owner": "oci_local",
+    "protocol": "02_Masters/Models/DMV/specs/DMV_GEMINI_CONTROL.md",
+    "config": "02_Masters/Models/DMV/specs/DMV_GEMINI_CONTROL.json",
+    "gemini_submission": "SUPERSEDED_BY_SPLIT_LANE",
+    "acceptance": "Two-lane parallel development: ChatGPT owns Head (Z > 1.39 m) via GitHub DMV_repo; Oci owns Body/Hands/Feet/Nails/Unitard (Z < 1.36 m) locally; shared neck band 1.36–1.39 m frozen; Gon final approval.",
     "head_goal_independent": false,
     "continuity": "03_Briefs/EXP-001/DMV_CONTINUITY.md",
     "execution_mode": "GEMINI_DIRECT_IDE_HANDOFF"

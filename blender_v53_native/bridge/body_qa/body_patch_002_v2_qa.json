@@ -1,0 +1,24 @@
+{
+  "patch_id": "BODY_PATCH_002_v2",
+  "source_sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB",
+  "candidate_blend": "C:\\Users\\admin\\.gemini\\antigravity\\brain\\10be710f-62bb-4b89-9b9c-1d9b37f3b6fa\\scratch\\body_patch_002\\body_patch_002_v2_candidate.blend",
+  "candidate_sha256": "5D09844BC5C31D23FE3ECA2D96BD82503D85BB4FB04F5E0A0065970FEF38B55B",
+  "body_height_cm": 165.0,
+  "unitard_moved_verts": 14291,
+  "unitard_max_z_m": 1.35603,
+  "frozen_body_ge_136_max_delta_m": 0.0,
+  "bvh_overlap_pairs_with_body": 0,
+  "skin_shader_z_masked_below_136": {
+    "subsurface_weight": 0.26,
+    "subsurface_scale_m": 0.0055,
+    "specular_ior_level": 0.38,
+    "head_ge_136_unchanged": true
+  },
+  "gates": {
+    "source_immutable": true,
+    "frozen_neck_pass": true,
+    "strictly_below_136": true,
+    "zero_skin_cloth_overlap": true,
+    "height_165cm_pass": true
+  }
+}
