@@ -1,4 +1,5 @@
 # Changelog
+- v4.7: 8 manual semantic 2D landmarks từ ảnh gốc; camera cố định khi shape fit, 10 vòng lặp chấp nhận, RMSE 3.945 → 1.190 px. Head candidate giữ topology v4.6, chưa duyệt identity, chưa nối cổ.
 - v4.6.1: consolidation, import lịch sử văn bản nguyên byte, manifest 209 member, Drive bổ sung v4.5; không thay đổi mesh.
 - v4.6: hm08 thật, crop đầu/cổ, fitting sơ bộ trên 600 điểm từ v4.4, candidate riêng; Actions build #2 thành công. Chưa duyệt identity.
 - v4.5: kit tự tải/tách/fit, test fixture tổng hợp; nguồn tải bị chặn tại thời điểm phát hành.
