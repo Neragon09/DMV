@@ -1,0 +1,50 @@
+{
+  "status": "TECHNICAL_PASS_VISUAL_GAIN_INSUFFICIENT_NOT_SELECTED",
+  "run_id": 47867712726,
+  "artifact_id": 16081146977,
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "domains": [
+    {
+      "name": "DMV_Explicit_origin1_veil_v772",
+      "curves": 9000,
+      "crown_curves": 9000,
+      "modified_radius_points": 65962
+    },
+    {
+      "name": "DMV_Explicit_left_sweep_v772",
+      "curves": 18000,
+      "crown_curves": 14559,
+      "modified_radius_points": 122902
+    },
+    {
+      "name": "DMV_Explicit_posterior_v772",
+      "curves": 33000,
+      "crown_curves": 15910,
+      "modified_radius_points": 138155
+    }
+  ],
+  "total_modified_radius_points": 327019,
+  "root_sample_count": 1800,
+  "root_median_distance_mm_approx": 0.4,
+  "maximum_sampled_root_distance_mm": 2.151571912690997,
+  "object_scale_approx": 0.1,
+  "max_world_radius_increase_mm_approx": 0.009,
+  "all_positions_and_transforms_unchanged": true,
+  "other_actor_meshes_unchanged": true,
+  "rig_unchanged": true,
+  "packed_images_unchanged": true,
+  "source_unchanged": true,
+  "render": {
+    "width": 512,
+    "height": 640,
+    "samples": 16,
+    "mean_absolute_RGB_channel_difference_0_255": 0.2965311686197917,
+    "pixels_max_channel_difference_gt_10": 3347
+  },
+  "visual": "Broad exposed pale part remains. Radius gain does not materially solve root distribution or style. Reject promotion.",
+  "limitations": [
+    "Unsigned root sampling, not continuous collision proof",
+    "No saved production candidate",
+    "Hair geometry remains unchanged; no identity or style acceptance"
+  ]
+}
