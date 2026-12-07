@@ -136,7 +136,13 @@ def set_pose(angle):
     bpy.context.view_layer.update()
     set_gaze(0)
 
-from contact_geometry import summarize
+# Blender --python does not guarantee that the script directory is on sys.path.
+_contact_path=pathlib.Path(__file__).resolve().with_name("contact_geometry.py")
+_contact_spec=importlib.util.spec_from_file_location("dmv_contact_geometry",_contact_path)
+assert _contact_spec is not None and _contact_spec.loader is not None, _contact_path
+_contact_module=importlib.util.module_from_spec(_contact_spec)
+_contact_spec.loader.exec_module(_contact_module)
+summarize=_contact_module.summarize
 # Use previously verified gaze prototype, quantify true transverse contacts rather than broad phase alone.
 gaze_scan=[]
 for angle in (0,15,-15):
