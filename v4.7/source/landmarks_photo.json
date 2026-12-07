@@ -1,0 +1,101 @@
+{
+  "source_photo": {
+    "filename": "DMV_orgin_face_model (1).jpg",
+    "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab",
+    "width": 612,
+    "height": 915
+  },
+  "source_mesh_blob": "f74bf52b6c5043e6527f3325e144df381000030b",
+  "index_base": 0,
+  "notes": "Manual photo anchors and mesh correspondence from frontal geometry render. Not measured 3D. Far eye occluded; excluded. Mirror partners are nearest reflected vertices. No depth or expression estimation.",
+  "anchors": [
+    {
+      "name": "eye_inner_visible",
+      "id": 3528,
+      "px": [
+        351,
+        235
+      ],
+      "w": 1,
+      "region": "eye"
+    },
+    {
+      "name": "eye_outer_visible",
+      "id": 2211,
+      "px": [
+        407,
+        241
+      ],
+      "w": 0.85,
+      "region": "eye"
+    },
+    {
+      "name": "nose_tip",
+      "id": 1442,
+      "px": [
+        306,
+        275
+      ],
+      "w": 0.8,
+      "region": "nose",
+      "center": true
+    },
+    {
+      "name": "nose_wing_visible",
+      "id": 2483,
+      "px": [
+        336,
+        291
+      ],
+      "w": 0.65,
+      "region": "nose"
+    },
+    {
+      "name": "nose_wing_far",
+      "mirrorOf": 2483,
+      "px": [
+        286,
+        284
+      ],
+      "w": 0.6,
+      "region": "nose"
+    },
+    {
+      "name": "mouth_corner_visible",
+      "id": 2590,
+      "px": [
+        343,
+        337
+      ],
+      "w": 1,
+      "region": "mouth"
+    },
+    {
+      "name": "mouth_corner_far",
+      "mirrorOf": 2590,
+      "px": [
+        264,
+        325
+      ],
+      "w": 1,
+      "region": "mouth"
+    },
+    {
+      "name": "chin",
+      "id": 1684,
+      "px": [
+        291,
+        397
+      ],
+      "w": 0.7,
+      "region": "chin",
+      "center": true
+    }
+  ],
+  "excluded": [
+    "far eye: hair occlusion",
+    "lip opening: expression",
+    "jaw silhouette: pose and occlusion",
+    "ear and hairline: occlusion"
+  ]
+}
