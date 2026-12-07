@@ -1,0 +1,59 @@
+{
+  "status": "REJECTED_VISUAL_REGRESSION",
+  "run_id": 47866198175,
+  "artifact_id": 16081125972,
+  "trial_commit": "9f370e8a3e13b470bd0adeddfeda2c103fb56011",
+  "source_sha256": "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb",
+  "delta_sha256": "b0e55e7dbbc3df0aeb780220b6f71ad0de5ff3e699709ae066fc902daec7db92",
+  "geometry": {
+    "active_vertices": 6887,
+    "changed_vertices": 6814,
+    "affected_triangles": 14440,
+    "max_applied_delta_mm": 1.799941062927246,
+    "normal_flips": 0,
+    "edge_ratio_range": [
+      0.6881006936389658,
+      1.6228075660988022
+    ],
+    "min_affected_triangle_double_area_m2": 3.6683380172342605e-8,
+    "writeback_error_um": 0.05958600013400428,
+    "protected_vertices": 60808,
+    "protected_max_delta_m": 0,
+    "outside_mask_delta_mm": 0,
+    "topology_unchanged": true,
+    "rig_unchanged": true,
+    "other_actor_meshes_unchanged": true,
+    "original_images_unchanged": true,
+    "source_unchanged": true
+  },
+  "profile": {
+    "before_p95_chord_residual_mm": 3.5162858664989494,
+    "after_p95_chord_residual_mm": 3.864248096942902,
+    "before_max_abs_chord_residual_mm": 7.569536566734314,
+    "after_max_abs_chord_residual_mm": 5.759537220001221,
+    "roi_rays": 756,
+    "hit_histogram_before_and_after": {
+      "0": 89,
+      "2": 667
+    },
+    "scope": "Chord residual in sampled y(z), not anatomy/identity score; maximum reduced while p95 worsened."
+  },
+  "visual": {
+    "baseline_run": 47862227509,
+    "trial_run": 47866198175,
+    "view": "35-degree",
+    "samples": 12,
+    "resolution": [
+      512,
+      640
+    ],
+    "observation": "Compared native and clay pairs; new visible ridges/wrinkles below chin and asymmetric transition, no acceptable visual gain. Reject."
+  },
+  "decision": "Retain immutable v791 and stop further jaw-profile/smoothing trials until FACE009 local source/delta/review reconciliation or independent evidence supports a new method. No scene saved or promoted. Switch independent lane to facial control/material/hair diagnostics without changing rejected jaw. Local team acknowledgment remains pending.",
+  "limitations": [
+    "No global collision test or pose validation",
+    "Hermite endpoint slope was limited for monotonicity; not an approved anatomy profile",
+    "No production .blend output",
+    "No local FACE009 binary assets in current release"
+  ]
+}
