@@ -17,19 +17,18 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - name: Verified official runtime
+      - name: Restore pinned Blender archive cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dmv-blender-archives
+          key: dmv-blender53-linux-${{ hashFiles('blender_v53_native/chatgpt_head/runtime/runtime_lock.json') }}
+      - name: Verify and install pinned Blender runtime
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/blender53"
-          cd "$RUNNER_TEMP/blender53"
-          base=https://download.blender.org/release/Blender5.3
-          pkg=blender-5.3.0-linux-x64.tar.xz
-          curl -fL --retry 3 -o "$pkg" "$base/$pkg"
-          curl -fL --retry 3 -o checksums "$base/blender-5.3.0.sha256"
-          grep -E "[ *]$pkg$" checksums > checksum-selected
-          sha256sum --check checksum-selected
-          tar -xJf "$pkg" --strip-components=1
-          echo "BLENDER=$PWD/blender" >> "$GITHUB_ENV"
+          mkdir -p evidence
+          python3 blender_v53_native/chatgpt_head/runtime/runtime_bootstrap.py blender_v53_native/chatgpt_head/runtime/runtime_lock.json "$RUNNER_TEMP/dmv-blender-archives" "$RUNNER_TEMP/blender53"
+          cp "$RUNNER_TEMP/blender53/runtime_receipt.json" evidence/
+          echo "BLENDER=$RUNNER_TEMP/blender53/blender" >> "$GITHUB_ENV"
       - name: Verify immutable scene
         run: |
           set -euo pipefail
