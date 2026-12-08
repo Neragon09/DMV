@@ -55,10 +55,11 @@ jobs:
           path: evidence/*.json
           retention-days: 3
           if-no-files-found: warn
+      # Owner delegated repository security to team. Only clay PNGs from the existing public release; no photo or blend upload.
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && github.event.repository.private == true }}
+        if: success()
         with:
-          name: dmv-nt01-private-clay-views
+          name: dmv-nt01-released-baseline-clay-views
           path: ${{ runner.temp }}/nt01-private/*.png
           retention-days: 3
           if-no-files-found: warn

@@ -1,10 +1,10 @@
 """NT-01 native baseline evidence. Diagnostic only; no identity acceptance or source save.
 Usage: blender --background --factory-startup --disable-autoexec study.blend
   --python-exit-code 17 --python nt01_neutral_review.py -- PRIVATE_OUTPUT_DIR
-Keep PNGs in authorized private storage. No source photo is needed or exported here.
+Render only untextured head diagnostics from the existing released baseline. No source photo is needed or exported here.
 """
 import bpy,sys,pathlib,hashlib,json,math,numpy as np
-from mathutils import Vector
+from mathutils import Vector, Quaternion
 out=pathlib.Path(sys.argv[sys.argv.index("--")+1]);out.mkdir(parents=True,exist_ok=True)
 src=pathlib.Path(bpy.data.filepath)
 def sha(p):
@@ -51,8 +51,8 @@ receipt()
 scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=16;scene.cycles.use_denoising=True;scene.cycles.seed=0
 scene.render.threads_mode="FIXED";scene.render.threads=4
 scene.render.resolution_x=512;scene.render.resolution_y=640;scene.render.resolution_percentage=100
-scene.render.image_settings.file_format="PNG";scene.render.image_settings.color_mode="RGB"
-scene.render.use_compositing=False;scene.render.use_sequencer=False
+scene.render.image_settings.file_format="PNG";scene.render.image_settings.color_mode="RGBA"
+scene.render.use_compositing=False;scene.render.use_sequencer=False;scene.render.film_transparent=True
 cam.data.type="ORTHO";cam.data.ortho_scale=.36;cam.data.shift_x=0;cam.data.shift_y=0
 target=Vector((0,-.045,1.525))
 clay=bpy.data.materials.new("DMV_NT01_CLAY_DIAGNOSTIC");clay.use_nodes=True
@@ -60,19 +60,24 @@ p=next(n for n in clay.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
 p.inputs["Base Color"].default_value=(.42,.42,.42,1);p.inputs["Roughness"].default_value=.65
 layer=bpy.context.view_layer;old_override=layer.material_override;layer.material_override=clay
 try:
-    for label,angle in [("front",0),("yaw_plus_45",45),("yaw_minus_45",-45),("yaw_plus_90",90),("yaw_minus_90",-90)]:
-        a=math.radians(angle);cam.location=target+Vector((math.sin(a),-math.cos(a),0))*.9
-        cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler()
+    # Standard views plus near-frontal camera hypotheses, not measured photo pose.
+    views=[("front",0,0,0),("yaw_plus_45",45,0,0),("yaw_minus_45",-45,0,0),("yaw_plus_90",90,0,0),("yaw_minus_90",-90,0,0),
+           ("hyp_a",-10,0,8),("hyp_b",10,0,8),("hyp_c",0,5,8),("hyp_d",0,-5,8),("hyp_e",0,0,-8)]
+    for label,angle,pitch,roll in views:
+        a,b=math.radians(angle),math.radians(pitch)
+        cam.location=target+Vector((math.sin(a)*math.cos(b),-math.cos(a)*math.cos(b),math.sin(b)))*.9
+        q=(target-cam.location).to_track_quat("-Z","Y") @ Quaternion((0,0,1),math.radians(roll))
+        cam.rotation_euler=q.to_euler()
         bpy.context.view_layer.update()
         path=out/(label+".png");scene.render.filepath=str(path)
         bpy.ops.render.render(write_still=True)
         assert path.is_file() and path.stat().st_size>0
-        report["views"].append(dict(label=label,yaw_deg=angle,sha256=sha(path),bytes=path.stat().st_size,camera=cam_info()))
+        report["views"].append(dict(label=label,yaw_deg=angle,pitch_deg=pitch,roll_deg=roll,sha256=sha(path),bytes=path.stat().st_size,camera=cam_info()))
         receipt()
 finally:
     layer.material_override=old_override
     for n,val in visibility.items():scene.objects[n].hide_render=val
     bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
-report.update(status="FIVE_DIAGNOSTIC_RENDERS_COMPLETE_REVIEW_PENDING",source_unchanged=True,geometry_unchanged=True,rig_unchanged=True,visibility_restored=True,source_saved=False)
+report.update(status="DIAGNOSTIC_RENDERS_COMPLETE_REVIEW_PENDING",source_unchanged=True,geometry_unchanged=True,rig_unchanged=True,visibility_restored=True,source_saved=False)
 receipt()
