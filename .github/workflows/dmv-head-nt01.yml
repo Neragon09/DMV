@@ -1,4 +1,4 @@
-name: DMV NT-01 PS09 neutral sculpt persistence repair
+name: DMV NT-01 PS10 whole-head primary review
 on:
   workflow_dispatch:
   push:
@@ -7,6 +7,7 @@ on:
       - '.github/workflows/dmv-head-nt01.yml'
       - 'blender_v53_native/chatgpt_head/nt01_primary_sculpt.py'
       - 'blender_v53_native/chatgpt_head/nt01_camera_recovery.py'
+      - 'blender_v53_native/chatgpt_head/nt01_ps10_whole_head.py'
 permissions:
   contents: read
 concurrency:
@@ -45,6 +46,9 @@ jobs:
       - name: Reopen PS09 working candidate in fresh Blender
         run: |
           "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ps07_reopen.py" -- "$RUNNER_TEMP/nt01-private"
+      - name: Inspect actual reopened PS09 whole-head form
+        run: |
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ps10_whole_head.py" -- "$RUNNER_TEMP/nt01-private"
       - name: Retain only non-image receipts
         if: always()
         run: |
