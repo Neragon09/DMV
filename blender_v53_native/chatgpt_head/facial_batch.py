@@ -1,4 +1,4 @@
-"""H06-C: integrated provisional facial controls and sampled native geometry QA. No production promotion."""
+"""H06-D: topology-aware lid trial and posed expression integration QA. No production promotion."""
 import bpy,sys,pathlib,hashlib,json,math,numpy as np,importlib.util
 from mathutils import Vector
 out=pathlib.Path(sys.argv[sys.argv.index("--")+1]);out.mkdir(parents=True,exist_ok=True)
@@ -189,7 +189,51 @@ def front_mask(field):
     field[(z<=1.39)|(z>=1.645)]=0
     field[np.linalg.norm(field,axis=1)<1e-8]=0
     return field
-fields={};rim_records=[]
+# H06-D: local topology-aware attenuation, preserving the intended aperture field.
+# Do not globally halve the field again. Restrict modifications to vertices in
+# risky triangles and their immediate active neighbors; final native QA unchanged.
+def regularize_lid(delta):
+    original=delta.copy()
+    active=np.linalg.norm(original,axis=1)>0
+    affected=f[np.any(active[f],axis=1)]
+    before=v[affected]
+    n0=np.cross(before[:,1]-before[:,0],before[:,2]-before[:,0])
+    n0sq=np.einsum("ij,ij->i",n0,n0)
+    edges=np.unique(np.sort(np.concatenate([affected[:,[0,1]],affected[:,[1,2]],affected[:,[2,0]]]),axis=1),axis=0)
+    edges=edges[active[edges[:,0]]&active[edges[:,1]]]
+    ii=np.r_[edges[:,0],edges[:,1]]
+    jj=np.r_[edges[:,1],edges[:,0]]
+    factors=np.ones(len(v))
+    def risks(q):
+        changed=np.any(np.linalg.norm(q,axis=1)[affected]>0,axis=1)
+        bad=np.zeros(len(affected),bool)
+        for amount in (.25,.5,.75,1.):
+            p=(v32+q*amount).astype(np.float32)[affected].astype(float)
+            n=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+            dot=np.einsum("ij,ij->i",n0,n)
+            # Positive margin against reversal; same absolute degeneracy gate as native QA.
+            bad|=changed&((dot<=.15*n0sq)|(np.linalg.norm(n,axis=1)<1e-14))
+        return bad
+    counts=[]
+    for _ in range(24):
+        q=original*factors[:,None]
+        bad=risks(q);counts.append(int(bad.sum()))
+        if not bad.any():break
+        ids=np.unique(affected[bad]);ids=ids[active[ids]]
+        if not len(ids):break
+        next_factors=factors.copy();next_factors[ids]*=.65
+        # Propagate attenuation one edge, only within the original support.
+        neighbor_limit=np.ones(len(v))
+        np.minimum.at(neighbor_limit,ii,.5+.5*next_factors[jj])
+        factors=np.minimum(next_factors,neighbor_limit)
+    result=original*factors[:,None]
+    remaining=int(risks(result).sum())
+    return result,dict(iteration_risky_triangles=counts,remaining_risky_triangles=remaining,
+        original_max_mm=float(np.linalg.norm(original,axis=1).max()*1000),
+        regularized_max_mm=float(np.linalg.norm(result,axis=1).max()*1000),
+        original_active_vertices=int(active.sum()),attenuated_vertices=int((active&(factors<.999)).sum()),
+        scope="Preflight on source topology, sampled amplitudes only; native contact and deformation gates remain authoritative.")
+fields={};rim_records=[];lid_regularization={}
 # Detect visible eye aperture columns. Upper/lower boundary from actual body-vs-eyeball ray ordering.
 # Use limited lid narrowing, NOT a full blink; lashes must follow before approval.
 for side,c in centers.items():
@@ -214,8 +258,10 @@ for side,c in centers.items():
     lower=np.exp(-.5*((z-lo)/.0035)**2)*(1-blend)
     field=np.zeros_like(v);field[:,2]=lateral*np.minimum(width*.18,.0012)*(lower-upper)
     field*= (1-bump(np.abs(z-c[2]),.011,.014))[:,None]
-    # Conservative half-amplitude trial after H06-C endpoint normal flips; not a full blink.
-    fields["lid_narrow_neg" if side<0 else "lid_narrow_pos"]=front_mask(field)*.5
+    # Start at the original full target amplitude, attenuate only where topology requires.
+    name="lid_narrow_neg" if side<0 else "lid_narrow_pos"
+    fields[name],lid_regularization[name]=regularize_lid(front_mask(field))
+(out/"lid_regularization.json").write_text(json.dumps(lid_regularization,indent=2))
 # Brow lift, local forehead skin only; brow hair synchronization remains open.
 for side,c in centers.items():
     field=np.zeros_like(v);rho=np.sqrt(((x-c[0])/.020)**2+((z-(c[2]+.017))/.012)**2)
@@ -235,7 +281,7 @@ assert len(fields)>=5
 # Geometry Nodes: indexed vectors stored in local helper, transformed into head space.
 # Dynamic scalar socket controlled by same separate Empty; no rig skeleton edit.
 M=np.asarray(head.matrix_world);invM=np.linalg.inv(M[:3,:3])
-ctrl["DMV_scope"]="H06-C provisional facial controls; unapproved, no full blink/jaw/speech"
+ctrl["DMV_scope"]="H06-D provisional facial controls; unapproved, no full blink/jaw/speech"
 def install_field(name,delta):
     data=bpy.data.meshes.new("DMV_FacialField_"+name);data.vertices.add(len(delta))
     data.attributes.new("DMV_FacialDelta","FLOAT_VECTOR","POINT").data.foreach_set("vector",(delta@invM.T).astype(np.float32).ravel());data.update()
@@ -294,7 +340,46 @@ for name in mods:
     if name not in valid:mods[name].show_viewport=False;mods[name].show_render=False
 set_expr({})
 assert rig()==r0 and images()==im0 and sha(src)==expected
-(out/"facial_prototype_qa.json").write_text(json.dumps(dict(status="PROVISIONAL_CONTROL_TEST_COMPLETE_NOT_MASTER",gaze_safe=safe,fields=tests,passing_fields=valid,source_unchanged=True,scope="Single-control neutral pose checks only; no full blink/jaw/FACS; lashes/brows do not follow yet; no full self-crossing, mixed expressions, posed expression or appearance approval"),indent=2))
+# Independently evaluate accepted controls at intermediate amplitudes and combined
+# expressions on three actual head poses. Failed single fields stay disabled.
+integrated=[]
+groups={"brows":[n for n in valid if n.startswith("brow_")],
+        "lips":[n for n in valid if n.startswith("corner_") or n=="lip_lower"],
+        "lids":[n for n in valid if n.startswith("lid_")],
+        "combined":list(valid)}
+for angle in (0,15,-15):
+    set_pose(angle);set_expr({});neutral=actor();pose_rig=rig();pose_contact=contacts(neutral)
+    p0,t0=neutral["Body"];p0d=p0.astype(float)
+    for label,group in groups.items():
+        if not group:continue
+        support=np.any([np.linalg.norm(active_fields[n],axis=1)>0 for n in group],axis=0)
+        for amount in (.5,1.):
+            set_expr({n:amount for n in group});a=actor();p,t=a["Body"];d=p.astype(float)-p0d
+            same=bool(np.array_equal(t,t0))
+            affected=t0[np.any(support[t0],axis=1)]
+            q0=p0d[affected];q1=p.astype(float)[affected]
+            n0=np.cross(q0[:,1]-q0[:,0],q0[:,2]-q0[:,0])
+            n1=np.cross(q1[:,1]-q1[:,0],q1[:,2]-q1[:,0])
+            flips=int((np.einsum("ij,ij->i",n0,n1)<=0).sum());deg=int((np.linalg.norm(n1,axis=1)<1e-14).sum())
+            cc=contacts(a);new={n:len(cc[n]-pose_contact[n]) for n in eye_names}
+            frozen=float(np.linalg.norm(d[fixed],axis=1).max(initial=0))
+            outside=float(np.linalg.norm(d[~support],axis=1).max(initial=0))
+            others=all(np.array_equal(q,b) for n in names[1:] for q,b in zip(a[n],neutral[n]))
+            motion=float(np.linalg.norm(d,axis=1).max())
+            set_expr({});restored=all(np.array_equal(q,b) for n in names for q,b in zip(capture(n),neutral[n]))
+            row=dict(pose_deg=angle,group=label,controls=group,amount=amount,topology_same=same,
+                normal_flips=flips,degenerate=deg,new_eye_surface_pairs=new,frozen_max_mm=frozen*1000,
+                outside_max_mm=outside*1000,max_motion_mm=motion*1000,other_meshes_unchanged=others,
+                neutral_restored=restored,rig_unchanged=rig()==pose_rig)
+            row["technical_gate"]=bool(same and flips==0 and deg==0 and all(v==0 for v in new.values()) and
+                frozen<=3e-6 and outside<=3e-6 and others and motion>0.00005 and restored and row["rig_unchanged"])
+            integrated.append(row)
+            (out/"expression_integration.json").write_text(json.dumps(integrated,indent=2))
+            assert restored
+set_pose(0);head_bone.matrix_basis=orig;bpy.context.view_layer.update();set_gaze(0);set_expr({})
+assert all(np.array_equal(q,b) for n in names for q,b in zip(capture(n),base[n]))
+assert rig()==r0 and images()==im0 and sha(src)==expected
+(out/"facial_prototype_qa.json").write_text(json.dumps(dict(status="PROVISIONAL_CONTROL_TEST_COMPLETE_NOT_MASTER",gaze_safe=safe,fields=tests,passing_fields=valid,integration_tests=len(integrated),integration_pass=sum(r["technical_gate"] for r in integrated),source_unchanged=True,scope="Sampled neutral and posed group checks; no full blink/jaw/FACS; lashes/brows do not follow yet; no full self-crossing, continuous collision or appearance approval"),indent=2))
 # Save provisional scene locally, only after neutral preservation; no production output.
 candidate=out.parent/"DMV_Facial_Prototype.blend";bpy.ops.wm.save_as_mainfile(filepath=str(candidate),compress=True,copy=True)
 (out/"candidate_receipt.json").write_text(json.dumps(dict(sha256=sha(candidate),bytes=candidate.stat().st_size,scope="Disposable neutral prototype, failed fields disabled; not uploaded, not independently accepted"),indent=2))
