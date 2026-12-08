@@ -232,6 +232,30 @@ def render(label,angle=0,pitch=0,roll=0,distance=0,uv=False):
     assert path.is_file() and path.stat().st_size>0
     report["views"].append(dict(label=label,sha256=sha(path),bytes=path.stat().st_size,camera=cam_info()))
     receipt()
+def eye_detail(label):
+    # Same orthographic camera, lighting and clay, with controlled cornea
+    # visibility. These are anatomy diagnostics, not reference photographs.
+    old_target=target.copy();old_scale=cam.data.ortho_scale
+    old_samples=scene.cycles.samples
+    saved={n:scene.objects[n].hide_render for n in cornea_names}
+    try:
+        target[:]=Vector((0,-.045,float(np.mean([c[2] for c in centers.values()]))))
+        cam.data.ortho_scale=.13
+        scene.cycles.samples=48
+        for hidden in (False,True):
+            for n in cornea_names:scene.objects[n].hide_render=hidden or saved[n]
+            render(label+("_cornea_off" if hidden else "_cornea_on")+"_front")
+            render(label+("_cornea_off" if hidden else "_cornea_on")+"_threequarter",45)
+    finally:
+        target[:]=old_target;cam.data.ortho_scale=old_scale
+        scene.cycles.samples=old_samples
+        for n,val in saved.items():scene.objects[n].hide_render=val
+        bpy.context.view_layer.update()
+
+def review_render(label,*args,**kwargs):
+    render(label,*args,**kwargs)
+    if label.endswith("_lash_sync_front"):eye_detail(label+"_detail")
+
 def aperture(p,f):
     t=tree(p,f);result={}
     for side,c in centers.items():
@@ -313,6 +337,7 @@ def assess(p,f):
 try:
     render("baseline_front",0,0,0,0)
     render("baseline_uv",uv=True)
+    eye_detail("baseline_eye_detail")
     for mm in (selected,):
         world_field=field(bp,mm)*front_weight[:,None];world_field[~active]=0
         factors=np.ones(len(bp));history=[];row={}
@@ -341,7 +366,7 @@ try:
             render(label+"_threequarter_right",-45,0,0,0)
             render(label+"_profile_left",90,0,0,0)
             render(label+"_profile_right",-90,0,0,0)
-            native_review(bp,p,bf,names[-1],eye_arrays,roi,arrays,capture,render,receipt,report,label)
+            native_review(bp,p,bf,names[-1],eye_arrays,roi,arrays,capture,review_render,receipt,report,label)
             assert {n:capture(n) for n in names[1:]}=={n:base[n] for n in names[1:]} and rig()==r0
         set_delta(np.zeros_like(bp))
         row["neutral_restored"]={n:capture(n) for n in names}==base and rig()==r0
