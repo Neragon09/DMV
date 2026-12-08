@@ -146,23 +146,44 @@ def native_review(body0,body1,body_tri,lash_name,eye_arrays,eye_roi,arrays,captu
                 return loops,sizes,pi
             finally:ev.to_mesh_clear()
         bl,bs,bpi=polygons();starts=np.r_[0,np.cumsum(bs)]
-        pinned=set();history=[]
-        for step in range(len(groups)+1):
+        # R11: search rigid component translations at decreasing amplitude.
+        # Compare actual native tessellation and skin/eye contact pairs at every
+        # step. Never loosen topology or silently accept new skin contacts.
+        desired=delta.copy();factors=np.ones(len(groups));history=[]
+        skin0=set(_tree(lash0,lf).overlap(_tree(body0,body_tri)))
+        skin_tree=_tree(body1,body_tri)
+        eye_trees={n:_tree(p,f) for n,(p,f) in eye_arrays.items()}
+        eye0={n:set(_tree(lash0,lf).overlap(t)) for n,t in eye_trees.items()}
+        for step in range(48):
+            delta=desired*factors[owner,None];local=delta@np.linalg.inv(matrix).T
             attr.data.foreach_set("vector",local.astype(np.float32).ravel());data.update();helper.update_tag();ob.update_tag();bpy.context.view_layer.update()
             lash1,lf1=arrays(lash_name);pl,ps,pi=polygons()
             same=bool(np.array_equal(lf,lf1) and lash1.shape==lash0.shape)
             poly_same=bool(np.array_equal(bl,pl) and np.array_equal(bs,ps))
-            history.append(dict(step=step,triangle_same=same,polygon_same=poly_same,pinned_components=len(pinned)))
-            diagnostic.update(native_topology_same=same,native_polygon_same=poly_same,tessellation_history=history);receipt()
-            if same and poly_same:break
-            if not poly_same or not np.array_equal(pi,bpi) or lf1.shape!=lf.shape:break
-            changed=np.unique(bpi[np.any(lf1!=lf,axis=1)])
-            ids=np.concatenate([bl[starts[k]:starts[k+1]] for k in changed])
-            new=set(map(int,owner[ids]))-pinned
-            if not new:break
-            for k in new:local[groups[k]]=0;delta[groups[k]]=0
-            pinned.update(new)
-        diagnostic["pinned_components"]=sorted(pinned)
+            row=dict(step=step,triangle_same=same,polygon_same=poly_same)
+            history.append(row);diagnostic.update(native_topology_same=same,native_polygon_same=poly_same,tessellation_history=history)
+            if not poly_same or not np.array_equal(pi,bpi) or lf1.shape!=lf.shape:receipt();break
+            bad=set()
+            if not same:
+                changed=np.unique(bpi[np.any(lf1!=lf,axis=1)])
+                ids=np.concatenate([bl[starts[k]:starts[k+1]] for k in changed])
+                bad.update(map(int,owner[ids]))
+            else:
+                lt=_tree(lash1,lf)
+                skin_new=set(lt.overlap(skin_tree))-skin0
+                eye_new={n:set(lt.overlap(t))-eye0[n] for n,t in eye_trees.items()}
+                row.update(new_skin_pairs=len(skin_new),new_eye_pairs={n:len(v) for n,v in eye_new.items()})
+                for pairs in [skin_new,*eye_new.values()]:
+                    for i,j in pairs:bad.update(map(int,owner[lf[i]]))
+                if not bad:receipt();break
+            receipt()
+            movable=[k for k in bad if factors[k]>0 and np.any(desired[groups[k]])]
+            if not movable:break
+            for k in movable:
+                factors[k]*=.75
+                if factors[k]<.03:factors[k]=0
+        diagnostic["component_factors"]=factors.tolist()
+        diagnostic["pinned_components"]=np.flatnonzero(factors==0).tolist()
         diagnostic["moving_components"]=sum(bool(np.any(np.linalg.norm(delta[ids],axis=1)>1e-6)) for ids in groups)
         if not same or not poly_same or not diagnostic["moving_components"]:
             diagnostic["native_status"]="REJECTED_TOPOLOGY_OR_NO_MOTION";receipt();return
@@ -171,7 +192,7 @@ def native_review(body0,body1,body_tri,lash_name,eye_arrays,eye_roi,arrays,captu
         diagnostic.update(native_writeback_error_mm=error*1000,native_checks=q)
         # These are only minimum technical diagnostic gates. Skin contact changes,
         # unmapped roots and relative drift are disclosed for review, not approved.
-        ok=error<=3e-6 and q["normal_flips"]==0 and q["degenerate_moved"]==0 and not any(q["new_eye_pairs"].values()) and q["new_nonadjacent_self_pairs"]==0 and q["max_edge_length_change_mm"]<=.003
+        ok=error<=3e-6 and q["new_skin_pairs"]==0 and q["normal_flips"]==0 and q["degenerate_moved"]==0 and not any(q["new_eye_pairs"].values()) and q["new_nonadjacent_self_pairs"]==0 and q["max_edge_length_change_mm"]<=.003
         diagnostic["native_status"]="RENDERABLE_DIAGNOSTIC_NOT_APPROVED" if ok else "REJECTED_NATIVE_QA";receipt()
         if ok:
             render(label+"_lash_sync_front",0,0,0,0)
