@@ -1,4 +1,4 @@
-name: DMV NT-01 SS01 secondary eye integration
+name: DMV NT-01 SS02 secondary eye integration
 on:
   workflow_dispatch:
   push:
@@ -7,7 +7,7 @@ on:
       - '.github/workflows/dmv-head-nt01.yml'
       - 'blender_v53_native/chatgpt_head/nt01_primary_sculpt.py'
       - 'blender_v53_native/chatgpt_head/nt01_camera_recovery.py'
-      - 'blender_v53_native/chatgpt_head/nt01_ss01_eye_integration.py'
+      - 'blender_v53_native/chatgpt_head/nt01_ss02_nose.py'
 permissions:
   contents: read
 concurrency:
@@ -46,9 +46,9 @@ jobs:
       - name: Reopen PS09 working candidate in fresh Blender
         run: |
           "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ps07_reopen.py" -- "$RUNNER_TEMP/nt01-private"
-      - name: Recompute eyelid and lash attachment on reopened PS09
+      - name: Review isolated nose width on reopened PS09
         run: |
-          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ss01_eye_integration.py" -- "$RUNNER_TEMP/nt01-private" 0.75
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ss02_nose.py" -- "$RUNNER_TEMP/nt01-private" 0.8
       - name: Retain only non-image receipts
         if: always()
         run: |
@@ -56,8 +56,8 @@ jobs:
           if [ -f "$RUNNER_TEMP/nt01-private/nt01_receipt.json" ]; then
             cp "$RUNNER_TEMP/nt01-private/nt01_receipt.json" evidence/
           fi
-          if [ -f "$RUNNER_TEMP/nt01-private/ss01_receipt.json" ]; then
-            cp "$RUNNER_TEMP/nt01-private/ss01_receipt.json" evidence/
+          if [ -f "$RUNNER_TEMP/nt01-private/ss02_receipt.json" ]; then
+            cp "$RUNNER_TEMP/nt01-private/ss02_receipt.json" evidence/
           fi
       - uses: actions/upload-artifact@v4
         if: always()
