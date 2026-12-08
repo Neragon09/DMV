@@ -1,4 +1,4 @@
-name: DMV NT-01 SS03 secondary mouth sculpt
+name: DMV NT-01 SS03B secondary mouth anchor repair
 on:
   workflow_dispatch:
   push:
@@ -46,7 +46,7 @@ jobs:
       - name: Reopen PS09 working candidate in fresh Blender
         run: |
           "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ps07_reopen.py" -- "$RUNNER_TEMP/nt01-private"
-      - name: Review isolated external lip projection on reopened PS09
+      - name: Review multi-section lip anchors and isolated lip projection on reopened PS09
         run: |
           "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ss03_mouth.py" -- "$RUNNER_TEMP/nt01-private" 0.8
       - name: Retain only non-image receipts

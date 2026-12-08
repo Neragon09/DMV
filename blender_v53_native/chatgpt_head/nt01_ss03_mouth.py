@@ -137,41 +137,55 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
-# Locate two central anterior lip peaks from the actual evaluated surface.
-# A valley between peaks is a geometric mouth-seam hypothesis, not semantic
-# ground truth. Fail closed on weak or ambiguous evidence.
+# SS03B: actual center profile has a 16.25 mm peak separation (SS03
+# receipt). The old 16 mm search window rejected it before sculpting.
+# Search neighboring sections and require spatially consistent evidence;
+# the search range is not an acceptance tolerance or a measured target.
 eye_z=float(np.mean([c[2] for c in centers.values()]))
-scan=[]
-for zz in np.linspace(eye_z-.085,eye_z-.045,161):
-    yy=ray_y(bt,0,float(zz))
-    if yy is not None:scan.append((float(zz),yy))
-assert len(scan)>100
-zs=np.array([v[0] for v in scan]);ys=np.array([v[1] for v in scan])
-ys_s=np.convolve(np.pad(ys,(2,2),mode="edge"),np.ones(5)/5,mode="valid")
-peaks=[i for i in range(3,len(zs)-3) if ys_s[i]<=ys_s[i-1] and ys_s[i]<ys_s[i+1]]
-pairs=[]
-for i in peaks:
-    for j in peaks:
-        sep=zs[j]-zs[i]
-        if .003<=sep<=.016:
-            k=i+int(np.argmax(ys_s[i:j+1]))
-            prominence=min(ys_s[k]-ys_s[i],ys_s[k]-ys_s[j])
-            if i<k<j and prominence>.00015:pairs.append((prominence,i,k,j))
-report["mouth_anchor_scan"]={"samples":[[z*1000,y*1000] for z,y in scan],"pair_count":len(pairs),"scope":"anterior surface ray hypothesis, not anatomical ground truth"}
+def lip_profile(xx):
+    zs=np.linspace(eye_z-.085,eye_z-.045,161)
+    ray=[ray_y(bt,float(xx),float(zz)) for zz in zs]
+    if any(v is None for v in ray):return None
+    ys=np.asarray(ray);ys_s=np.convolve(np.pad(ys,(2,2),mode="edge"),np.ones(5)/5,mode="valid")
+    peaks=[i for i in range(3,len(zs)-3) if ys_s[i]<=ys_s[i-1] and ys_s[i]<ys_s[i+1]]
+    pairs=[]
+    for i in peaks:
+        for j in peaks:
+            sep=zs[j]-zs[i]
+            if .003<=sep<=.020:
+                k=i+int(np.argmax(ys_s[i:j+1]))
+                prom=min(ys_s[k]-ys_s[i],ys_s[k]-ys_s[j])
+                if i<k<j and prom>.00015:
+                    pairs.append(dict(lower=float(zs[i]),seam=float(zs[k]),upper=float(zs[j]),front=float(min(ys[i],ys[j])),prominence=float(prom),separation=float(sep)))
+    return dict(x=float(xx),samples=[[float(z),float(y)] for z,y in zip(zs,ys)],pairs=pairs)
+profiles=[lip_profile(xx) for xx in (-.008,-.004,0,.004,.008)]
+report["mouth_anchor_scan"]={"profiles":profiles,"search_separation_mm":[3,20],"scope":"exploratory actual-mesh search, not target measurement or geometry tolerance"}
 receipt()
-assert pairs,"no supported central lip peak pair"
-prom,i,k,j=max(pairs)
-mouth_z=float(zs[k]);mouth_y=float(min(ys[i],ys[j]))
-report["mouth_anchor"]={"seam_z_mm":mouth_z*1000,"front_y_mm":mouth_y*1000,"lower_peak_z_mm":float(zs[i]*1000),"upper_peak_z_mm":float(zs[j]*1000),"prominence_mm":float(prom*1000)}
+assert profiles[2] is not None and profiles[2]["pairs"],"no central lip pair in expanded exploratory search"
+central=max(profiles[2]["pairs"],key=lambda q:q["prominence"])
+supported=[(0.,central)]
+for prof in profiles:
+    if prof is None or prof["x"]==0:continue
+    matches=[q for q in prof["pairs"] if all(abs(q[k]-central[k])<=.004 for k in ("lower","seam","upper"))]
+    if matches:supported.append((prof["x"],max(matches,key=lambda q:q["prominence"])))
+supported.sort(key=lambda item:item[0])
+report["mouth_anchor_scan"]["supported_sections"]=[{"x":xx,**v} for xx,v in supported]
+receipt()
+assert any(xx<0 for xx,v in supported) and any(xx>0 for xx,v in supported),"lip pair lacks bilateral section support"
+mouth_z=central["seam"];mouth_y=central["front"]
+seam_x=np.array([xx for xx,v in supported]);seam_z=np.array([v["seam"] for xx,v in supported])
+report["mouth_anchor"]={"seam_z_mm":mouth_z*1000,"front_y_mm":mouth_y*1000,"lower_peak_z_mm":central["lower"]*1000,"upper_peak_z_mm":central["upper"]*1000,"prominence_mm":central["prominence"]*1000,"peak_separation_mm":central["separation"]*1000,"supported_sections":len(supported),"status":"GEOMETRIC_HYPOTHESIS_REQUIRES_VISUAL_REVIEW"}
+receipt()
 report["field_variant"]={"scope":"isolated lip projection hypothesis on PS09; no eye/nose offsets baked","parameters_mm":[.8,1.6]}
 report["trial_scope"]="Neutral only. Preserve PS09 outside mouth envelope; internal oral anatomy is unresolved and not certified."
 def field(p,mm):
     x,y,z=p.astype(float).T
     # Gently reduce external lip projection. Keep the seam and corners
     # protected, avoid opening/closing the mouth or moving the jaw.
-    horizontal=1-smooth(abs(x),.012,.027)
-    vertical=1-smooth(abs(z-mouth_z),.005,.014)
-    seam=smooth(abs(z-mouth_z),.0007,.003)
+    horizontal=1-smooth(abs(x),.004,.012)
+    local_seam=np.interp(x,seam_x,seam_z)
+    vertical=1-smooth(abs(z-local_seam),.005,.014)
+    seam=smooth(abs(z-local_seam),.0015,.0035)
     depth=1-smooth(y,mouth_y+.003,mouth_y+.014)
     d=np.zeros_like(p,dtype=float)
     d[:,1]=mm/1000*horizontal*vertical*seam*depth
@@ -218,7 +232,8 @@ receipt()
 # Body affected area envelope is deliberately broader than CSG field; exact neck/body/crown frozen.
 def envelope(p):
     x,y,z=p.T
-    return (abs(x)<.027)&(abs(z-mouth_z)<.014)&(y<mouth_y+.014)&(abs(z-mouth_z)>.0007)
+    local_seam=np.interp(x,seam_x,seam_z)
+    return (abs(x)<.012)&(abs(z-local_seam)<.014)&(y<mouth_y+.014)&(abs(z-local_seam)>.0015)
 roi=envelope(bp)
 x,y,z=bp.T
 fixed=~roi
@@ -420,5 +435,5 @@ finally:
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
 bpy.context.window.scene=source_scene;bpy.context.view_layer.update()
 assert rig()==r0
-report.update(status="SS03_SECONDARY_MOUTH_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+report.update(status="SS03B_SECONDARY_MOUTH_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
 receipt()
