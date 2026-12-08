@@ -130,12 +130,42 @@ def native_review(body0,body1,body_tri,lash_name,eye_arrays,eye_roi,arrays,captu
         mod=ob.modifiers.new("NT01_TEMP_Lash_Attach","NODES");mod.node_group=ng
         bpy.context.view_layer.update()
         assert capture(lash_name)==before,"zero lash modifier changes baseline"
-        attr.data.foreach_set("vector",local.astype(np.float32).ravel());data.update();helper.update_tag();ob.update_tag();bpy.context.view_layer.update()
-        lash1,lf1=arrays(lash_name)
-        same=bool(np.array_equal(lf,lf1) and lash1.shape==lash0.shape)
-        diagnostic["native_topology_same"]=same
-        if not same:
-            diagnostic["native_status"]="REJECTED_TOPOLOGY";receipt();return
+        # Preserve exact baseline triangulation. If rigid translation changes
+        # floating-point tessellation, pin the entire implicated lash component.
+        # Never accept changed triangle IDs or distort individual lash strands.
+        groups=_components(len(lash0),lf)
+        owner=np.empty(len(lash0),np.int32)
+        for k,ids in enumerate(groups):owner[ids]=k
+        def polygons():
+            ev=ob.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+            try:
+                m.calc_loop_triangles()
+                loops=np.empty(len(m.loops),np.int32);m.loops.foreach_get("vertex_index",loops)
+                sizes=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get("loop_total",sizes)
+                pi=np.empty(len(m.loop_triangles),np.int32);m.loop_triangles.foreach_get("polygon_index",pi)
+                return loops,sizes,pi
+            finally:ev.to_mesh_clear()
+        bl,bs,bpi=polygons();starts=np.r_[0,np.cumsum(bs)]
+        pinned=set();history=[]
+        for step in range(len(groups)+1):
+            attr.data.foreach_set("vector",local.astype(np.float32).ravel());data.update();helper.update_tag();ob.update_tag();bpy.context.view_layer.update()
+            lash1,lf1=arrays(lash_name);pl,ps,pi=polygons()
+            same=bool(np.array_equal(lf,lf1) and lash1.shape==lash0.shape)
+            poly_same=bool(np.array_equal(bl,pl) and np.array_equal(bs,ps))
+            history.append(dict(step=step,triangle_same=same,polygon_same=poly_same,pinned_components=len(pinned)))
+            diagnostic.update(native_topology_same=same,native_polygon_same=poly_same,tessellation_history=history);receipt()
+            if same and poly_same:break
+            if not poly_same or not np.array_equal(pi,bpi) or lf1.shape!=lf.shape:break
+            changed=np.unique(bpi[np.any(lf1!=lf,axis=1)])
+            ids=np.concatenate([bl[starts[k]:starts[k+1]] for k in changed])
+            new=set(map(int,owner[ids]))-pinned
+            if not new:break
+            for k in new:local[groups[k]]=0;delta[groups[k]]=0
+            pinned.update(new)
+        diagnostic["pinned_components"]=sorted(pinned)
+        diagnostic["moving_components"]=sum(bool(np.any(np.linalg.norm(delta[ids],axis=1)>1e-6)) for ids in groups)
+        if not same or not poly_same or not diagnostic["moving_components"]:
+            diagnostic["native_status"]="REJECTED_TOPOLOGY_OR_NO_MOTION";receipt();return
         error=float(np.linalg.norm((lash1-lash0)-delta,axis=1).max(initial=0))
         q=verify(body0,body1,body_tri,lash0,lash1,lf,eye_arrays,anchors)
         diagnostic.update(native_writeback_error_mm=error*1000,native_checks=q)
