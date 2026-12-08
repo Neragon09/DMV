@@ -143,30 +143,57 @@ def field(p):
     d[abs(d[:,2])<1e-6]=0
     return d
 head=bpy.data.objects["DMV_CSG_Head_v289"];assert head.data.shape_keys and head.data.shape_keys.use_relative
-assert len(head.data.vertices)==len(hp),"CSG topology not directly mapped"
+
 key=None
 def raw(k):
     a=np.empty(len(k.data)*3,np.float32);k.data.foreach_get("co",a);return a.reshape(-1,3).astype(float)
 mix=head.shape_key_add(name="NT01_TEMP_MIX",from_mix=True);mix.value=0
 raw_mix=raw(mix);head.shape_key_remove(mix);bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base
-# Prove the upstream raw-to-evaluated mapping on actual eye region; fail closed.
-world_field=field(hp);active=np.linalg.norm(world_field,axis=1)>0
+# Find the last topology-preserving modifier prefix. Do not assume evaluated
+# CSG indices correspond to raw shape-key indices after subdivision/remesh.
+def connectivity(m):
+    a=np.empty(len(m.loops),np.int32);m.loops.foreach_get("vertex_index",a)
+    b=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get("loop_total",b)
+    return len(m.vertices),digest(a),digest(b)
+raw_conn=connectivity(head.data);mods=list(head.modifiers);flags=[m.show_viewport for m in mods]
+prefix=None;prefix_rows=[]
+try:
+    for k in range(len(mods)+1):
+        for j,m in enumerate(mods):m.show_viewport=bool(flags[j] and j<k)
+        bpy.context.view_layer.update()
+        ev=head.evaluated_get(bpy.context.evaluated_depsgraph_get());mesh=ev.to_mesh()
+        try:
+            conn=connectivity(mesh);same=conn==raw_conn
+            prefix_rows.append(dict(prefix=k,modifier=mods[k-1].name if k else None,vertices=len(mesh.vertices),same_raw_connectivity=same))
+            if not same:break
+            co=np.empty(len(mesh.vertices)*3,np.float32);mesh.vertices.foreach_get("co",co)
+            M=np.asarray(ev.matrix_world);prefix=(co.reshape(-1,3)@M[:3,:3].T+M[:3,3]).astype(np.float32)
+        finally:ev.to_mesh_clear()
+finally:
+    for m,flag in zip(mods,flags):m.show_viewport=flag
+    bpy.context.view_layer.update()
+report["modifier_prefix"]=prefix_rows;receipt()
+assert prefix is not None and len(prefix)==len(raw_mix)
+assert {n:capture(n) for n in names}==base and rig()==r0
+world_field=field(prefix);active=np.linalg.norm(world_field,axis=1)>0
 assert active.sum()>30
-near=(hp[:,2]>1.49)&(hp[:,2]<1.60)
+near=(prefix[:,2]>1.49)&(prefix[:,2]<1.60)
 X=np.c_[raw_mix,np.ones(len(raw_mix))]
-coef=np.linalg.lstsq(X[near],hp[near].astype(float),rcond=None)[0]
-pred=X@coef;mapping_error=float(np.linalg.norm(pred[active]-hp[active],axis=1).max())
-report["upstream_mapping"]=dict(active_vertices=int(active.sum()),max_active_error_mm=mapping_error*1000,head_modifiers=[m.type for m in head.modifiers])
+coef=np.linalg.lstsq(X[near],prefix[near].astype(float),rcond=None)[0]
+pred=X@coef;mapping_error=float(np.linalg.norm(pred[active]-prefix[active],axis=1).max())
+report["upstream_mapping"]=dict(active_vertices=int(active.sum()),max_active_error_mm=mapping_error*1000,head_modifiers=[m.type for m in mods],raw_vertices=len(raw_mix),full_evaluated_vertices=len(hp),method="verified raw polygon connectivity before first topology-changing modifier")
 receipt()
-assert mapping_error<.00005,"CSG raw/evaluated mapping not verified"
+assert mapping_error<.00005,"CSG raw/prefix mapping not verified"
 local_field=world_field@np.linalg.inv(coef[:3,:])
 basis=raw(head.data.shape_keys.key_blocks[0])
 # Body affected area envelope is deliberately broader than CSG field; exact neck/body/crown frozen.
-x,y,z=bp.T;roi=np.zeros(len(bp),bool)
-for side,c in centers.items():
-    roi|=(abs(x-c[0])<.023)&(abs(z-c[2])<.024)&(y<c[1]+.012)
-roi&=(z>1.39)&(z<1.645)
+def envelope(p):
+    x,y,z=p.T;roi=np.zeros(len(p),bool)
+    for side,c in centers.items():roi|=(abs(x-c[0])<.023)&(abs(z-c[2])<.024)&(y<c[1]+.012)
+    return roi&(z>1.39)&(z<1.645)
+roi=envelope(bp);csg_roi=envelope(hp)
+x,y,z=bp.T
 fixed=(z<=1.39)|(z>=1.645)
 eye_tri=np.concatenate([p for p,f in eye_arrays.values()])
 lo=eye_tri.min(0)-.012;hi=eye_tri.max(0)+.012
@@ -218,17 +245,21 @@ try:
         row=dict(amplitude_parameter_mm=mm,topology_same=bool(np.array_equal(f,bf)),csg_topology_same=bool(np.array_equal(hft,hf)),body_vertices=len(p))
         if row["topology_same"] and row["csg_topology_same"] and p.shape==bp.shape:
             d=np.linalg.norm(p-bp,axis=1);hd=hh-hp
-            csg_error=float(np.linalg.norm(hd-world_field*(mm/1000),axis=1).max())
+            raw_error=float(np.linalg.norm((raw(key)-basis)@coef[:3,:]-world_field*(mm/1000),axis=1).max())
+            csg_d=np.linalg.norm(hd,axis=1);csg_outside=float(csg_d[~csg_roi].max(initial=0))
+            cs=np.any((csg_d>1e-8)[hf],axis=1);ca=hp[hf[cs]].astype(float);cb=hh[hf[cs]].astype(float)
+            cn0=np.cross(ca[:,1]-ca[:,0],ca[:,2]-ca[:,0]);cn1=np.cross(cb[:,1]-cb[:,0],cb[:,2]-cb[:,0])
+            csg_flips=int((np.einsum("ij,ij->i",cn0,cn1)<=0).sum());csg_deg=int((np.linalg.norm(cn1,axis=1)<1e-14).sum())
             affected=np.any((d>1e-8)[bf],axis=1);a=bp[bf[affected]].astype(float);b=p[bf[affected]].astype(float)
             n0=np.cross(a[:,1]-a[:,0],a[:,2]-a[:,0]);n1=np.cross(b[:,1]-b[:,0],b[:,2]-b[:,0])
             flips=int((np.einsum("ij,ij->i",n0,n1)<=0).sum());deg=int((np.linalg.norm(n1,axis=1)<1e-14).sum())
             cc=contact(p);new={n:len(cc[n]-base_contact[n]) for n in eye_names};new_self=len(self_pairs(p)-base_self)
             other=all(capture(n)==base[n] for n in names[2:])
             vis=aperture(p,f)
-            row.update(csg_writeback_error_mm=csg_error*1000,normal_flips=flips,degenerate=deg,new_eye_pairs=new,new_local_nonadjacent_self_pairs=new_self,
+            row.update(raw_key_writeback_error_mm=raw_error*1000,csg_outside_roi_mm=csg_outside*1000,csg_normal_flips=csg_flips,csg_degenerate=csg_deg,normal_flips=flips,degenerate=deg,new_eye_pairs=new,new_local_nonadjacent_self_pairs=new_self,
                 max_delta_mm=float(d.max()*1000),frozen_max_mm=float(d[fixed].max(initial=0)*1000),outside_roi_max_mm=float(d[~roi].max(initial=0)*1000),
                 other_actor_meshes_unchanged=other,rig_unchanged=rig()==r0,visible_ray_samples=vis)
-            row["technical_gate"]=bool(csg_error<.00005 and flips==0 and deg==0 and not any(new.values()) and new_self==0 and d[fixed].max(initial=0)<=3e-6 and d[~roi].max(initial=0)<=3e-6 and other and rig()==r0 and d.max()>.00005 and all(vis[k]>base_aperture[k] for k in vis))
+            row["technical_gate"]=bool(raw_error<3e-7 and csg_outside<=3e-6 and csg_flips==0 and csg_deg==0 and flips==0 and deg==0 and not any(new.values()) and new_self==0 and d[fixed].max(initial=0)<=3e-6 and d[~roi].max(initial=0)<=3e-6 and other and rig()==r0 and d.max()>.00005 and all(vis[k]>base_aperture[k] for k in vis))
         else:row["technical_gate"]=False
         report["trials"].append(row);receipt()
         if row["technical_gate"]:
