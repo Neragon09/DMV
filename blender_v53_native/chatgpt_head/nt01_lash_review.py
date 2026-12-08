@@ -128,6 +128,7 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
+report["field_variant"]={"upper_weight":.45,"lower_weight":.55,"comparison":"R12 upper .8 lower .2","scope":"exploratory, not measured anatomy"}
 report["trial_scope"]="Neutral only. Camera hypotheses and sculpt amplitudes are experimental, not measured anatomy. No likeness approval or pose certification. Lashes must be checked/synchronized before selecting a candidate."
 def field(p,mm):
     # Move lid skin along the globe, not straight through the eye surface.
@@ -144,7 +145,7 @@ def field(p,mm):
         lower=np.exp(-.5*((z-lo)/.006)**2)*(1-blend)
         front=smooth(c[1]-y,-.003,.006)
         vertical=1-smooth(abs(z-c[2]),.012,.020)
-        angle=-(mm/1000/radii[side])*lateral*front*vertical*(.8*upper-.2*lower)
+        angle=-(mm/1000/radii[side])*lateral*front*vertical*(.45*upper-.55*lower)
         yy=y-c[1];zz=z-c[2]
         d[:,1]+=yy*(np.cos(angle)-1)-zz*np.sin(angle)
         d[:,2]+=yy*np.sin(angle)+zz*(np.cos(angle)-1)
@@ -256,19 +257,21 @@ def review_render(label,*args,**kwargs):
     render(label,*args,**kwargs)
     if label.endswith("_lash_sync_front"):eye_detail(label+"_detail")
 
-def aperture(p,f):
+def aperture(p,f,detail_key=None):
     t=tree(p,f);result={}
     for side,c in centers.items():
-        cols=rims[side];counts=[]
+        cols=rims[side];counts=[];profile=[]
         for xx in cols[:,0]:
             vis=[]
             for zz in np.linspace(c[2]-.012,c[2]+.012,97):
                 by=ray_y(t,xx,zz);ey=ray_y(et,xx,zz)
                 if ey is not None and (by is None or ey<by-.00005):vis.append(float(zz))
             counts.append(len(vis))
+            profile.append(dict(x_mm=float(xx*1000),samples=len(vis),lower_z_mm=min(vis)*1000 if vis else None,upper_z_mm=max(vis)*1000 if vis else None))
         result[str(side)]=sum(counts)
+        if detail_key is not None:report.setdefault("aperture_profiles",{}).setdefault(detail_key,{})[str(side)]=profile
     return result
-base_aperture=aperture(bp,bf);report["baseline_visible_ray_samples"]=base_aperture;receipt()
+base_aperture=aperture(bp,bf,"baseline");report["baseline_visible_ray_samples"]=base_aperture;receipt()
 # Build smooth candidate field on the actual evaluated surface.
 # The eye-front mask is continuous in depth relative to the fitted globe.
 # A second smooth falloff avoids moving rear eyelid/head surfaces.
@@ -354,7 +357,7 @@ try:
         row["attenuated_vertices"]=int((active&(factors<.999)).sum())
         if row.get("geometry_gate"):
             err=float(np.linalg.norm((p-bp)-delta,axis=1).max())
-            vis=aperture(p,f);row.update(writeback_error_mm=err*1000,visible_ray_samples=vis)
+            vis=aperture(p,f,"balanced_trial");row.update(writeback_error_mm=err*1000,visible_ray_samples=vis)
             row["technical_gate"]=bool(err<3e-7 and row["max_delta_mm"]>.05 and all(vis[k]>base_aperture[k] for k in vis))
         else:row["technical_gate"]=False
         report["trials"].append(row);report.pop("active_trial",None);receipt()
