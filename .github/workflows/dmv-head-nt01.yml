@@ -5,7 +5,7 @@ on:
     branches: ['chatgpt/head']
     paths:
       - '.github/workflows/dmv-head-nt01.yml'
-      - 'blender_v53_native/chatgpt_head/nt01_identity_trial.py'
+      - 'blender_v53_native/chatgpt_head/nt01_post_boolean_trial.py'
 permissions:
   contents: read
 concurrency:
@@ -38,9 +38,9 @@ jobs:
           echo "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb  study.blend" | sha256sum --check
           chmod a-w study.blend
           echo "SOURCE=$PWD/study.blend" >> "$GITHUB_ENV"
-      - name: Run NT-01 upstream eyelid candidate QA
+      - name: Run NT-01 post-Boolean local correction QA
         run: |
-          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_identity_trial.py" -- "$RUNNER_TEMP/nt01-private"
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_post_boolean_trial.py" -- "$RUNNER_TEMP/nt01-private"
       - name: Retain only non-image receipts
         if: always()
         run: |
