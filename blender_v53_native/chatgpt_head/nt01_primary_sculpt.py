@@ -128,8 +128,8 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
-report["primary_scope"]="PS04 combined broad primary forms, compare PS03 8% with gentle jaw taper and reduced central oral compression. Exploratory parameters, not measured anatomy."
-report["prior_review"]={"run":48007208567,"passing_trials":2,"max_delta_mm":[6.197691,10.846019],"visual":"14% compresses oral proportions more strongly; 8% selected as working hypothesis, not approved."}
+report["primary_scope"]="PS05 compare protected PS04 form against stronger broad jaw taper, with face-only crop of retained UV camera and mesh material inventory. Trial parameters, not measured target."
+report["prior_review"]={"run":48008016437,"passing_trials":2,"max_delta_mm":6.197692394256592,"oral_inventory":"UNRESOLVED_NO_NAMED_MESHES","visual":"protected form retained as working hypothesis, not approved"}
 eye_y=float(np.mean([c[1] for c in centers.values()]))
 def smoother(a,lo,hi):
     t=np.clip((a-lo)/(hi-lo),0,1);return t*t*t*(10+t*(-15+6*t))
@@ -144,8 +144,8 @@ def field(p,mm):
     # Retain broad lower-face change while independently tapering the jaw.
     vertical=smoother(z,1.405,1.443)*(1-smoother(z,1.451,min(anchor,1.510)))
     lateral=smoother(abs(x),.018,.050)
-    d[:,0]=-.002*np.clip(x/.055,-1,1)*vertical*lateral*depth
-    if mm==4.0:
+    d[:,0]=-(.002 if mm==2.0 else .004)*np.clip(x/.055,-1,1)*vertical*lateral*depth
+    if mm in (2.0,4.0):
         # Smoothly reduce compression of central lip/nasolabial region.
         # Coordinates are exploratory, not certified semantic landmarks.
         oral=(1-smoother(abs(x),.014,.038))*smoother(z,1.445,1.475)
@@ -221,6 +221,21 @@ def oral_contact(p):
     return {n:set(t.overlap(q)) for n,q in oral_trees.items()}
 oral_base=oral_contact(bp)
 report["oral_inventory"]={"named_meshes":oral_names,"scope":"name-based preliminary inventory; internal structures may be embedded or unnamed; not oral certification"}
+# Inspect actual evaluated head-region material assignments, including embedded
+# oral structures that cannot be found by object names. Counts are not proof
+# of semantic correctness or complete internal anatomy.
+def material_inventory(name):
+    ob=bpy.data.objects[name];ev=ob.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+    try:
+        mat=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get("material_index",mat)
+        co=np.empty(len(m.vertices)*3,np.float32);m.vertices.foreach_get("co",co)
+        M=np.asarray(ev.matrix_world);p=co.reshape(-1,3)@M[:3,:3].T+M[:3,3]
+        lower=np.array([any(1.39<p[i,2]<1.51 for i in poly.vertices) for poly in m.polygons],bool)
+        return [{"slot":i,"name":slot.name,"all_polygons":int((mat==i).sum()),"lower_head_polygons":int(((mat==i)&lower).sum())} for i,slot in enumerate(m.materials) if slot is not None]
+    finally:ev.to_mesh_clear()
+report["oral_inventory"]["evaluated_materials"]={n:material_inventory(n) for n in ("Body","DMV_CSG_Head_v289")}
+receipt()
+
 
 report["trials"]=[]
 # R7 recovered projection, pinned from actual receipt, not independent calibration.
@@ -245,6 +260,20 @@ def render(label,angle=0,pitch=0,roll=0,distance=0,uv=False):
     assert path.is_file() and path.stat().st_size>0
     report["views"].append(dict(label=label,sha256=sha(path),bytes=path.stat().st_size,camera=cam_info()))
     receipt()
+def face_crop(label):
+    # Use the identical UV projection and render a pixel crop, not a new
+    # perspective fit. Blender crop coordinates correspond to full image.
+    old=(scene.render.use_border,scene.render.use_crop_to_border,scene.render.border_min_x,scene.render.border_max_x,scene.render.border_min_y,scene.render.border_max_y,scene.render.resolution_percentage)
+    try:
+        scene.render.use_border=True;scene.render.use_crop_to_border=True
+        scene.render.border_min_x=.28;scene.render.border_max_x=.86
+        scene.render.border_min_y=.49;scene.render.border_max_y=.99
+        scene.render.resolution_percentage=200
+        render(label,uv=True)
+        report["views"][-1]["full_frame_crop_normalized"]=[.28,.86,.49,.99]
+        report["views"][-1]["resolution_percentage"]=200;receipt()
+    finally:
+        (scene.render.use_border,scene.render.use_crop_to_border,scene.render.border_min_x,scene.render.border_max_x,scene.render.border_min_y,scene.render.border_max_y,scene.render.resolution_percentage)=old
 def eye_detail(label):
     # Same orthographic camera, lighting and clay, with controlled cornea
     # visibility. These are anatomy diagnostics, not reference photographs.
@@ -353,6 +382,7 @@ def assess(p,f):
 try:
     render("baseline_front",0,0,0,0)
     render("baseline_uv",uv=True)
+    face_crop("baseline_uv_detail")
     render("baseline_threequarter_left",45)
     render("baseline_threequarter_right",-45)
     render("baseline_profile_left",90)
@@ -368,7 +398,7 @@ try:
             report["active_trial"]=dict(amplitude_parameter_mm=mm,history=history);receipt()
             if row.get("geometry_gate"):break
             if bad is None or not attenuate(factors,bad,hard):break
-        row["trial_id"]=int(mm);row["trial_description"]="compression_8pct_jaw_taper" if mm==2.0 else "compression_8pct_jaw_taper_oral_protection"
+        row["trial_id"]=int(mm);row["trial_description"]="protected_form_jaw_2mm" if mm==2.0 else "protected_form_jaw_4mm"
         row["history"]=history
         row["attenuated_vertices"]=int((active&(factors<.999)).sum())
         if row.get("geometry_gate"):
@@ -378,9 +408,10 @@ try:
         else:row["technical_gate"]=False
         report["trials"].append(row);report.pop("active_trial",None);receipt()
         if row["technical_gate"]:
-            label="combined_form" if mm==2.0 else "oral_protected_form"
+            label="protected_jaw_2" if mm==2.0 else "protected_jaw_4"
             render(label+"_front",0,0,0,0)
             render(label+"_uv",uv=True)
+            face_crop(label+"_uv_detail")
             render(label+"_threequarter_left",45,0,0,0)
             render(label+"_threequarter_right",-45,0,0,0)
             render(label+"_profile_left",90,0,0,0)
@@ -400,5 +431,5 @@ finally:
     for n,val in visibility.items():scene.objects[n].hide_render=val
     bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
-report.update(status="PRIMARY_SCULPT_PS04_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+report.update(status="PRIMARY_SCULPT_PS05_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
 receipt()
