@@ -24,6 +24,10 @@ assert rig==c["source_rig_sha256"]
 sc=bpy.data.scenes[c["sculpt_scene"]]
 for n,q in c["copies"].items():
     ob=sc.objects[q];assert not ob.modifiers and ob["neutral_only"]
-    assert geo(ob,ob.data,ob.matrix_world)==c["expected_geometry"][n],q
+    actual=geo(ob,ob.data,ob.matrix_world)
+    expected=c["expected_geometry"][n]
+    c.setdefault("reopen_checks",{})[n]={"actual":actual,"expected":expected,"matrix_world":[list(x) for x in ob.matrix_world],"exact_match":actual==expected}
+    receipt.write_text(json.dumps(r,indent=2))
+    assert actual==expected,q
 c["status"]="FRESH_PROCESS_REOPEN_GEOMETRY_PASS_NEUTRAL_ONLY"
 receipt.write_text(json.dumps(r,indent=2))

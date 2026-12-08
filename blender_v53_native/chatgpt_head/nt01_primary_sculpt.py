@@ -128,7 +128,7 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
-report["primary_scope"]="PS07 reproduce selected PS06-A and build separate editable frozen-neutral sculpt scene. No production rig or likeness approval."
+report["primary_scope"]="PS08 reproduce selected PS06-A with world-space baked neutral geometry and build separate editable frozen-neutral sculpt scene. No production rig or likeness approval."
 report["prior_review"]={"run":48009181975,"passing_trials":2,"views_verified":21,"oral_inventory":"UNRESOLVED_NO_NAMED_MESHES_OR_MATERIALS","visual":"2mm jaw taper retained as working hypothesis, not approved"}
 eye_y=float(np.mean([c[1] for c in centers.values()]))
 def smoother(a,lo,hi):
@@ -453,7 +453,7 @@ finally:
     for n,val in visibility.items():scene.objects[n].hide_render=val
     bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
-report.update(status="PRIMARY_SCULPT_PS07_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+report.update(status="PRIMARY_SCULPT_PS08_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
 receipt()
 
 # Reopen immutable source so render diagnostics never enter the candidate.
@@ -475,14 +475,19 @@ for n in ("Body","DMV_Gray_Unitard","Eyes_v288","DMV_Cornea_Left_v288","DMV_Corn
     src_ob=bpy.data.objects[n];ev=src_ob.evaluated_get(deps)
     mesh=bpy.data.meshes.new_from_object(ev,preserve_all_data_layers=True,depsgraph=deps)
     mesh.calc_loop_triangles()
-    mat=ev.matrix_world.copy()
-    ob=bpy.data.objects.new("PS07_"+n,mesh);sculpt_scene.collection.objects.link(ob);ob.matrix_world=mat
-    if n=="Body":
-        f=np.empty(len(mesh.loop_triangles)*3,np.int32);mesh.loop_triangles.foreach_get("vertices",f)
-        assert np.array_equal(f.reshape(-1,3),chosen_f) and len(mesh.vertices)==len(chosen_p)
-        inv=np.asarray(mat.inverted(),dtype=float)
-        local=chosen_p.astype(float)@inv[:3,:3].T+inv[:3,3]
-        mesh.vertices.foreach_set("co",local.astype(np.float32).ravel());mesh.update()
+    # Bake the exact captured world coordinates into the independent neutral
+    # mesh, with an identity transform. Avoid matrix decomposition on reload.
+    # Reject any tessellation change; do not replace or relax topology checks.
+    world,triangles=arrays(n)
+    if n=="Body":world,triangles=chosen_p,chosen_f
+    assert len(mesh.vertices)==len(world)
+    mesh.vertices.foreach_set("co",world.astype(np.float32).ravel());mesh.update();mesh.calc_loop_triangles()
+    f=np.empty(len(mesh.loop_triangles)*3,np.int32);mesh.loop_triangles.foreach_get("vertices",f)
+    report.setdefault("world_bake",{})[n]={"triangle_same":bool(np.array_equal(f.reshape(-1,3),triangles)),"vertex_count":len(world)}
+    receipt()
+    assert np.array_equal(f.reshape(-1,3),triangles),"world bake tessellation changed: "+n
+    ob=bpy.data.objects.new("PS07_"+n,mesh);sculpt_scene.collection.objects.link(ob)
+    ob.matrix_world=Matrix.Identity(4)
     ob["source_object"]=n
     ob["neutral_only"]=True
     copies[n]=ob.name
