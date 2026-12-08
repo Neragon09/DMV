@@ -9,3 +9,46 @@
 8. Không đẩy ảnh gốc/mesh lớn vào Git; duy trì private, không cấp quyền công khai. Không đặt token/secret trong source. Cập nhật manifest và changelog khi phát sinh tài sản.
 9. Không di chuyển đường dẫn v4.6 và workflow đang chạy khi chưa kiểm thử thay thế. Không giả lập lịch sử Git cũ; ghi rõ import snapshot.
 10. Báo trung thực sản phẩm đã chạy, blocker và việc còn thiếu; không ghi nhận PASS khi chưa kiểm thử.
+
+## Quy định nghiệm thu bắt buộc cho đầu DMV (NT-01 đến NT-04)
+
+Nguồn: yêu cầu trực tiếp của chủ dự án ngày 2026-12-08. Áp dụng cho head lane `chatgpt/head` và mọi agent tiếp tục công việc này. Bổ sung, không thay thế các quy tắc trên, các cổng QA kỹ thuật đã chốt hoặc nghiệm thu toàn thân. Đọc mục này trước khi thực hiện, kiểm thử hoặc đề nghị bàn giao đầu DMV.
+
+### Mục tiêu
+
+Hoàn thiện đầu 3D DMV trong Blender, có hình dạng trung tính đúng nhận diện, bộ điều khiển biểu cảm và tóc tách riêng để thay kiểu. Facial Rig là một phần của đầu ra. Dù thay đổi biểu cảm, kiểu tóc hay góc nhìn, người xem vẫn phải nhận ra cùng một DMV và hình học phải biến dạng đúng giải phẫu. Quy định này chỉ nghiệm thu đầu, mặt và tóc, không thay cho nghiệm thu toàn thân.
+
+### Nguồn chuẩn
+
+Ưu tiên ảnh DMV Origin (1) đã duyệt. Đối chiếu hình khối đầu, đường hàm–cằm, tương quan mắt–mũi–miệng và các nét bất đối xứng nhìn thấy trong ảnh. Phần bị che hoặc không có góc ảnh thật chỉ được ghi là ước lượng. Không tự đặt số đo, dung sai hay dùng góc AI tạo làm bằng chứng xác nhận. Không đưa ảnh gốc hoặc tài sản riêng tư lên GitHub công khai; dùng nguồn được cấp quyền và ghi provenance.
+
+### Bốn cửa nghiệm thu
+
+**NT-01 | Nhận diện trung tính.** Tắt tóc và render đúng góc ảnh gốc để so trực tiếp. Kiểm thêm chính diện, ¾ trái/phải và nghiêng trái/phải. Dùng bản xám không texture để kiểm hình khối. Với góc không có ảnh thật, chỉ đánh giá tính hợp lý; không tuyên bố khớp ảnh gốc.
+
+**NT-02 | Biểu cảm.** Trên cùng một đầu, thử nhắm mắt, cười nhẹ, cười lộ răng, nhíu mày và mở hàm ở mức vừa và mức lớn trong phạm vi rig. Kiểm chính diện và ¾. Mí phải khép theo nhãn cầu, hàm mở hợp lý, môi–má–cằm biến dạng liền mạch. Không chấp nhận lưới lật, rách, nếp gãy bất thường hay giao cắt ngoài chủ ý với mắt/răng. Reset điều khiển phải trả về đúng hình dạng trung tính.
+
+**NT-03 | Đổi tóc.** Giữ nguyên camera, ánh sáng và biểu cảm. So cùng một đầu ở ba trạng thái: tắt tóc, tóc chuẩn và một kiểu khác làm lộ trán hoặc đường hàm. Đổi tóc không được đổi lưới mặt, vị trí mắt hay tỷ lệ đầu. Chân tóc phải bám da đầu; không nổi mảng hay xuyên trán, tai, gáy ngoài vùng tiếp xúc chủ ý.
+
+**NT-04 | Kết hợp và mở lại.** Mở file bàn giao trong phiên Blender mới. Thử một biểu cảm với cả hai kiểu tóc rồi reset. Kiểm tra nguồn phụ tải được, điều khiển hoạt động và nhận diện vẫn nhất quán.
+
+### Bàn giao và chốt
+
+Khi đến lượt bàn giao, nộp .blend chỉnh sửa được, ảnh đối chiếu góc gốc, bản xám không tóc và ảnh kiểm thử; ghi phiên bản file và nguồn tham chiếu. Dùng bảng: Mã kiểm tra | Đạt / Không đạt / Chưa kiểm | Bằng chứng | Lỗi hoặc phần còn ước lượng. Nếu có lỗi, chỉ rõ góc nhìn, biểu cảm, kiểu tóc và vùng lỗi; sau khi sửa, chạy lại các phép thử liên quan.
+
+Chỉ đề nghị nghiệm thu khi mọi cửa bắt buộc có bằng chứng đạt. Không lấy điểm khớp landmark hoặc kết quả kiểm lưới thay cho duyệt nhận diện. Chủ dự án là người duyệt nhận diện ở đầu trung tính và các biến thể, đồng thời quyết định có chốt Master hay không. Mục nào chưa mở được file, chưa xem được ảnh hoặc chưa chạy thử thì ghi “Chưa kiểm”. Workflow success không đồng nghĩa nghiệm thu.
+
+### Checkpoint khi tiếp nhận (2026-12-08, không phải trạng thái vĩnh viễn)
+
+Bảo toàn baseline v791, main, quyền sở hữu head lane, nguồn bất biến và các cổng QA hiện hành. Không hạ QA, không ghi đè bản đã duyệt, không chạy trùng heavy job. Tài liệu này không thay đổi lịch báo tiến độ, không chạy Blender và không chốt Master.
+
+Checkpoint H06-D: commit `6e9443029f8284155c53b530896397435351b0d2`, run [47959160212](https://github.com/Neragon09/DMV/actions/runs/47959160212) thất bại do IndexError khi topology evaluated Body đổi theo pose (index 201157, support size 199600). Không giả định vertex ID ổn định; cần mapping phù hợp hoặc guard fail-closed, giữ nguyên QA. Không coi bản sửa chưa xác minh trên Git là đã triển khai. Số normal flips mí mắt cần xác minh lại từ artifact.
+
+| Mã kiểm tra | Trạng thái lúc tiếp nhận | Bằng chứng | Lỗi hoặc phần còn ước lượng |
+|---|---|---|---|
+| NT-01 | Chưa kiểm | Baseline v791, các preview cũ | Chưa đối chiếu bản xám không tóc đúng góc Origin (1) theo quy định mới. |
+| NT-02 | Chưa kiểm | Prototype H06-C/H06-D, run 47959160212 | QA kỹ thuật còn lỗi mí và topology; chưa kiểm đủ biểu cảm bắt buộc. |
+| NT-03 | Chưa kiểm | Chưa có bằng chứng đủ | Chưa thử đủ ba trạng thái tóc. |
+| NT-04 | Chưa kiểm | Chưa có file bàn giao được xác nhận | Chưa mở lại và kiểm thử kết hợp theo NT-04. |
+
+Bước kiểm tiếp theo đã thống nhất: NT-01, mở baseline v791, tắt tóc, render bản xám đúng góc ảnh DMV Origin (1) và đối chiếu trực tiếp. Chưa thực hiện tại thời điểm ghi quy định. Đọc checkpoint thực tế mới nhất và kiểm tra nguồn được cấp quyền trước khi chạy.
