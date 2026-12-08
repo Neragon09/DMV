@@ -52,3 +52,21 @@ Checkpoint H06-D: commit `6e9443029f8284155c53b530896397435351b0d2`, run [479591
 | NT-04 | Chưa kiểm | Chưa có file bàn giao được xác nhận | Chưa mở lại và kiểm thử kết hợp theo NT-04. |
 
 Bước kiểm tiếp theo đã thống nhất: NT-01, mở baseline v791, tắt tóc, render bản xám đúng góc ảnh DMV Origin (1) và đối chiếu trực tiếp. Chưa thực hiện tại thời điểm ghi quy định. Đọc checkpoint thực tế mới nhất và kiểm tra nguồn được cấp quyền trước khi chạy.
+
+## Workflow DMV Head đã thống nhất ngày 2026-12-08
+Mục tiêu: một Identity Core trung tính đúng nhận diện DMV Origin (1), Facial Rig và Hair System tách biệt nhưng luôn giữ DNA hình học của cùng nhân vật. Ưu tiên hình khối tổng thể trước chi tiết; không lấy thành công kỹ thuật thay thế nhận diện.
+
+| WP | Giai đoạn | Đầu ra và điều kiện chuyển tiếp |
+|---|---|---|
+| WP-01 | Reference analysis | Hồ sơ nhận diện, nguồn và sai lệch baseline; phân biệt quan sát, ước lượng và vùng không đủ dữ liệu. |
+| WP-02 | Primary sculpting | Nặn hộp sọ, tỷ lệ các tầng mặt, silhouette, hàm và cằm; so toàn đầu nhiều góc, chọn phương án có căn cứ trực quan. |
+| WP-03 | Secondary sculpting | Nặn mắt, mũi, miệng, má, thái dương và chuyển tiếp giải phẫu trên hình khối đã chọn. |
+| WP-04 | Identity refinement | Tinh chỉnh nét riêng; đối chiếu toàn khuôn mặt với Origin; trình chủ dự án duyệt nhận diện trung tính. |
+| WP-05 | Production mesh | Bảo toàn nhận diện, hoàn thiện topology, mắt/mí/mi, cấu trúc miệng và kiểm khả năng biến dạng; đạt NT-01. |
+| WP-06 | Facial Rig | Điều khiển biểu cảm và reset, cùng Identity Core; đạt NT-02. |
+| WP-07 | Hair System | Tóc chuẩn và kiểu tóc thay thế độc lập; đạt NT-03. |
+| WP-08 | Master integration | File .blend chỉnh sửa được, mở lại, kiểm kết hợp, đóng gói và trình chủ dự án; đạt NT-04. |
+
+Quy tắc thực thi: kiểm hình học cơ bản ngay khi nặn, giữ tất cả QA hiện hành, tránh tối ưu chi tiết khi primary form chưa ổn. Mỗi vòng nêu giả thuyết, phạm vi, nguồn, tham số thử nghiệm, kiểm hình học, render nhiều góc và quyết định dựa trên bằng chứng. Không coi tham số thử là số đo giải phẫu. Không giả định index evaluated mesh ổn định theo pose. Không tự chuyển WP khi đầu ra chưa đủ bằng chứng. Chủ dự án duyệt nhận diện và Master. Giữ baseline v791 bất biến, branch chatgpt/head riêng, không merge main, một heavy job mỗi lần, không xuất nguồn riêng tư lên repo công khai. Lịch tự động đang tắt theo yêu cầu; không tự bật lại.
+
+Trạng thái tại thời điểm lưu: WP-02 Primary sculpting đang thực hiện. R1–R13 là nghiên cứu kỹ thuật vùng mắt, lưu tại blender_v53_native/chatgpt_head/PRIMARY_SCULPT_RESEARCH_CHECKPOINT.md, tái tính mapping trên hình khối mới khi cần. PS01–PS03 là thử nghiệm hình khối; PS03 8% là giả thuyết làm việc, không phải bản đã duyệt. PS04 run 48008016437 hoàn thành workflow, cần đọc receipt và xem ảnh trước khi kết luận. Đọc checkpoint mới nhất và run thực tế khi tiếp nhận; không coi đoạn trạng thái này là vĩnh viễn.
