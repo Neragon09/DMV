@@ -1,0 +1,25 @@
+# DMV Head — shared research knowledge
+Transferred to main on 2026-12-08 by explicit owner request. Documentation-only integration. No production mesh, workflow, binary, or acceptance status changed. The source of truth for mandatory criteria and eight stages is [AGENTS.md](../../AGENTS.md).
+
+## Reuse policy
+- Immutable reference: canonical v791 and Origin (1), as registered in [BINARY_ASSETS_MANIFEST.json](../BINARY_ASSETS_MANIFEST.json). Preserve original source, distinguish observable features from estimates.
+- Keep the retained-UV camera recovery as a reproducible diagnostic, not independent photo calibration. R7 run [47995394345](https://github.com/Neragon09/DMV/actions/runs/47995394345), [source commit](https://github.com/Neragon09/DMV/commit/22702dc438c687470bd8a83f8a6d2f6cd184fd39). Held-out p95 approximately 11.25 px; uncertainty remains.
+- Exact evaluated topology and geometry reset checks, local BVH collision checks, separate source/rig integrity checks and real Blender renders are reusable engineering methods. Local sampled checks are not continuous collision or identity certification. Do not assume evaluated indices survive a pose or different sculpt.
+- Prioritize primary forms, then secondary features and identity refinement. Avoid excessive isolated optimization before the broad shape is selected.
+
+# NT-01 research checkpoint: R13 / PS01 (2026-12-08)
+Primary sculpting is now the priority. Preserve v791 and all NT acceptance gates; no Master approval.
+## R13 reusable research, not a production rig
+Run 48001578255; commit 0060dac5679ec101c1cd810ad5870e95bd1e80a5; receipt artifact 16141688541; render artifact 16141633663 (temporary retention).
+Reproduce with nt01_lash_review.py and nt01_lash_attachment.py at that commit. Trial 0.75 mm parameter, upper/lower weights .45/.55, actual Body maximum 0.450428 mm, 2086 attenuated vertices. Visible ray samples baseline 870/744, trial 905/796. Exact Body polygons and triangles; zero flipped/degenerate/weak normals, new eye contacts or local nonadjacent self pairs; outside ROI and frozen vertices unchanged. Lash mapping 188/188, moving 184, pinned 0, 5090 root samples. Exact polygon and triangle connectivity; zero new or lost skin pairs, zero new eye/self pairs, zero flips and degeneracy. Root drift maximum .398918 mm, p95 .061498 mm; edge length change max .000029657 mm. Restored exact neutral geometry and rig, no source save. Diagnostic only, no validated attachment under pose, no identity approval. Recompute on future sculpt, do not reuse evaluated indices.
+## PS01 primary form
+Run 48004676850; commit 821d41135b8812a198f189382cc1da4d96710ffe; receipt artifact 16143480161; renders 16141609471. Both 2/4 mm trials pass technical gates, actual displacement maxima 2.254020/4.507985 mm, zero attenuation, topology exact, aperture unchanged 870/744, all neutral restored. Verified 18 PNG hashes. Visual review of front, UV, 3/4 and profile: 4 mm creates conspicuous cheek-to-jaw transition ridge; 2 mm subtler but improvement unclear. Reject promotion; separate chin lift and jaw taper with broader smooth transition and protect oral region. Neither trial is a likeness approval. Camera UV-derived, not independent calibration. No private reference imagery or binaries retained in public repo.
+
+## PS07 / PS08 persistence checkpoint
+PS07 run 48011832879, commit 19f0627010480acf9138b23fe64753afc8b48d16: primary trial and candidate save succeeded; fresh-process check of original source geometry and rig reached duplicate mesh verification but failed on PS07_Eyes_v288 (line 27). No candidate accepted or publicly retained. PS08 tests world-space coordinate bake with identity transforms for standalone neutral meshes; exact triangle and world-coordinate hashes remain mandatory. Possible cause is transform serialization/decomposition, not confirmed. Record actual vs expected hashes per reopened object. If baking changes tessellation, fail closed and diagnose rather than relax QA. Candidate remains neutral-only; do not use as rig or claim NT-01.
+
+
+## Current working experiments (not promoted)
+PS02–PS06 produced neutral diagnostic render comparisons and technical trial passes; none establishes likeness. PS03 8% broad lower-face compression with oral protection and gentle jaw taper became a working hypothesis at PS06-A. Oral anatomy remains unverified. [PS06 source](https://github.com/Neragon09/DMV/commit/4adb2c05726905edc0bd317819677ae627187031), [run](https://github.com/Neragon09/DMV/actions/runs/48010101330).
+PS08 [run](https://github.com/Neragon09/DMV/actions/runs/48013070060) and [source](https://github.com/Neragon09/DMV/commit/fb90f519c408c4ef425aebde1823a5021782c028) are pending review; no candidate approved. The original code and history remain on the development lane; use immutable commit links for reproduction. Artifacts have limited retention, so this document preserves the recorded findings, not the original binary evidence.
+NT-01 through NT-04 are not certified by this integration. No change to another lane's conclusions.
