@@ -22,12 +22,22 @@ o=bpy.data.objects["Armature"]
 rig=hashlib.sha256(json.dumps(dict(world=[list(x) for x in o.matrix_world],bones=[(b.name,[list(x) for x in b.matrix_local]) for b in o.data.bones],pose=[(b.name,[list(x) for x in b.matrix_basis]) for b in o.pose.bones]),sort_keys=True).encode()).hexdigest()
 assert rig==c["source_rig_sha256"]
 sc=bpy.data.scenes[c["sculpt_scene"]]
+assert bpy.context.window is not None
+bpy.context.window.scene=sc
+bpy.context.view_layer.update()
+assert bpy.context.scene==sc
 for n,q in c["copies"].items():
     ob=sc.objects[q];assert not ob.modifiers and ob["neutral_only"]
     actual=geo(ob,ob.data,ob.matrix_world)
     expected=c["expected_geometry"][n]
     c.setdefault("reopen_checks",{})[n]={"actual":actual,"expected":expected,"matrix_world":[list(x) for x in ob.matrix_world],"exact_match":actual==expected}
     receipt.write_text(json.dumps(r,indent=2))
-    assert actual==expected,q
+    m=ob.data
+    loops=np.empty(len(m.loops),np.int32);m.loops.foreach_get("vertex_index",loops)
+    sizes=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get("loop_total",sizes)
+    poly={"loop_sha256":digest(loops),"size_sha256":digest(sizes)}
+    c["reopen_checks"][n]["polygon_match"]=poly==c["expected_polygons"][n]
+    receipt.write_text(json.dumps(r,indent=2))
+    assert actual==expected and poly==c["expected_polygons"][n],q
 c["status"]="FRESH_PROCESS_REOPEN_GEOMETRY_PASS_NEUTRAL_ONLY"
 receipt.write_text(json.dumps(r,indent=2))
