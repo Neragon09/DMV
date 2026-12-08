@@ -128,7 +128,7 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
-report["primary_scope"]="PS06 compare selected PS05 lower-face form against broad bilateral cheek fullness below orbit; exploratory not measured anatomy."
+report["primary_scope"]="PS07 reproduce selected PS06-A and build separate editable frozen-neutral sculpt scene. No production rig or likeness approval."
 report["prior_review"]={"run":48009181975,"passing_trials":2,"views_verified":21,"oral_inventory":"UNRESOLVED_NO_NAMED_MESHES_OR_MATERIALS","visual":"2mm jaw taper retained as working hypothesis, not approved"}
 eye_y=float(np.mean([c[1] for c in centers.values()]))
 def smoother(a,lo,hi):
@@ -407,7 +407,7 @@ try:
     render("baseline_threequarter_right",-45)
     render("baseline_profile_left",90)
     render("baseline_profile_right",-90)
-    for mm in (selected,2*selected):
+    for mm in (selected,):
         world_field=field(bp,mm)*front_weight[:,None];world_field[~active]=0
         factors=np.ones(len(bp));history=[];row={}
         for step in range(36):
@@ -429,7 +429,8 @@ try:
         else:row["technical_gate"]=False
         report["trials"].append(row);report.pop("active_trial",None);receipt()
         if row["technical_gate"]:
-            label="selected_form" if mm==2.0 else "cheek_form"
+            chosen_p=p.copy();chosen_f=f.copy()
+            label="selected_form"
             render(label+"_front",0,0,0,0)
             render(label+"_uv",uv=True)
             face_crop(label+"_uv_detail")
@@ -452,5 +453,55 @@ finally:
     for n,val in visibility.items():scene.objects[n].hide_render=val
     bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
-report.update(status="PRIMARY_SCULPT_PS06_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+report.update(status="PRIMARY_SCULPT_PS07_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+receipt()
+
+# Reopen immutable source so render diagnostics never enter the candidate.
+# Store a separate editable evaluated neutral sculpt, not a persistent index-
+# driven modifier on the animated source. The original source scene remains
+# unchanged inside the candidate; this scene is NOT production topology or rig.
+assert len(report["trials"])==1 and report["trials"][0]["technical_gate"]
+assert sha(src)==expected
+bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False)
+assert {n:capture(n) for n in names}==base and rig()==r0
+original_scene=bpy.context.scene
+sculpt_scene=bpy.data.scenes.new("DMV_PS07_NEUTRAL_SCULPT")
+sculpt_scene["status"]="WORKING_PRIMARY_FORM_NOT_APPROVED_NEUTRAL_ONLY"
+sculpt_scene["source_sha256"]=expected
+sculpt_scene["source_scene"]=original_scene.name
+deps=bpy.context.evaluated_depsgraph_get()
+copies={}
+for n in ("Body","DMV_Gray_Unitard","Eyes_v288","DMV_Cornea_Left_v288","DMV_Cornea_Right_v288","DMV_Origin_Aligned_Lashes_v658"):
+    src_ob=bpy.data.objects[n];ev=src_ob.evaluated_get(deps)
+    mesh=bpy.data.meshes.new_from_object(ev,preserve_all_data_layers=True,depsgraph=deps)
+    mesh.calc_loop_triangles()
+    mat=ev.matrix_world.copy()
+    ob=bpy.data.objects.new("PS07_"+n,mesh);sculpt_scene.collection.objects.link(ob);ob.matrix_world=mat
+    if n=="Body":
+        f=np.empty(len(mesh.loop_triangles)*3,np.int32);mesh.loop_triangles.foreach_get("vertices",f)
+        assert np.array_equal(f.reshape(-1,3),chosen_f) and len(mesh.vertices)==len(chosen_p)
+        inv=np.asarray(mat.inverted(),dtype=float)
+        local=chosen_p.astype(float)@inv[:3,:3].T+inv[:3,3]
+        mesh.vertices.foreach_set("co",local.astype(np.float32).ravel());mesh.update()
+    ob["source_object"]=n
+    ob["neutral_only"]=True
+    copies[n]=ob.name
+# Keep source scene active for original rig/geometry verification.
+assert {n:capture(n) for n in names}==base and rig()==r0
+def raw_geometry(ob):
+    m=ob.data;m.calc_loop_triangles()
+    co=np.empty(len(m.vertices)*3,np.float32);m.vertices.foreach_get("co",co)
+    M=np.asarray(ob.matrix_world)
+    v=(co.reshape(-1,3)@M[:3,:3].T+M[:3,3]).astype(np.float32)
+    f=np.empty(len(m.loop_triangles)*3,np.int32);m.loop_triangles.foreach_get("vertices",f)
+    return dict(vertices=len(v),triangles=len(f)//3,world_sha256=digest(v),triangle_sha256=digest(f))
+expected_candidate={n:raw_geometry(bpy.data.objects[q]) for n,q in copies.items()}
+assert expected_candidate["Body"]["world_sha256"]==digest(chosen_p)
+assert expected_candidate["Body"]["triangle_sha256"]==digest(chosen_f)
+assert all(expected_candidate[n]==base[n] for n in copies if n!="Body")
+candidate=out.parent/"DMV_PS07_Neutral_Sculpt_WORKING.blend"
+assert candidate.resolve()!=src.resolve() and candidate.parent!=out
+bpy.ops.wm.save_as_mainfile(filepath=str(candidate),compress=True)
+assert candidate.is_file() and sha(src)==expected
+report["candidate"]={"status":"SAVED_PENDING_FRESH_PROCESS_REOPEN","file":candidate.name,"sha256":sha(candidate),"bytes":candidate.stat().st_size,"source_scene":original_scene.name,"sculpt_scene":sculpt_scene.name,"copies":copies,"expected_geometry":expected_candidate,"source_geometry":base,"source_rig_sha256":r0,"scope":"editable frozen-neutral duplicate only; not production rig, not identity approval, not exported publicly"}
 receipt()

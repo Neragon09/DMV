@@ -1,4 +1,4 @@
-name: DMV NT-01 PS01 primary sculpt
+name: DMV NT-01 PS07 neutral sculpt candidate
 on:
   workflow_dispatch:
   push:
@@ -42,6 +42,9 @@ jobs:
       - name: Run PS01 primary form sculpt QA
         run: |
           "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_primary_sculpt.py" -- "$RUNNER_TEMP/nt01-private" 2.0
+      - name: Reopen PS07 working candidate in fresh Blender
+        run: |
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS07_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ps07_reopen.py" -- "$RUNNER_TEMP/nt01-private"
       - name: Retain only non-image receipts
         if: always()
         run: |
