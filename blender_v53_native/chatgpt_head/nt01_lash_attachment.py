@@ -95,3 +95,64 @@ def verify(body0,body1,body_tri,lash0,lash1,lash_tri,eye_arrays,anchors):
     n0=np.cross(t0[:,1]-t0[:,0],t0[:,2]-t0[:,0]);n1=np.cross(t1[:,1]-t1[:,0],t1[:,2]-t1[:,0])
     moved=np.any((np.linalg.norm(lash1-lash0,axis=1)>1e-8)[lash_tri],axis=1)
     return dict(status="DIAGNOSTIC_ONLY",new_skin_pairs=len(skin1-skin0),lost_skin_pairs=len(skin0-skin1),new_eye_pairs=eye_new,new_nonadjacent_self_pairs=len(self_pairs(l1)-self_pairs(l0)),normal_flips=int((moved&(np.einsum("ij,ij->i",n0,n1)<=0)).sum()),degenerate_moved=int((moved&(np.linalg.norm(n1,axis=1)<1e-14)).sum()),max_edge_length_change_mm=float(edge_error.max(initial=0)*1000),root_relative_drift_max_mm=max(drift,default=0)*1000,root_relative_drift_p95_mm=float(np.percentile(drift,95)*1000) if drift else None,root_samples=len(drift))
+
+
+def native_review(body0,body1,body_tri,lash_name,eye_arrays,eye_roi,arrays,capture,render,receipt,report,label):
+    """Optional disposable neutral Blender diagnostic after a Body gate passes.
+    Never save the scene or use evaluated indices under pose. Always restore
+    lash geometry. Caller owns Body restoration and all identity decisions.
+    """
+    import bpy
+    ob=bpy.data.objects[lash_name];scene=bpy.context.scene
+    before=capture(lash_name);lash0,lf=arrays(lash_name)
+    delta,diagnostic,anchors=plan(body0,body1,body_tri,body_tri,lash0,lf,eye_roi)
+    report.setdefault("lash_reviews",{})[label]=diagnostic;receipt()
+    if not anchors or not np.any(np.linalg.norm(delta,axis=1)>1e-6):
+        diagnostic["native_status"]="NO_NONZERO_MAPPED_COMPONENTS";receipt();return
+    matrix=np.asarray(ob.matrix_world,dtype=float)[:3,:3]
+    assert np.isfinite(matrix).all() and abs(np.linalg.det(matrix))>1e-12
+    local=delta@np.linalg.inv(matrix).T
+    data=helper=ng=mod=None
+    try:
+        data=bpy.data.meshes.new("NT01_TEMP_Lash_Field");data.vertices.add(len(lash0))
+        attr=data.attributes.new("NT01_Lash_Offset","FLOAT_VECTOR","POINT")
+        attr.data.foreach_set("vector",np.zeros_like(local,dtype=np.float32).ravel());data.update()
+        helper=bpy.data.objects.new(data.name,data);scene.collection.objects.link(helper);helper.hide_render=True
+        ng=bpy.data.node_groups.new("NT01_TEMP_Lash_Attach","GeometryNodeTree")
+        ng.interface.new_socket(name="Geometry",in_out="INPUT",socket_type="NodeSocketGeometry")
+        ng.interface.new_socket(name="Geometry",in_out="OUTPUT",socket_type="NodeSocketGeometry")
+        n,l=ng.nodes,ng.links;gi=n.new("NodeGroupInput");go=n.new("NodeGroupOutput")
+        info=n.new("GeometryNodeObjectInfo");info.inputs["Object"].default_value=helper;info.inputs["As Instance"].default_value=False
+        na=n.new("GeometryNodeInputNamedAttribute");na.data_type="FLOAT_VECTOR";na.inputs["Name"].default_value="NT01_Lash_Offset"
+        idx=n.new("GeometryNodeInputIndex");sample=n.new("GeometryNodeSampleIndex");sample.data_type="FLOAT_VECTOR";sample.domain="POINT";sample.clamp=False
+        l.new(info.outputs["Geometry"],sample.inputs["Geometry"]);l.new(na.outputs["Attribute"],sample.inputs["Value"]);l.new(idx.outputs["Index"],sample.inputs["Index"])
+        pos=n.new("GeometryNodeSetPosition");l.new(gi.outputs["Geometry"],pos.inputs["Geometry"]);l.new(sample.outputs["Value"],pos.inputs["Offset"]);l.new(pos.outputs["Geometry"],go.inputs["Geometry"])
+        mod=ob.modifiers.new("NT01_TEMP_Lash_Attach","NODES");mod.node_group=ng
+        bpy.context.view_layer.update()
+        assert capture(lash_name)==before,"zero lash modifier changes baseline"
+        attr.data.foreach_set("vector",local.astype(np.float32).ravel());data.update();helper.update_tag();ob.update_tag();bpy.context.view_layer.update()
+        lash1,lf1=arrays(lash_name)
+        same=bool(np.array_equal(lf,lf1) and lash1.shape==lash0.shape)
+        diagnostic["native_topology_same"]=same
+        if not same:
+            diagnostic["native_status"]="REJECTED_TOPOLOGY";receipt();return
+        error=float(np.linalg.norm((lash1-lash0)-delta,axis=1).max(initial=0))
+        q=verify(body0,body1,body_tri,lash0,lash1,lf,eye_arrays,anchors)
+        diagnostic.update(native_writeback_error_mm=error*1000,native_checks=q)
+        # These are only minimum technical diagnostic gates. Skin contact changes,
+        # unmapped roots and relative drift are disclosed for review, not approved.
+        ok=error<=3e-6 and q["normal_flips"]==0 and q["degenerate_moved"]==0 and not any(q["new_eye_pairs"].values()) and q["new_nonadjacent_self_pairs"]==0 and q["max_edge_length_change_mm"]<=.003
+        diagnostic["native_status"]="RENDERABLE_DIAGNOSTIC_NOT_APPROVED" if ok else "REJECTED_NATIVE_QA";receipt()
+        if ok:
+            render(label+"_lash_sync_front",0,0,0,0)
+            render(label+"_lash_sync_uv",uv=True)
+            render(label+"_lash_sync_threequarter_left",45,0,0,0)
+            render(label+"_lash_sync_threequarter_right",-45,0,0,0)
+    finally:
+        if mod is not None:ob.modifiers.remove(mod)
+        if helper is not None:bpy.data.objects.remove(helper,do_unlink=True)
+        if data is not None:bpy.data.meshes.remove(data)
+        if ng is not None:bpy.data.node_groups.remove(ng)
+        bpy.context.view_layer.update()
+        diagnostic["lash_restored"]=capture(lash_name)==before;receipt()
+        assert diagnostic["lash_restored"],"lash restoration failed"
