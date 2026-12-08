@@ -5,7 +5,7 @@ on:
     branches: ['chatgpt/head']
     paths:
       - '.github/workflows/dmv-head-nt01.yml'
-      - 'blender_v53_native/chatgpt_head/nt01_uv_projection_review.py'
+      - 'blender_v53_native/chatgpt_head/nt01_globe_tangent_trial.py'
       - 'blender_v53_native/chatgpt_head/nt01_camera_recovery.py'
 permissions:
   contents: read
@@ -39,9 +39,9 @@ jobs:
           echo "250cde080edeae5fb645534c3e09e5a5c5e4cbd25930672971e9532762c97bbb  study.blend" | sha256sum --check
           chmod a-w study.blend
           echo "SOURCE=$PWD/study.blend" >> "$GITHUB_ENV"
-      - name: Run NT-01 retained UV camera diagnostic
+      - name: Run NT-01 globe-tangent eyelid QA
         run: |
-          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_uv_projection_review.py" -- "$RUNNER_TEMP/nt01-private"
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_globe_tangent_trial.py" -- "$RUNNER_TEMP/nt01-private"
       - name: Retain only non-image receipts
         if: always()
         run: |
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: dmv-nt01-uv-projection-clay-views
+          name: dmv-nt01-globe-tangent-clay-views
           path: ${{ runner.temp }}/nt01-private/*.png
           retention-days: 3
           if-no-files-found: warn
