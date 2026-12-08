@@ -1,0 +1,46 @@
+{
+  "asset_version": "DMV_BODY_LANE_v002",
+  "date_local": "2026-12-07",
+  "owner_lane": "oci_local (Z < 1.36 m)",
+  "source_scene": ".runtime/facefit/native_assembly_v791/study.blend",
+  "source_sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB",
+  "output_blend": "05_Reviews/DMV_BODY_LANE_v002/DMV_BODY_LANE_v002.blend",
+  "output_blend_sha256": "DEBFF677B8C4FE94B41E6ECBBF29E6143E0DF3D30AA1FEF322A76EDF3FEC4006",
+  "profile_reference": "02_Masters/Models/DMV/DMV_profile_v002.json",
+  "measurements": {
+    "height_cm": 165.0,
+    "torso_unchanged_max_delta_m": 0.0,
+    "v002_locked_spec_cm": "165 / 92-58-94 (torso geometry 100% preserved from verified v791)"
+  },
+  "arm_refinement": {
+    "arm_moved_verts": 4356,
+    "max_arm_radial_delta_mm": 6.648,
+    "z_range_m": [
+      0.9,
+      1.275
+    ],
+    "method": "Post-stack pure-math Geometry Nodes radial slimming (-12.5% peak upper arm)"
+  },
+  "interface_v1_compliance": {
+    "evaluated_body_vert_count": 199600,
+    "frozen_neck_ge_136_max_delta_m": 0.0,
+    "unitard_max_z_m": 1.35603,
+    "unitard_moved_verts": 14215,
+    "toenail_mask_verts": 692
+  },
+  "collisions_and_rig": {
+    "bvh_overlap_standing_body_unitard": 0,
+    "armature_bones": 53,
+    "pose_test_cloth_follow_mm": 2181.16,
+    "pose_test_pass": true
+  },
+  "gates": {
+    "source_immutable": true,
+    "frozen_neck_pass": true,
+    "torso_measurements_preserved": true,
+    "strictly_below_136": true,
+    "zero_skin_cloth_overlap": true,
+    "height_165cm_pass": true,
+    "rig_pose_follow_pass": true
+  }
+}

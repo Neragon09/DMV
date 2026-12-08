@@ -1,0 +1,48 @@
+{
+  "asset_version": "DMV_BODY_LANE_v003_IK",
+  "date_local": "2026-12-08",
+  "owner_lane": "oci_local (Z < 1.36 m)",
+  "source_blend": "05_Reviews/DMV_BODY_LANE_v002/DMV_BODY_LANE_v002_IK.blend",
+  "source_sha256": "D07EE60569CC3C3447286EC9096FB20FBEF97D454A3C639B86C9412044E37AB4",
+  "output_blend": "05_Reviews/DMV_BODY_LANE_v003/DMV_BODY_LANE_v003_IK.blend",
+  "output_sha256": "C27B413F35E0B7A4A6DD8D9C5D9B643A1D9FE46595B124A881E77454188055A2",
+  "anatomical_fairing": {
+    "method": "Volume-preserving Taubin surface fairing (lambda=0.45, mu=-0.47, 26 iters) strictly Z < 1.33 m + wrist refinement",
+    "second_skin_unitard": "ARMATURE -> SHRINKWRAP (OUTSIDE_SURFACE, 0.7 mm) -> CorrectiveSmooth (4 iters) -> SOLIDIFY (0.5 mm outward)"
+  },
+  "measurements_cm": {
+    "height_cm": 165.0,
+    "waist_cm": 58.08,
+    "hip_cm": 94.13,
+    "arms_cm": {
+      "bicep_L": 23.1,
+      "bicep_R": 23.1,
+      "forearm_L": 17.86,
+      "forearm_R": 17.86,
+      "wrist_L": 13.18,
+      "wrist_R": 13.19
+    },
+    "legs_cm": {
+      "thigh_L": 49.3,
+      "thigh_R": 49.3,
+      "calf_L": 31.37,
+      "calf_R": 31.43,
+      "ankle_L": 18.26,
+      "ankle_R": 18.3
+    }
+  },
+  "qa": {
+    "frozen_head_neck_centroid_delta_m": 2.571865228010194e-06,
+    "unitard_max_z_m": 1.35534,
+    "standing_skin_cloth_overlaps": 0,
+    "ik_pose_skin_cloth_overlaps": 5940,
+    "gates": {
+      "frozen_neck_pass": true,
+      "strictly_below_136": true,
+      "zero_standing_overlap": true,
+      "zero_ik_pose_overlap": false,
+      "height_165cm_pass": true
+    }
+  },
+  "glute_back_polish_applied": true
+}
