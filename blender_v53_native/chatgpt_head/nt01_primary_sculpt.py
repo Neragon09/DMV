@@ -128,25 +128,29 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
-report["ps03_limitations"]=["Lower-face broad compression can move external lips; oral structures and future rig coupling not certified. Neutral diagnostic only.","Visible reference suggests longer lower facial projection in baseline; pose, expression and UV uncertainty remain. No inferred true anatomical millimeters."]
-report["primary_scope"]="PS03 broad lower-face vertical compression and jaw/chin proportion, not measured target anatomy. Preserve crown, neck, eye and central upper mouth; no claim of unseen anatomy."
+report["primary_scope"]="PS04 combined broad primary forms, compare PS03 8% with gentle jaw taper and reduced central oral compression. Exploratory parameters, not measured anatomy."
+report["prior_review"]={"run":48007208567,"passing_trials":2,"max_delta_mm":[6.197691,10.846019],"visual":"14% compresses oral proportions more strongly; 8% selected as working hypothesis, not approved."}
 eye_y=float(np.mean([c[1] for c in centers.values()]))
-# PS02: isolate two broad primary-form hypotheses instead of combining
-# jaw narrowing and chin lift in the same localized field.
 def smoother(a,lo,hi):
     t=np.clip((a-lo)/(hi-lo),0,1);return t*t*t*(10+t*(-15+6*t))
 def field(p,mm):
     x,y,z=p.astype(float).T
-    # PS03: broad lower-face vertical compression, anchored below the eyes.
-    # Two exploratory fractional strains, not anatomical measurements.
     anchor=min(float(c[2]) for c in centers.values())-.012
-    strain=.08 if mm==2.0 else .14
-    # Smoothly join unchanged neck, back of head, and upper face.
     neck=smoother(z,1.39,1.44)
     upper=1-smoother(z,anchor-.014,anchor)
     depth=1-smoother(y,eye_y-.020,eye_y+.040)
     d=np.zeros_like(p,dtype=float)
-    d[:,2]=strain*np.maximum(anchor-z,0)*neck*upper*depth
+    compression=.08*np.maximum(anchor-z,0)*neck*upper*depth
+    # Retain broad lower-face change while independently tapering the jaw.
+    vertical=smoother(z,1.405,1.443)*(1-smoother(z,1.451,min(anchor,1.510)))
+    lateral=smoother(abs(x),.018,.050)
+    d[:,0]=-.002*np.clip(x/.055,-1,1)*vertical*lateral*depth
+    if mm==4.0:
+        # Smoothly reduce compression of central lip/nasolabial region.
+        # Coordinates are exploratory, not certified semantic landmarks.
+        oral=(1-smoother(abs(x),.014,.038))*smoother(z,1.445,1.475)
+        compression*=1-.55*oral
+    d[:,2]=compression
     d[(z<=1.39)|(z>=anchor)]=0
     d[np.linalg.norm(d,axis=1)<1e-6]=0
     return d
@@ -207,6 +211,17 @@ def self_pairs(p):
     t=tree(p[ids],lf)
     return {(min(i,j),max(i,j)) for i,j in t.overlap(t) if i!=j and not np.intersect1d(lf[i],lf[j]).size}
 base_contact=contact(bp);base_self=self_pairs(bp)
+# Inventory oral actors by explicit names; lack of a separate matching mesh
+# is an unresolved evidence gap, never proof of oral safety.
+oral_names=[o.name for o in scene.objects if o.type=="MESH" and any(k in o.name.lower() for k in ("teeth","tooth","tongue","gum","dent","oral","mouth")) and o.name not in names]
+oral_trees={n:tree(*arrays(n)) for n in oral_names}
+oral_baseline={n:capture(n) for n in oral_names}
+def oral_contact(p):
+    t=tree(p[ids],lf)
+    return {n:set(t.overlap(q)) for n,q in oral_trees.items()}
+oral_base=oral_contact(bp)
+report["oral_inventory"]={"named_meshes":oral_names,"scope":"name-based preliminary inventory; internal structures may be embedded or unnamed; not oral certification"}
+
 report["trials"]=[]
 # R7 recovered projection, pinned from actual receipt, not independent calibration.
 uv_pose=Matrix(((.979474517908724,-.197637851905376,.03960995154883462,.03410968262936022),(.0754722481101956,.17737529875812208,-.981245098411024,-.642880282592844),(.1869053464528652,.9640940218073625,.18865075823499622,1.4845271322407056),(0,0,0,1)))
@@ -329,7 +344,11 @@ def assess(p,f):
     other=all(capture(n)==base[n] for n in names[1:])
     row.update(normal_flips=int(flips.sum()),degenerate=int(deg.sum()),low_normal_margin=int(weak.sum()),new_eye_pairs={n:len(q) for n,q in new.items()},new_local_nonadjacent_self_pairs=len(sp),
         max_delta_mm=float(d.max()*1000),frozen_max_mm=float(d[fixed].max(initial=0)*1000),outside_roi_max_mm=float(d[~roi].max(initial=0)*1000),other_actor_meshes_unchanged=other,rig_unchanged=rig()==r0)
-    row["geometry_gate"]=bool(not flips.any() and not deg.any() and not weak.any() and not any(new.values()) and not sp and d[fixed].max(initial=0)<=3e-6 and d[~roi].max(initial=0)<=3e-6 and other and rig()==r0)
+    oral_now=oral_contact(p)
+    row["oral_new_pairs"]={n:len(oral_now[n]-oral_base[n]) for n in oral_names}
+    row["oral_meshes_unchanged"]=all(capture(n)==oral_baseline[n] for n in oral_names)
+    row["oral_inventory_status"]="NAMED_MESHES_SAMPLED" if oral_names else "UNRESOLVED_NO_NAMED_MESHES"
+    row["geometry_gate"]=bool(not any(row["oral_new_pairs"].values()) and row["oral_meshes_unchanged"] and not flips.any() and not deg.any() and not weak.any() and not any(new.values()) and not sp and d[fixed].max(initial=0)<=3e-6 and d[~roi].max(initial=0)<=3e-6 and other and rig()==r0)
     return row,np.concatenate(bad),False
 try:
     render("baseline_front",0,0,0,0)
@@ -349,7 +368,7 @@ try:
             report["active_trial"]=dict(amplitude_parameter_mm=mm,history=history);receipt()
             if row.get("geometry_gate"):break
             if bad is None or not attenuate(factors,bad,hard):break
-        row["trial_id"]=int(mm);row["trial_description"]="lower_face_compression_8pct" if mm==2.0 else "lower_face_compression_14pct"
+        row["trial_id"]=int(mm);row["trial_description"]="compression_8pct_jaw_taper" if mm==2.0 else "compression_8pct_jaw_taper_oral_protection"
         row["history"]=history
         row["attenuated_vertices"]=int((active&(factors<.999)).sum())
         if row.get("geometry_gate"):
@@ -359,7 +378,7 @@ try:
         else:row["technical_gate"]=False
         report["trials"].append(row);report.pop("active_trial",None);receipt()
         if row["technical_gate"]:
-            label="compress_08" if mm==2.0 else "compress_14"
+            label="combined_form" if mm==2.0 else "oral_protected_form"
             render(label+"_front",0,0,0,0)
             render(label+"_uv",uv=True)
             render(label+"_threequarter_left",45,0,0,0)
@@ -381,5 +400,5 @@ finally:
     for n,val in visibility.items():scene.objects[n].hide_render=val
     bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
-report.update(status="PRIMARY_SCULPT_PS03_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+report.update(status="PRIMARY_SCULPT_PS04_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
 receipt()
