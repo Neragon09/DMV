@@ -128,8 +128,8 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
-report["primary_scope"]="PS05 compare protected PS04 form against stronger broad jaw taper, with face-only crop of retained UV camera and mesh material inventory. Trial parameters, not measured target."
-report["prior_review"]={"run":48008016437,"passing_trials":2,"max_delta_mm":6.197692394256592,"oral_inventory":"UNRESOLVED_NO_NAMED_MESHES","visual":"protected form retained as working hypothesis, not approved"}
+report["primary_scope"]="PS06 compare selected PS05 lower-face form against broad bilateral cheek fullness below orbit; exploratory not measured anatomy."
+report["prior_review"]={"run":48009181975,"passing_trials":2,"views_verified":21,"oral_inventory":"UNRESOLVED_NO_NAMED_MESHES_OR_MATERIALS","visual":"2mm jaw taper retained as working hypothesis, not approved"}
 eye_y=float(np.mean([c[1] for c in centers.values()]))
 def smoother(a,lo,hi):
     t=np.clip((a-lo)/(hi-lo),0,1);return t*t*t*(10+t*(-15+6*t))
@@ -144,13 +144,22 @@ def field(p,mm):
     # Retain broad lower-face change while independently tapering the jaw.
     vertical=smoother(z,1.405,1.443)*(1-smoother(z,1.451,min(anchor,1.510)))
     lateral=smoother(abs(x),.018,.050)
-    d[:,0]=-(.002 if mm==2.0 else .004)*np.clip(x/.055,-1,1)*vertical*lateral*depth
+    d[:,0]=-.002*np.clip(x/.055,-1,1)*vertical*lateral*depth
     if mm in (2.0,4.0):
         # Smoothly reduce compression of central lip/nasolabial region.
         # Coordinates are exploratory, not certified semantic landmarks.
         oral=(1-smoother(abs(x),.014,.038))*smoother(z,1.445,1.475)
         compression*=1-.55*oral
     d[:,2]=compression
+    if mm==4.0:
+        # Broad cheek volume, not a localized feature edit. Keep eye and central
+        # nose/lip regions outside this additional field, fade toward ear.
+        band=smoother(z,anchor-.064,anchor-.038)*(1-smoother(z,anchor-.018,anchor))
+        cheek=smoother(abs(x),.022,.041)*(1-smoother(abs(x),.056,.072))
+        front=1-smoother(y,eye_y-.015,eye_y+.024)
+        w=band*cheek*front
+        d[:,0]+=.002*np.sign(x)*w
+        d[:,1]-=.001*w
     d[(z<=1.39)|(z>=anchor)]=0
     d[np.linalg.norm(d,axis=1)<1e-6]=0
     return d
@@ -341,6 +350,17 @@ def attenuate(factors,vertices,hard=False):
         factors[valid]=np.minimum(factors[valid],.55*factors[valid]+.45*avg[valid])
         limit=np.ones(len(bp));np.minimum.at(limit,ii,.65+.35*factors[jj]);factors[:]=np.minimum(factors,limit)
     return bool(np.any(old!=factors))
+def form_profile(p):
+    # Actual evaluated mesh samples only. Not measured human anatomy and
+    # not a substitute for visual review. Record front-half cross-section
+    # width and anterior depth at fixed world-space heights for comparison.
+    anchor=min(float(c[2]) for c in centers.values())-.012
+    rows=[]
+    for z0 in np.linspace(1.425,anchor-.005,9):
+        q=p[(np.abs(p[:,2]-z0)<.0015)&(p[:,1]<eye_y+.01)]
+        rows.append(dict(z_mm=float(z0*1000),samples=int(len(q)),width_mm=float(np.ptp(q[:,0])*1000) if len(q) else None,front_y_mm=float(q[:,1].min()*1000) if len(q) else None))
+    return rows
+report["baseline_form_profile"]=form_profile(bp)
 def assess(p,f):
     pl,ps,pi,pt=polygon_snapshot()
     same_poly=bool(np.array_equal(pl,bl) and np.array_equal(ps,bs))
@@ -398,17 +418,18 @@ try:
             report["active_trial"]=dict(amplitude_parameter_mm=mm,history=history);receipt()
             if row.get("geometry_gate"):break
             if bad is None or not attenuate(factors,bad,hard):break
-        row["trial_id"]=int(mm);row["trial_description"]="protected_form_jaw_2mm" if mm==2.0 else "protected_form_jaw_4mm"
+        row["trial_id"]=int(mm);row["trial_description"]="ps05_selected_reproduction" if mm==2.0 else "ps05_plus_broad_cheek_volume"
         row["history"]=history
         row["attenuated_vertices"]=int((active&(factors<.999)).sum())
         if row.get("geometry_gate"):
             err=float(np.linalg.norm((p-bp)-delta,axis=1).max())
             vis=aperture(p,f,"primary_"+str(mm));row.update(writeback_error_mm=err*1000,visible_ray_samples=vis)
+            row["form_profile"]=form_profile(p)
             row["technical_gate"]=bool(err<3e-7 and row["max_delta_mm"]>.05 and all(vis[k]==base_aperture[k] for k in vis))
         else:row["technical_gate"]=False
         report["trials"].append(row);report.pop("active_trial",None);receipt()
         if row["technical_gate"]:
-            label="protected_jaw_2" if mm==2.0 else "protected_jaw_4"
+            label="selected_form" if mm==2.0 else "cheek_form"
             render(label+"_front",0,0,0,0)
             render(label+"_uv",uv=True)
             face_crop(label+"_uv_detail")
@@ -431,5 +452,5 @@ finally:
     for n,val in visibility.items():scene.objects[n].hide_render=val
     bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
-report.update(status="PRIMARY_SCULPT_PS05_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+report.update(status="PRIMARY_SCULPT_PS06_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
 receipt()
