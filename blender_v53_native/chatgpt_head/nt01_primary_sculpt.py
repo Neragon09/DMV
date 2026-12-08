@@ -128,7 +128,8 @@ for side,c in centers.items():
     assert len(cols)>=5,(side,len(cols))
     rims[side]=np.asarray(cols)
 report["baseline_aperture_columns"]={str(s):a.tolist() for s,a in rims.items()}
-report["primary_scope"]="PS02 isolated jaw taper and chin lift and jaw/chin proportion, not measured target anatomy. Preserve crown, neck, eye and central upper mouth; no claim of unseen anatomy."
+report["ps03_limitations"]=["Lower-face broad compression can move external lips; oral structures and future rig coupling not certified. Neutral diagnostic only.","Visible reference suggests longer lower facial projection in baseline; pose, expression and UV uncertainty remain. No inferred true anatomical millimeters."]
+report["primary_scope"]="PS03 broad lower-face vertical compression and jaw/chin proportion, not measured target anatomy. Preserve crown, neck, eye and central upper mouth; no claim of unseen anatomy."
 eye_y=float(np.mean([c[1] for c in centers.values()]))
 # PS02: isolate two broad primary-form hypotheses instead of combining
 # jaw narrowing and chin lift in the same localized field.
@@ -136,22 +137,17 @@ def smoother(a,lo,hi):
     t=np.clip((a-lo)/(hi-lo),0,1);return t*t*t*(10+t*(-15+6*t))
 def field(p,mm):
     x,y,z=p.astype(float).T
-    # Wider C2 falloffs avoid PS01's narrow cheek transition.
-    # Preserve the upper face and rear neck; central oral area is protected
-    # by the upper taper. Trial dimensions are not measured identity targets.
-    depth=1-smoother(y,eye_y-.022,eye_y+.035)
+    # PS03: broad lower-face vertical compression, anchored below the eyes.
+    # Two exploratory fractional strains, not anatomical measurements.
+    anchor=min(float(c[2]) for c in centers.values())-.012
+    strain=.08 if mm==2.0 else .14
+    # Smoothly join unchanged neck, back of head, and upper face.
+    neck=smoother(z,1.39,1.44)
+    upper=1-smoother(z,anchor-.014,anchor)
+    depth=1-smoother(y,eye_y-.020,eye_y+.040)
     d=np.zeros_like(p,dtype=float)
-    if mm==2.0:
-        # Isolated broad jaw taper, strongest laterally below the mouth.
-        vertical=smoother(z,1.405,1.443)*(1-smoother(z,1.451,1.510))
-        lateral=smoother(abs(x),.018,.050)
-        d[:,0]=-.003*np.clip(x/.055,-1,1)*vertical*lateral*depth
-    else:
-        # Isolated chin lift, with a broad under-chin transition.
-        vertical=smoother(z,1.405,1.443)*(1-smoother(z,1.450,1.475))
-        central=1-smoother(abs(x),.018,.052)
-        d[:,2]=.003*vertical*central*depth
-    d[(z<=1.405)|(z>=1.510)]=0
+    d[:,2]=strain*np.maximum(anchor-z,0)*neck*upper*depth
+    d[(z<=1.39)|(z>=anchor)]=0
     d[np.linalg.norm(d,axis=1)<1e-6]=0
     return d
 # R5 upstream Shape Keys changed evaluated triangle topology at all amplitudes.
@@ -195,7 +191,7 @@ receipt()
 # Body affected area envelope is deliberately broader than CSG field; exact neck/body/crown frozen.
 def envelope(p):
     x,y,z=p.T
-    return (z>1.405)&(z<1.510)&(y<eye_y+.035)
+    return (z>1.39)&(z<min(float(c[2]) for c in centers.values())-.012)&(y<eye_y+.040)
 roi=envelope(bp);csg_roi=envelope(hp)
 x,y,z=bp.T
 fixed=~roi
@@ -353,7 +349,7 @@ try:
             report["active_trial"]=dict(amplitude_parameter_mm=mm,history=history);receipt()
             if row.get("geometry_gate"):break
             if bad is None or not attenuate(factors,bad,hard):break
-        row["trial_id"]=int(mm);row["trial_description"]="jaw_taper_3mm_parameter" if mm==2.0 else "chin_lift_3mm_parameter"
+        row["trial_id"]=int(mm);row["trial_description"]="lower_face_compression_8pct" if mm==2.0 else "lower_face_compression_14pct"
         row["history"]=history
         row["attenuated_vertices"]=int((active&(factors<.999)).sum())
         if row.get("geometry_gate"):
@@ -363,7 +359,7 @@ try:
         else:row["technical_gate"]=False
         report["trials"].append(row);report.pop("active_trial",None);receipt()
         if row["technical_gate"]:
-            label="jaw_taper" if mm==2.0 else "chin_lift"
+            label="compress_08" if mm==2.0 else "compress_14"
             render(label+"_front",0,0,0,0)
             render(label+"_uv",uv=True)
             render(label+"_threequarter_left",45,0,0,0)
@@ -385,5 +381,5 @@ finally:
     for n,val in visibility.items():scene.objects[n].hide_render=val
     bpy.context.view_layer.update()
 assert {n:capture(n) for n in names}==base and rig()==r0 and sha(src)==expected
-report.update(status="PRIMARY_SCULPT_PS02_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
+report.update(status="PRIMARY_SCULPT_PS03_REVIEW_PENDING",source_unchanged=True,geometry_restored=True,rig_unchanged=True,visibility_restored=True,source_saved=False,nt01="NOT_PASSED",passing_trials=sum(bool(r["technical_gate"]) for r in report["trials"]))
 receipt()
