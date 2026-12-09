@@ -1,4 +1,4 @@
-name: DMV NT-01 IR07 fixed-geometry camera sensitivity review
+name: DMV NT-01 IR08 whole-face contour-guided lip form
 on:
   workflow_dispatch:
   push:
@@ -7,7 +7,7 @@ on:
       - '.github/workflows/dmv-head-nt01.yml'
       - 'blender_v53_native/chatgpt_head/nt01_primary_sculpt.py'
       - 'blender_v53_native/chatgpt_head/nt01_camera_recovery.py'
-      - 'blender_v53_native/chatgpt_head/nt01_ir07_camera_sensitivity.py'
+      - 'blender_v53_native/chatgpt_head/nt01_ir08_lip_contour.py'
 permissions:
   contents: read
 concurrency:
@@ -19,8 +19,8 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
-      - name: Compile IR07 diagnostic
-        run: python3 -m py_compile blender_v53_native/chatgpt_head/nt01_ir07_camera_sensitivity.py
+      - name: Compile IR08 diagnostic
+        run: python3 -m py_compile blender_v53_native/chatgpt_head/nt01_ir08_lip_contour.py
       - name: Restore pinned Blender archive cache
         uses: actions/cache@v4
         with:
@@ -48,9 +48,9 @@ jobs:
       - name: Reopen PS09 working candidate in fresh Blender
         run: |
           "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ps07_reopen.py" -- "$RUNNER_TEMP/nt01-private"
-      - name: Reproduce control and IR06 for camera sensitivity
+      - name: Test contour-guided external lip form on fixed SS04C
         run: |
-          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ir07_camera_sensitivity.py" -- "$RUNNER_TEMP/nt01-private" 0.75
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ir08_lip_contour.py" -- "$RUNNER_TEMP/nt01-private" 0.75
       - name: Retain only non-image receipts
         if: always()
         run: |
@@ -58,8 +58,8 @@ jobs:
           if [ -f "$RUNNER_TEMP/nt01-private/nt01_receipt.json" ]; then
             cp "$RUNNER_TEMP/nt01-private/nt01_receipt.json" evidence/
           fi
-          if [ -f "$RUNNER_TEMP/nt01-private/ir07_receipt.json" ]; then
-            cp "$RUNNER_TEMP/nt01-private/ir07_receipt.json" evidence/
+          if [ -f "$RUNNER_TEMP/nt01-private/ir08_receipt.json" ]; then
+            cp "$RUNNER_TEMP/nt01-private/ir08_receipt.json" evidence/
           fi
       - uses: actions/upload-artifact@v4
         if: always()
