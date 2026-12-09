@@ -1,4 +1,4 @@
-name: DMV NT-01 IR01 whole-head identity review
+name: DMV NT-01 IR02 cornea visibility and identity review
 on:
   workflow_dispatch:
   push:
@@ -7,7 +7,7 @@ on:
       - '.github/workflows/dmv-head-nt01.yml'
       - 'blender_v53_native/chatgpt_head/nt01_primary_sculpt.py'
       - 'blender_v53_native/chatgpt_head/nt01_camera_recovery.py'
-      - 'blender_v53_native/chatgpt_head/nt01_ir01_identity_review.py'
+      - 'blender_v53_native/chatgpt_head/nt01_ir02_cornea_diagnostic.py'
 permissions:
   contents: read
 concurrency:
@@ -19,8 +19,8 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
-      - name: Compile IR01 diagnostic
-        run: python3 -m py_compile blender_v53_native/chatgpt_head/nt01_ir01_identity_review.py
+      - name: Compile IR02 diagnostic
+        run: python3 -m py_compile blender_v53_native/chatgpt_head/nt01_ir02_cornea_diagnostic.py
       - name: Restore pinned Blender archive cache
         uses: actions/cache@v4
         with:
@@ -50,7 +50,7 @@ jobs:
           "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ps07_reopen.py" -- "$RUNNER_TEMP/nt01-private"
       - name: Test combined eye nose and mouth on reopened PS09
         run: |
-          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ir01_identity_review.py" -- "$RUNNER_TEMP/nt01-private" 0.75
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$RUNNER_TEMP/DMV_PS09_Neutral_Sculpt_WORKING.blend" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/chatgpt_head/nt01_ir02_cornea_diagnostic.py" -- "$RUNNER_TEMP/nt01-private" 0.75
       - name: Retain only non-image receipts
         if: always()
         run: |
@@ -58,8 +58,8 @@ jobs:
           if [ -f "$RUNNER_TEMP/nt01-private/nt01_receipt.json" ]; then
             cp "$RUNNER_TEMP/nt01-private/nt01_receipt.json" evidence/
           fi
-          if [ -f "$RUNNER_TEMP/nt01-private/ir01_receipt.json" ]; then
-            cp "$RUNNER_TEMP/nt01-private/ir01_receipt.json" evidence/
+          if [ -f "$RUNNER_TEMP/nt01-private/ir02_receipt.json" ]; then
+            cp "$RUNNER_TEMP/nt01-private/ir02_receipt.json" evidence/
           fi
       - uses: actions/upload-artifact@v4
         if: always()
