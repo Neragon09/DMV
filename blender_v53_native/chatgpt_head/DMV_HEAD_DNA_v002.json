@@ -1,0 +1,472 @@
+{
+  "spec_id": "DMV_HEAD_DNA",
+  "version": "v002",
+  "spec_type": "Deep Digital Human Anatomy Specification",
+  "supersedes": "DMV_repo/blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v001.json",
+  "created_local": "2026-12-09",
+  "language": "vi",
+  "status": "DRAFT_PENDING_OWNER_REVIEW",
+  "scope": "HEAD_LANE_ONLY (Z > 1.39 m). Neck Band Z=[1.36, 1.39] m frozen (<= 3 um). Body Lane (Z < 1.36 m) governed by DMV_BODY_DNA_v002.",
+  "design_goal": "Stateless reproducibility: allow any independent AI Agent with zero prior session memory to reconstruct and quantitatively verify DMV's head and facial identity.",
+  "companion_documents": {
+    "markdown_head_dna": "DMV_repo/blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v002.md",
+    "previous_version_md": "DMV_repo/blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v001.md",
+    "previous_version_json": "DMV_repo/blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v001.json",
+    "companion_body_dna_md": "02_Masters/Models/DMV/specs/DMV_BODY_DNA_v002.md",
+    "companion_body_dna_json": "02_Masters/Models/DMV/specs/DMV_BODY_DNA_v002.json",
+    "parent_profile": "02_Masters/Models/DMV/DMV_profile_v002.json",
+    "reference_dossier": "02_Masters/Models/DMV/references/INDEX.md"
+  },
+  "authority": "AGENTS.md and DMV_profile_v002.json remain authoritative. Project owner (Gon) alone approves neutral identity, locked 3D measurements, and Head Master promotion.",
+  "source_reliability_classification": {
+    "T1_LOCKED_DESIGN_SPEC": {
+      "code": "L",
+      "authority": "Locked rules, reference priority order, interface boundaries, and acceptance gates (NT-01..04). Must not be altered without Gon approval.",
+      "sources": [
+        "02_Masters/Models/DMV/DMV_profile_v002.json",
+        "02_Masters/Models/DMV/references/INDEX.md",
+        "AGENTS.md"
+      ]
+    },
+    "T2_VISUAL_PRIMARY_REF": {
+      "code": "V1",
+      "authority": "Primary facial identity visual targets (#1 REF-06C, #2 REF-01). 2D ratios extracted from these images are apparent 2D ratios (subject to focal length/perspective), NOT physical 3D mm.",
+      "sources": [
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_06_night_front_crop.png",
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_01_corset.jpg",
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_01_corset_crop.png"
+      ]
+    },
+    "T3_VISUAL_SECONDARY_MULTI_ANGLE": {
+      "code": "V2",
+      "authority": "Original multi-angle & multi-state evidence for neutral closed mouth (REF-02), 3/4 view & ear (REF-04), low-angle nostrils & submental jawline (REF-05).",
+      "sources": [
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_02_night_front_soft.jpg",
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_03_night_hair_cover.jpg",
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_04_night_3q_right.jpg",
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_05_night_hand_hair.jpg",
+        "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_06_night_front.jpg"
+      ]
+    },
+    "T4_AI_UNVERIFIED_ESTIMATE": {
+      "code": "E_CXM",
+      "authority": "Supplemental AI reference sheets & legacy landmarks. Always CXM; must never override V1/V2 or be promoted to L.",
+      "sources": [
+        "02_Masters/Models/DMV/references/03_reference_sheets/DMV_head_3views_camera.png",
+        "02_Masters/Models/DMV/references/03_reference_sheets/DMV_facial_identity_sheet_v42_AI_unverified.png",
+        "DMV_repo/05_versions/DMV_3D_Reconstruction_v4.5/01_source/target_landmarks.json",
+        "DMV_repo/v4.7/source/landmarks_photo.json"
+      ]
+    }
+  },
+  "verified_reference_registry": [
+    {
+      "id": "REF-06C",
+      "priority": 1,
+      "tier": "T2_VISUAL_PRIMARY_REF",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_06_night_front_crop.png",
+      "dimensions_px": [1315, 1196],
+      "bytes": 2400870,
+      "sha256": "24f28bd367879c36a731489f1a44284ef9cb01c6ef7710cc65213440427f8c9f",
+      "alternate_drive_gold_copy": {
+        "asset_id": "identity_gold_reference_01",
+        "original_file_name": "DMV_face_origin_06_night_front_crop(2).png",
+        "bytes": 3057562,
+        "sha256": "f03d1e0573e15ed2e5e24b95fcf22cdd7182a1fc6837249ec386aefa60c9a2d8"
+      },
+      "optical_profile": "Near-range front selfie with direct flash/screen light; mild wide-angle central projection; high-res skin pores, narrow tapered eyelids, aegyo-sal, rounded upturned nasal tip, plump parted lips showing 4 upper incisors.",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-01",
+      "priority": 2,
+      "tier": "T2_VISUAL_PRIMARY_REF",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_01_corset.jpg",
+      "legacy_asset_id": "primary_identity_origin1",
+      "dimensions_px": [612, 915],
+      "bytes": 100403,
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab",
+      "optical_profile": "Softer warm indoor lighting, longer effective focal length than night set; shows compact oval-soft face, neck/shoulder transition, wavy dark-brown hair, attached earlobe with earring, mole on viewer-right lower cheek (CXM).",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-01C",
+      "priority": 2,
+      "tier": "T2_VISUAL_PRIMARY_REF",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_01_corset_crop.png",
+      "dimensions_px": [340, 340],
+      "bytes": 125021,
+      "sha256": "87c1f747c41cfad82468c7c25b0eba5a4e01a58900e610df196d8a91f3ede9fd",
+      "optical_profile": "Tight face crop of REF-01.",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-02",
+      "priority": 3,
+      "tier": "T3_VISUAL_SECONDARY_MULTI_ANGLE",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_02_night_front_soft.jpg",
+      "dimensions_px": [808, 694],
+      "bytes": 38110,
+      "sha256": "ac8b70bc881fa8743b4e7e8addf73f9932e27c41428bac9423de0e4db3a71377",
+      "optical_profile": "Critical evidence for NEUTRAL CLOSED MOUTH (lip_gap_over_ipd = 0.007), compact lower face height, soft buccal cheek volume.",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-03",
+      "priority": 4,
+      "tier": "T3_VISUAL_SECONDARY_MULTI_ANGLE",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_03_night_hair_cover.jpg",
+      "dimensions_px": [836, 716],
+      "bytes": 55951,
+      "sha256": "45ebd36fe826d90735318c027af147f65903f7270ee136b19c8683c976c9052f",
+      "optical_profile": "Partial hair occlusion on viewer-left; confirms viewer-right eye shape and parted lip fullness.",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-04",
+      "priority": 3,
+      "tier": "T3_VISUAL_SECONDARY_MULTI_ANGLE",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_04_night_3q_right.jpg",
+      "dimensions_px": [722, 709],
+      "bytes": 46729,
+      "sha256": "0bf1120388051df8ddf632a73b0973a0c908be18b56eb5c916e22ba2245bab14",
+      "optical_profile": "Critical 3/4 OBLIQUE VIEW evidence: soft nasal dorsum curvature, tip & lip projection relative to chin, cheek-to-jaw flow, and visible ear/earlobe with earring.",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-05",
+      "priority": 3,
+      "tier": "T3_VISUAL_SECONDARY_MULTI_ANGLE",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_05_night_hand_hair.jpg",
+      "dimensions_px": [965, 813],
+      "bytes": 63572,
+      "sha256": "18eeab6de6b55a4111e07d901325f729d0c898e33cdb62110339d133b64eadf2",
+      "optical_profile": "Critical LOW-ANGLE evidence: underside of nose (teardrop nostril shape, columella) and clean submental/mandibular jawline contour without heaviness.",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-06",
+      "priority": 3,
+      "tier": "T3_VISUAL_SECONDARY_MULTI_ANGLE",
+      "workspace_path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_06_night_front.jpg",
+      "dimensions_px": [930, 712],
+      "bytes": 60596,
+      "sha256": "b23240f3e5dfa98ba3ee0e655f1cbbbe6362dbff08f1d6954ebb58d9b0725f9e",
+      "optical_profile": "Full-frame version of REF-06C showing neck, shoulders, and hair-sweeping posture.",
+      "security_rule": "Private asset; never publish to public Git or CI."
+    },
+    {
+      "id": "REF-3V",
+      "priority": 9,
+      "tier": "T4_AI_UNVERIFIED_ESTIMATE",
+      "workspace_path": "02_Masters/Models/DMV/references/03_reference_sheets/DMV_head_3views_camera.png",
+      "dimensions_px": [1448, 993],
+      "bytes": 2160243,
+      "sha256": "352ce99fd43e1fdc5a88d2ff216913b5848f8833fee5095cde74df5e78b30a8f",
+      "optical_profile": "Supplemental 3-view sheet (FRONT / FRONT 3/4 / RIGHT PROFILE). Strictly CXM auxiliary guide for 90-deg profile; never overrides V1/V2."
+    }
+  ],
+  "v001_consistency_audit": {
+    "audited_file": "DMV_repo/blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v001.json",
+    "findings": [
+      {
+        "id": "CONFLICT-H01",
+        "issue": "v001 registered only 2/6 original references and inverted current priority (put Origin 1 ahead of Origin 6 crop).",
+        "resolution": "Restored priority (#1 REF-06C, #2 REF-01) per DMV_profile_v002.json and registered all 6 original references with verified SHA-256."
+      },
+      {
+        "id": "CONFLICT-H02",
+        "issue": "v001 marked closed-mouth neutral, 3/4 view, nasal underside, submental jawline, upper teeth, and ear position as UNKNOWN despite direct evidence in REF-01..06.",
+        "resolution": "Integrated direct visual evidence from REF-02 (closed mouth), REF-04 (3/4 & ear), REF-05 (nostrils & submental border), and REF-06C/01C (4 upper incisors & earlobe)."
+      },
+      {
+        "id": "CONFLICT-H03",
+        "issue": "v001 facial descriptions were generic ('oval face, almond eyes, slender nose, full lips') and failed to lock DMV-specific identity signatures.",
+        "resolution": "Specified 10-layer morphological identity signatures: compact baby-face oval, narrow tapered double eyelid, positive canthal tilt, aegyo-sal, low-moderate nasion with rounded upturned tip, compact-width plump lips."
+      },
+      {
+        "id": "CONFLICT-H04",
+        "issue": "v001 contained zero quantitative reproducible ratio benchmarks.",
+        "resolution": "Added 12 IPD-normalized apparent 2D ratios (R01..R12) measured reproducibly via MediaPipe FaceLandmarker 478 across 4 original images while keeping absolute 3D mm metrics strictly UNKNOWN/CXM."
+      },
+      {
+        "id": "CONFLICT-H05",
+        "issue": "v001 mixed governance/workflow tracking with Anatomy DNA.",
+        "resolution": "Aligned to Deep Digital Human Anatomy Specification (10 anatomical layers + 7 standardized verification protocols H1..H7 + stateless agent reconstruction protocol)."
+      },
+      {
+        "id": "CONFLICT-H06",
+        "issue": "v001 omitted optical distortion comparison (near-range flash night set vs softer REF-01) and omitted facial mole discrepancy.",
+        "resolution": "Documented lens/lighting compensation rules in H5 and explicitly logged cheek mole & selfie mirror check as CXM."
+      }
+    ]
+  },
+  "invariance_taxonomy": {
+    "INVARIANT_IDENTITY": "Core craniofacial identity traits that MUST stay constant across poses, expressions, hair, and lighting (relative eye spacing, positive canthal tilt, low-moderate nasion, rounded upturned nasal tip, compact mouth width & lip ratio, short soft V-oval jaw, upper incisor alignment, warm East Asian base skin tone, frozen neck band Z=[1.36, 1.39] m).",
+    "SEMI_INVARIANT_FORM": "Resting soft-tissue volume distribution (buccal cheek fullness, aegyo-sal, lip fullness) whose volume stays consistent while deforming lawfully under expression.",
+    "DYNAMIC_DEPENDENT": "Properties that legitimately change across references (parted vs closed lips, gaze, eyeliner/blush/lipstick/lenses, straight vs wavy hairstyle, flash highlights, focal-length perspective distortion)."
+  },
+  "standardized_measurement_protocols": {
+    "H1_2D_LANDMARK_RATIO_AUDIT": "Render front-facing portrait (85 mm, neutral closed mouth and light parted-lip pose), run MediaPipe FaceLandmarker 478 (face_landmarker.task), rotate frame to horizontal pupil axis (#468->#473, length=IPD), and verify R01..R12 against target bands.",
+    "H2_3D_BOUNDARY_AND_COORD_LOCK": "Evaluate in Blender 5.3 (meters, +Z up, -Y front): verify neck band Z in [1.36, 1.39] m has max vertex delta <= 3e-6 m vs canonical baseline v791, crown Body Z >= 1.645 m frozen, total body stature remains 165.0 +/- 0.2 cm.",
+    "H3_SYMMETRY_AND_ASYMMETRY_AUDIT": "Measure bilateral X-axis mirror deviation of primary neutral skeletal/surface landmarks (canthi, alae, oral commissures, gonions) to prevent unintended skew while preserving verified subtle natural asymmetry.",
+    "H4_BVH_ANATOMICAL_CONTACT": "Triangulated evaluated BVHTree overlap & clearance check across 4 pairs: eyelid<->eyeball/cornea, eyelash<->eyelid_skin, lips<->teeth/tongue, hair<->scalp/face/ears (zero unintended interpenetration).",
+    "H5_MULTI_ANGLE_CLAY_AND_OPTICAL_AUDIT": "Render hairless neutral gray clay at 5 standard views (0, +/-45, +/-90, 180 deg) plus perspective-matched comparison views against REF-06C, REF-01, REF-02, REF-04, REF-05; compensate for near-range wide-angle distortion in night set (~28-40 mm equiv) vs 85 mm portrait.",
+    "H6_EXPRESSION_AND_RESET_INTEGRITY": "Evaluate all 6 mandatory expressions (NT-02) at front and 3/4 views for anatomy, contact, and identity retention; reset rig to neutral and confirm max delta < 1e-5 m.",
+    "H7_HAIR_SWAP_AND_MATERIAL_DECOUPLING": "Render identical camera/lighting across 3 hair states (hairless clay/skin, primary hairstyle, alternate hairstyle) and toggled makeup layer; confirm zero Identity Core drift and clean .blend reopen (NT-03/04)."
+  },
+  "layers": {
+    "layer_01_anthropometry_and_proportions": {
+      "description": "Reproducible IPD-normalized 2D apparent facial ratios (T2_APPARENT_2D_RATIO_CXM) plus strictly unverified absolute 3D metrics (M01..M13).",
+      "measurement_tool": "MediaPipe FaceLandmarker 478 (face_landmarker.task), eye-line rotated frame (#468->#473 = IPD)",
+      "apparent_2d_ratios_over_ipd": [
+        {
+          "id": "R01",
+          "name": "outercanthal_dist_over_ipd",
+          "landmarks": [33, 263],
+          "measured": { "REF-06C": 1.418, "REF-01": 1.410, "REF-02": 1.412, "REF-06": 1.401 },
+          "target_band_cxm": [1.40, 1.42],
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R02",
+          "name": "intercanthal_dist_over_ipd",
+          "landmarks": [133, 362],
+          "measured": { "REF-06C": 0.561, "REF-01": 0.580, "REF-02": 0.605, "REF-06": 0.579 },
+          "target_band_cxm": [0.56, 0.60],
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R03",
+          "name": "intercanthal_over_unoccluded_eye_width",
+          "landmarks": [133, 362, 263],
+          "measured": { "REF-06C": 1.244, "REF-01": 1.360, "REF-02": 1.479, "REF-06": 1.322 },
+          "target_band_cxm": [1.24, 1.38],
+          "note": "Slightly wide-set youthful eye spacing (>1.0 classic canon).",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R04",
+          "name": "eye_height_over_eye_width_unoccluded",
+          "landmarks": [386, 374, 362, 263],
+          "measured": { "REF-06C": 0.322, "REF-01": 0.298, "REF-02": 0.330, "REF-06": 0.339 },
+          "target_band_cxm": [0.30, 0.34],
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        {
+          "id": "R05",
+          "name": "canthal_tilt_deg",
+          "landmarks": [33, 133, 362, 263],
+          "measured": {
+            "REF-06C": [6.18, 5.45],
+            "REF-01": [4.75, 4.53],
+            "REF-02": [6.84, 6.26],
+            "REF-06": [6.31, 5.28]
+          },
+          "unit": "deg",
+          "target_band_cxm": [4.5, 6.8],
+          "note": "Consistent positive upward outer canthal tilt across all 4 images.",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R06",
+          "name": "alar_nose_width_over_ipd",
+          "landmarks": [129, 358],
+          "measured": { "REF-06C": 0.566, "REF-01": 0.581, "REF-02": 0.591, "REF-06": 0.564 },
+          "target_band_cxm": [0.56, 0.59],
+          "note": "Delicate alar width nearly equal to intercanthal distance (~1.0 x ICD).",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R07",
+          "name": "mouth_width_over_ipd",
+          "landmarks": [61, 291],
+          "measured": { "REF-06C": 0.709, "REF-01": 0.773, "REF-02": 0.681, "REF-06": 0.705 },
+          "target_band_cxm": [0.68, 0.77],
+          "note": "Compact horizontal mouth width (mouth_w / nose_w = 1.15-1.33).",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R08",
+          "name": "philtrum_subnasale_to_cupid_over_ipd",
+          "landmarks": [2, 0],
+          "measured": { "REF-06C": 0.169, "REF-01": 0.167, "REF-02": 0.187, "REF-06": 0.171 },
+          "target_band_cxm": [0.165, 0.190],
+          "note": "Short youthful philtrum.",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R09",
+          "name": "upper_to_lower_lip_vermilion_ratio",
+          "landmarks": [0, 13, 14, 17],
+          "measured": { "REF-06C": 0.606, "REF-01": 0.637, "REF-02": 0.651, "REF-06": 0.627 },
+          "target_band_cxm": [0.60, 0.66],
+          "note": "Classic ~1:1.6 ratio with prominent plump lower lip (0.172-0.186 x IPD).",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R10",
+          "name": "total_lip_height_over_ipd",
+          "landmarks": [0, 17],
+          "measured": { "REF-06C": 0.420, "REF-01": 0.407, "REF-02": 0.314, "REF-06": 0.440 },
+          "target_band_neutral_closed_cxm": [0.30, 0.33],
+          "target_band_parted_cxm": [0.40, 0.44],
+          "note": "REF-02 provides neutral closed-lip height (lip_gap = 0.007 x IPD).",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        {
+          "id": "R11",
+          "name": "eye_line_to_menton_over_ipd",
+          "landmarks": [468, 473, 152],
+          "measured": { "REF-06C": 1.646, "REF-01": 1.666, "REF-02": 1.574, "REF-06": 1.647 },
+          "target_band_neutral_closed_cxm": [1.55, 1.60],
+          "target_band_parted_cxm": [1.63, 1.68],
+          "note": "Compact youthful mid+lower face height; do not elongate past 1.70.",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        {
+          "id": "R12",
+          "name": "bigonial_over_bizygomatic_ratio",
+          "landmarks": [172, 397, 234, 454],
+          "measured": { "REF-06C": 0.784, "REF-01": 0.792, "REF-02": 0.769, "REF-06": 0.782 },
+          "target_band_cxm": [0.77, 0.80],
+          "note": "Soft tapered V-oval jaw; neither square (>0.84) nor needle-sharp (<0.72).",
+          "invariance_class": "INVARIANT_IDENTITY"
+        }
+      ],
+      "unresolved_absolute_3d_metrics": [
+        { "id": "M01", "name": "Cranial width/height/depth (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M02", "name": "Head height & head-to-body ratio", "target": null, "status": "UNKNOWN" },
+        { "id": "M03", "name": "Absolute 3D facial thirds (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M04", "name": "Absolute IPD & palpebral fissure length (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M05", "name": "Neutral palpebral aperture height (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M06", "name": "Absolute nose width/height/projection (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M07", "name": "Absolute mouth width & lip thickness (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M08", "name": "Absolute bizygomatic width & malar projection (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M09", "name": "Absolute bigonial width & chin projection (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M10", "name": "Absolute neutral 3D asymmetry (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M11", "name": "Eyeball radius/position & eyelid margin thickness (mm)", "target": null, "status": "UNKNOWN" },
+        { "id": "M12", "name": "Upper ear, temple & true scalp hairline geometry", "target": null, "status": "UNKNOWN" },
+        { "id": "M13", "name": "Oral cavity, full dental arch & TMJ pivot coordinates", "target": null, "status": "UNKNOWN" }
+      ]
+    },
+    "layer_02_landmarks_and_planes": {
+      "sagittal_midline": "Smooth glabella (no heavy brow ridge) -> shallow low-moderate nasion -> rounded upturned pronasale -> soft open nasolabial angle (~95-105 deg CXM) -> short philtrum -> plump Cupid's bow -> soft mentolabial sulcus -> small rounded pogonion slightly recessed behind tip-to-lower-lip line.",
+      "verification_requirement": "Evaluate clay without hair across Front (0), 3/4 (+/-45), Profile (+/-90), and Rear (180) before adding textures."
+    },
+    "layer_03_cranial_and_facial_skeletal": {
+      "cranium": "Full rounded youthful forehead; occluded vertex/occiput built to standard proportional East Asian female cranial anatomy (CXM).",
+      "maxilla_zygoma": "Gentle anterior malar fullness without harsh lateral cheekbone flare.",
+      "mandible_chin": "Soft tapered V-oval jaw (R12=0.77-0.80), small rounded chin, clean submental border confirmed in REF-05.",
+      "asymmetry_rule": "LOCKED_RULE (FA-09): Maintain balanced neutral skeletal core; never force rigid mirror-cloning over hair-occluded features without multi-image evidence."
+    },
+    "layer_04_ocular_and_periorbital": {
+      "palpebral_fissure": "Almond-shaped moderate aperture (R04=0.30-0.34), clear positive canthal tilt (+4.5 to +6.8 deg, R05), subtle East Asian medial epicanthic fold.",
+      "upper_eyelid_fold": "Narrow tapered / in-out double eyelid close to lash line medially; MUST NOT sculpt deep-set Western orbital crease.",
+      "lower_eyelid": "Soft natural aegyo-sal (pretarsal orbicularis fullness) blending smoothly into anterior cheek.",
+      "eyebrows": "Delicate natural brow, softer/sparser at medial head, gentle arch peaking at outer two-thirds; do not bake penciled brows into bone.",
+      "anatomical_separation": "LOCKED_RULE (AN-01): Separate eyeball, cornea, caruncle, thick eyelid margins, and skin-anchored eyelashes; zero unintended BVH overlap (H4)."
+    },
+    "layer_05_nasal": {
+      "nasion_and_dorsum": "Low-moderate natural nasion with smooth forehead transition; slender soft-edged dorsum (slight soft concavity in REF-04 3/4); MUST NOT sculpt high sharp Western nasal bridge.",
+      "tip": "Small rounded soft tip with slight upward tilt and gentle supratip break.",
+      "alae_and_nostrils": "Compact alar width (R06=0.56-0.59 x IPD); slight frontal visibility of soft horizontal-teardrop nostrils confirmed in REF-06C, REF-01C, and REF-05 low-angle."
+    },
+    "layer_06_labial_oral_and_dental": {
+      "philtrum": "Short (R08=0.165-0.190 x IPD) with soft shallow dimple.",
+      "lips": "Compact horizontal mouth width (R07=0.68-0.77 x IPD), plump medial upper tubercle with soft rounded Cupid's bow, prominent plump lower lip (R09=0.60-0.66), soft neutral commissures.",
+      "neutral_vs_parted_separation": "LOCKED_RULE: Neutral Identity Core MUST use gently closed lips per REF-02 (gap <= 0.01 x IPD, R10=0.30-0.33). Match REF-06C/REF-01 parted lips (gap ~0.12-0.15 x IPD) ONLY via rig/blendshape.",
+      "oral_cavity_and_teeth": "LOCKED_RULE (AN-02): Full sealed oral cavity, gums, tongue, upper/lower dental arches. Direct evidence in REF-06C/01C shows 4 even, gently squared-rounded upper incisors with clean horizontal incisal edge, non-protruding, no diastema."
+    },
+    "layer_07_soft_tissue_cheek_ear_neck": {
+      "cheeks": "Youthful soft buccal & malar fullness (baby-face contour); very soft tear trough and nasolabial transitions at rest.",
+      "ears": "Small attached earlobe positioned horizontally between alar base and oral commissure (confirmed in REF-01, REF-04, REF-06C); upper auricle occluded by hair (CXM standard anatomical close-set ear).",
+      "neck_transition": "Slender neck with subtle SCM contour; frozen interface band Z=[1.36, 1.39] m (delta <= 3 um)."
+    },
+    "layer_08_surface_skin_and_marks": {
+      "base_skin_tone": "Warm fair East Asian tone synchronized with Body Lane at Z=[1.36, 1.39] m; reference Linear RGB ~[0.64, 0.45, 0.36] under Cycles AgX (CXM; do not sample blown-out flash pixels from REF-06).",
+      "sss_and_microdetail": "Random Walk SSS (Weight ~0.25, Scale ~0.005-0.006 m, Radius [1.0, 0.35, 0.22]); fine natural pores on nose/inner cheek (REF-06C); Roughness ~0.35-0.44.",
+      "makeup_decoupling": "Dark warm brown iris (REF-06C natural; REF-01 lighter due to lens/lighting); fine winged eyeliner, mascara, peach blush, and rose-red lip tint MUST be separate toggleable shader/texture layers.",
+      "identity_marks_cxm": "Cheek mole discrepancy between REF-01 (viewer-right lower cheek) and REF-06C (faint dot viewer-left lower cheek) is strictly CXM pending Gon decision on mole retention & selfie mirror verification."
+    },
+    "layer_09_biomechanics_and_expressions": {
+      "neutral_core_rule": "Single reproducible neutral mesh (EX-01); zero residual drift after rig reset (max delta < 1e-5 m).",
+      "mandatory_expressions_nt02": [
+        "blink_eyes_closed",
+        "dmv_signature_relaxed_parted_lips",
+        "soft_closed_smile",
+        "open_teeth_smile",
+        "brow_furrow",
+        "jaw_open_mid_and_wide"
+      ]
+    },
+    "layer_10_hair_and_scalp": {
+      "separation_rule": "LOCKED_RULE (HA-01/HA-02): Hair groom/mesh strictly decoupled from Identity Core; anchored to scalp with zero forehead/ear/cheek/neck penetration.",
+      "reference_variants": [
+        "Variant_A_REF01: Long past shoulders, dark warm brown, soft waves, side-swept bangs draping toward viewer-left (model right eye).",
+        "Variant_B_REF06: Long past shoulders, very dark brown/black, natural loose straight, matching viewer-left drape."
+      ]
+    }
+  },
+  "interface_boundaries": {
+    "units": "m",
+    "up_axis": "+Z",
+    "forward_axis": "-Y",
+    "blender_version": "5.3",
+    "canonical_baseline": "study.blend (v791)",
+    "head_edit_min_z_exclusive_m": 1.39,
+    "frozen_neck_band_m": [1.36, 1.39],
+    "frozen_crown_body_z_gte_m": 1.645,
+    "frozen_delta_max_m": 0.000003,
+    "legacy_v44_frozen_below_z_m": 1.398,
+    "boundary_note": "Do not merge or relax native (1.39 m) and legacy v4.4 (1.398 m) boundaries."
+  },
+  "acceptance_gates": [
+    {
+      "id": "NT-01",
+      "wp": "WP-04/WP-05",
+      "status": "NOT_PASSED",
+      "criteria": "Neutral closed-mouth core + parted-lip check matches REF-06C, REF-01, REF-02, REF-04, REF-05 across hairless clay 5 views and H1..H5; explicit Gon sign-off required before WP-05."
+    },
+    {
+      "id": "NT-02",
+      "wp": "WP-06",
+      "status": "NOT_ESTABLISHED",
+      "criteria": "All 6 mandatory expressions pass H4/H6 anatomy, contact, identity retention, and exact neutral reset."
+    },
+    {
+      "id": "NT-03",
+      "wp": "WP-07",
+      "status": "NOT_ESTABLISHED",
+      "criteria": "3 hair states (none, primary, alternate) pass H7 with identical Identity Core and clean scalp/face clearance."
+    },
+    {
+      "id": "NT-04",
+      "wp": "WP-08",
+      "status": "NOT_ESTABLISHED",
+      "criteria": "Clean .blend reopen, expression + dual-hair stress test, reset verification, Body Lane neck sync, and explicit Gon Master sign-off."
+    }
+  ],
+  "stateless_agent_reconstruction_protocol": [
+    "Step 1: Load DMV_HEAD_DNA_v002.json and verify SHA-256 of REF-01..REF-06C and canonical Blender 5.3 baseline (v791).",
+    "Step 2: Apply hard vertex freeze mask below Z <= 1.39 m (neck band 1.36-1.39 m <= 3 um) and crown >= 1.645 m.",
+    "Step 3: Sculpt macro facial envelope in hairless gray clay (compact baby-face oval, R11/R12) against REF-06C, REF-01, REF-02 (closed mouth), REF-04 (3/4), REF-05 (low-angle).",
+    "Step 4: Sculpt DMV Identity Signatures (Layers 4-6: narrow tapered double eyelid, +4.5..+6.8 deg canthal tilt, aegyo-sal, low-moderate nasion, rounded upturned tip, compact plump lips, 4 even upper incisors) and pass H1..H5.",
+    "Step 5: Present hairless clay 5-view + H1 ratio report + side-by-side reference comparisons to Gon for NT-01 sign-off. STOP if not approved.",
+    "Step 6: Only after NT-01 approval, build decoupled Facial Rig (Layer 9, H6), Hair System (Layer 10, H7), and Skin/Makeup Shader (Layer 8 synced to Body Lane)."
+  ],
+  "open_cxm_registry": [
+    "CXM-01: Absolute 3D head metrics (M01..M13) remain UNKNOWN until approved neutral mesh is measured in Blender 5.3.",
+    "CXM-02: Cheek mole position differs between REF-01 (viewer-right) and REF-06C (faint dot viewer-left); confirm mole retention and whether night selfie set (REF-02..06) is horizontally mirrored.",
+    "CXM-03: No true 90-degree original profile or rear cranium photo exists in REF-01..06; REF-3V (DMV_head_3views_camera.png) is T4 auxiliary estimate only.",
+    "CXM-04: Upper auricle (ear) and true frontal scalp hairline are hair-occluded across REF-01..06.",
+    "CXM-05: Exact head-to-body ratio (6.6 AI sheet vs ~7.2-7.5 turnaround v005) aligned with DMV_BODY_DNA_v002 CONFLICT-04.",
+    "CXM-06: Camera focal lengths and EXIF parameters of REF-01..06 are uncalibrated.",
+    "CXM-07: Default Master makeup intensity (bare skin vs light REF-06C makeup) awaits Gon confirmation."
+  ],
+  "review_record": {
+    "owner_approval": null,
+    "approved_at": null,
+    "next_action": "Present DMV_HEAD_DNA_v002.md/.json to Gon for review; once approved, optionally mirror to 02_Masters/Models/DMV/specs/ and run H1..H5 baseline audit on current head candidate."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "asset_version": "DMV_BODY_LANE_v005_IK",
+  "date_local": "2026-12-08",
+  "source_blend": "05_Reviews/DMV_BODY_LANE_v004/DMV_BODY_LANE_v004_IK.blend",
+  "source_sha256": "B59FA24429A0A940C3C8C3B416AC0B72AA8C70B225F0D2D87DEBC172F30335AC",
+  "output_blend": "05_Reviews/DMV_BODY_LANE_v005/DMV_BODY_LANE_v005_IK.blend",
+  "output_sha256": "10F496FAF28CDAF8D183E3F8679C23D698E086EE7E774F1248F62F441051AD3E",
+  "fixes_applied": [
+    "Re-parented DMV_Native_Head_Remove_Above_1385_v417 and DMV_SDK_Head_Keep_Above_1365_v417 to Armature BONE 'head' preserving exact rest matrix_world (frozen_delta=0.0) and tightened remove cutter X/Y to +-0.145 m so raised hands & squatting/sitting scalps are never clipped",
+    "Added +0.40 mm outward Unitard clearance in armpit/shoulder and upper-back crease zones + Solidify 0.45 mm to eliminate extreme-fold skin peek"
+  ],
+  "qa": {
+    "frozen_head_neck_centroid_delta_m": 2.6352690482147323e-11,
+    "unitard_max_z_m": 1.34934,
+    "gates": {
+      "frozen_neck_pass": true,
+      "strictly_below_136": true
+    }
+  }
+}
