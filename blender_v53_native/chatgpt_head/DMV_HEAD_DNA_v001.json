@@ -1,0 +1,664 @@
+{
+  "id": "DMV_HEAD_DNA",
+  "version": "v001",
+  "date": "2026-12-09",
+  "status": "DRAFT_PENDING_OWNER_REVIEW",
+  "language": "vi",
+  "scope": "Đầu, mặt, cấu trúc giải phẫu, bề mặt, biểu cảm và tóc; không phải Body Master hay bản mesh đã duyệt.",
+  "source_snapshot": "40e13b6090070283fa168ccc861522487405e176",
+  "parent_profile": "blender_v53_native/DMV_profile_v002.json",
+  "authority": "AGENTS.md remains authoritative; DNA consolidates existing requirements and observations; owner alone approves new locked targets.",
+  "status_definitions": {
+    "LOCKED_RULE": "Quy định đã có; không có nghĩa thông số hình học đã đo.",
+    "OBSERVED": "Đặc điểm định tính từ hồ sơ/ảnh; có thể bị nhiễu bởi ảnh.",
+    "ESTIMATED": "Giá trị lịch sử hoặc giả thuyết, không phải target thật.",
+    "UNKNOWN": "Chưa đủ chứng cứ; null, không tự điền."
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "path": "blender_v53_native/BINARY_ASSETS_MANIFEST.json",
+      "role": "Nguồn đăng ký Origin (1) và Gold Reference 01; bytes/hash bắt buộc"
+    },
+    {
+      "id": "S02",
+      "path": "blender_v53_native/DMV_profile_v002.json",
+      "role": "Thiết kế nhân vật, mô tả định tính; không phải đo giải phẫu"
+    },
+    {
+      "id": "S03",
+      "path": "05_versions/DMV_3D_Reconstruction_v4.5/01_source/target_landmarks.json",
+      "role": "8 landmark 3D ước lượng kế thừa v4.2; không khóa làm target"
+    },
+    {
+      "id": "S04",
+      "path": "v4.7/source/landmarks_photo.json",
+      "role": "8 anchor ảnh thủ công, correspondence theo mesh riêng; loại trừ vùng che"
+    },
+    {
+      "id": "S05",
+      "path": "AGENTS.md",
+      "role": "NT-01–04, workflow 8 WP và chuẩn Gold"
+    },
+    {
+      "id": "S06",
+      "path": "blender_v53_native/chatgpt_head/PRIMARY_SCULPT_RESEARCH_CHECKPOINT.md",
+      "role": "Bằng chứng thực nghiệm, không phải đặc tả giải phẫu"
+    },
+    {
+      "id": "S07",
+      "path": "blender_v53_native/chatgpt_head/DEFECT_REGISTER.md",
+      "role": "Sai lệch quan sát của baseline"
+    },
+    {
+      "id": "S08",
+      "path": "blender_v53_native/chatgpt_head/INHERITANCE.md",
+      "role": "Ranh giới, QA và phụ thuộc liên lane"
+    },
+    {
+      "id": "S09",
+      "path": "blender_v53_native/bridge/CHATGPT_HEAD_MISSION.md",
+      "role": "Scope đầu, giao diện body, nguồn bất biến"
+    },
+    {
+      "id": "S10",
+      "path": "02_requirements/locked_measurements.md",
+      "role": "Thông số thiết kế thân và giới hạn lịch sử, không suy ra kích thước đầu"
+    },
+    {
+      "id": "S11",
+      "path": "03_references/README.md",
+      "role": "Giới hạn nguồn ảnh và quy tắc bảo mật"
+    },
+    {
+      "id": "S12",
+      "path": "05_versions/DMV_3D_Reconstruction_v4.5/01_source/landmark_fit.json",
+      "role": "Fit lịch sử; lỗi reprojection in-sample không phải độ giống"
+    },
+    {
+      "id": "S13",
+      "path": "blender_v53_native/specs/DMV_HEAD_RESEARCH.md",
+      "ref": "main",
+      "role": "Nghiên cứu chia sẻ, không phải nghiệm thu"
+    }
+  ],
+  "references": [
+    {
+      "asset_id": "primary_identity_origin1",
+      "role": "PRIMARY",
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab",
+      "bytes": 100403,
+      "limitations": [
+        "Một mắt bị tóc che",
+        "Thiếu góc nghiêng/sau",
+        "Camera chưa hiệu chuẩn"
+      ]
+    },
+    {
+      "asset_id": "identity_gold_reference_01",
+      "role": "MANDATORY_SUPPLEMENTAL_VISUAL_TARGET",
+      "sha256": "f03d1e0573e15ed2e5e24b95fcf22cdd7182a1fc6837249ec386aefa60c9a2d8",
+      "bytes": 3057562,
+      "limitations": [
+        "Tóc che một phần",
+        "Trang điểm, ánh sáng, môi hé",
+        "Không có thước đo/camera đã hiệu chuẩn"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "id": "CR-01",
+      "group": "Cranial",
+      "name": "Hình khối hộp sọ",
+      "requirement": "Trán, đỉnh, chẩm tạo hình đầu liền mạch; hình dạng chính xác chưa biết.",
+      "status": "UNKNOWN",
+      "sources": [
+        "S05",
+        "S11"
+      ],
+      "unknown": "Đường trán/đỉnh/chẩm, độ rộng/sâu/cao sọ; tóc che và thiếu ảnh bên/sau.",
+      "wp": [
+        "WP-02",
+        "WP-04"
+      ],
+      "verification": "Front, ±45°, ±90°, rear; chỉ đánh giá hợp lý khi thiếu nguồn."
+    },
+    {
+      "id": "CR-02",
+      "group": "Cranial",
+      "name": "Tỷ lệ đầu và cổ",
+      "requirement": "Giữ tương quan đầu với thân DMV và giao diện cổ; không tự đổi chiều cao.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "unknown": "Kích thước đầu, tỷ lệ đầu/thân thực chưa xác nhận.",
+      "wp": [
+        "WP-02",
+        "WP-05"
+      ],
+      "verification": "Đo mesh và kiểm vùng cổ/thân theo giao diện đã khóa."
+    },
+    {
+      "id": "FA-01",
+      "group": "Facial",
+      "name": "Silhouette khuôn mặt",
+      "requirement": "Mặt trái xoan, đường nét mềm; má chuyển vào hàm và cằm thon tự nhiên.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "unknown": "Đường viền chính xác hai bên bị tóc/pose ảnh hưởng; chiều rộng tuyệt đối chưa biết.",
+      "wp": [
+        "WP-02",
+        "WP-04"
+      ],
+      "verification": "Clay không tóc, so cả hai ảnh nguồn ở góc phù hợp."
+    },
+    {
+      "id": "FA-02",
+      "group": "Facial",
+      "name": "Tương quan các tầng mặt",
+      "requirement": "Tái tạo tương quan mắt, mũi, môi, hàm/cằm theo cả hai ảnh chuẩn; ưu tiên tổng thể.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S01",
+        "S05"
+      ],
+      "unknown": "Tỷ lệ ba tầng, khoảng cách giữa các mốc chưa được duyệt; trán bị che.",
+      "wp": [
+        "WP-02",
+        "WP-04"
+      ],
+      "verification": "Đo tỷ lệ mesh và đánh dấu 2D riêng từng ảnh; không coi là số đo 3D."
+    },
+    {
+      "id": "FA-03",
+      "group": "Facial",
+      "name": "Mắt, khóe mắt",
+      "requirement": "Mắt có dáng hạnh nhân, tương đối to theo hồ sơ v002; hình dáng mí và khóe đặc trưng cần giữ.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "unknown": "Độ mở trung tính, độ nghiêng khóe, khoảng cách hai mắt, phần bị che; eyeliner và biểu cảm gây nhiễu.",
+      "wp": [
+        "WP-03",
+        "WP-04"
+      ],
+      "verification": "Front/¾, cận mắt; tách ảnh hưởng giác mạc, mi và vật liệu."
+    },
+    {
+      "id": "FA-04",
+      "group": "Facial",
+      "name": "Mày và vùng ổ mắt",
+      "requirement": "Mày tự nhiên, cong nhẹ trong Gold; không đồng nhất nét vẽ mày với hình khối xương.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S05"
+      ],
+      "unknown": "Độ dày thật, chân mày bị che, độ nhô cung mày.",
+      "wp": [
+        "WP-03",
+        "WP-04"
+      ],
+      "verification": "Clay và vật liệu chẩn đoán; đối chiếu vùng thấy rõ."
+    },
+    {
+      "id": "FA-05",
+      "group": "Facial",
+      "name": "Mũi",
+      "requirement": "Mũi thanh, đầu mũi tròn mềm, cánh mũi và lỗ mũi có chuyển tiếp tự nhiên.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "unknown": "Độ nhô sống/đầu, chiều rộng thật, profile và mặt dưới.",
+      "wp": [
+        "WP-03",
+        "WP-04"
+      ],
+      "verification": "Front/¾/profile, không suy chiều sâu từ ảnh chính diện."
+    },
+    {
+      "id": "FA-06",
+      "group": "Facial",
+      "name": "Môi và nhân trung",
+      "requirement": "Môi đầy, cung Cupid và viền môi rõ; trong Gold môi hé, không khóa trạng thái đó vào neutral.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "unknown": "Độ dày/chiều rộng/độ nhô neutral, độ sâu nhân trung, hình học khóe và đường khép môi.",
+      "wp": [
+        "WP-03",
+        "WP-04"
+      ],
+      "verification": "Clay cận môi, vật liệu phân biệt viền; so hình dáng trước độ nhô."
+    },
+    {
+      "id": "FA-07",
+      "group": "Facial",
+      "name": "Má và tầng giữa",
+      "requirement": "Má có thể tích mềm, chuyển tiếp dưới mắt, rãnh cạnh mũi và hàm tự nhiên.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S05"
+      ],
+      "unknown": "Phân bố mô mềm và độ nhô gò má chưa đo; ánh sáng/má hồng gây nhiễu.",
+      "wp": [
+        "WP-02",
+        "WP-03",
+        "WP-04"
+      ],
+      "verification": "So nhiều góc và mặt cắt mesh; không dùng biên màu làm biên hình học."
+    },
+    {
+      "id": "FA-08",
+      "group": "Facial",
+      "name": "Hàm, cằm",
+      "requirement": "Đường hàm thu mềm về cằm, tránh khối nặng hoặc rãnh gãy dưới cằm.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S05",
+        "S07"
+      ],
+      "unknown": "Góc hàm, độ sâu cằm, mặt dưới hàm bị che/pose; không đặt số đo.",
+      "wp": [
+        "WP-02",
+        "WP-04"
+      ],
+      "verification": "Front, ¾, profile; kiểm silhouette và chuyển tiếp cổ."
+    },
+    {
+      "id": "FA-09",
+      "group": "Facial",
+      "name": "Bất đối xứng",
+      "requirement": "Giữ đặc điểm bất đối xứng quan sát được nếu có đủ chứng cứ; không cưỡng ép đối xứng hay nhân bản mắt bị che.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S04",
+        "S05"
+      ],
+      "unknown": "Bất đối xứng hình học neutral chưa xác định; tóc/roll/gaze có thể tạo chênh lệch biểu kiến.",
+      "wp": [
+        "WP-04"
+      ],
+      "verification": "Đối chiếu hai nguồn, ghi vùng che và độ tin cậy từng bên."
+    },
+    {
+      "id": "AN-01",
+      "group": "Anatomical",
+      "name": "Nhãn cầu, giác mạc, mí, mi",
+      "requirement": "Các thành phần độc lập về cấu trúc; mí ôm cầu mắt, mi bám da, không giao cắt ngoài chủ ý.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "unknown": "Bán kính/vị trí mục tiêu, độ dày mí và chân mi neutral chưa duyệt.",
+      "wp": [
+        "WP-03",
+        "WP-05",
+        "WP-06"
+      ],
+      "verification": "BVH/contact, normal/topology, lash mapping lại, test blink và gaze."
+    },
+    {
+      "id": "AN-02",
+      "group": "Anatomical",
+      "name": "Khoang miệng, hàm, răng, lưỡi",
+      "requirement": "Cần cấu trúc hợp lý để mở hàm, cười lộ răng; không coi thiếu mesh tên rõ là đã an toàn.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S05",
+        "S06",
+        "S09"
+      ],
+      "unknown": "Khoang miệng hiện chưa kiểm chứng đầy đủ; cấu trúc răng/lưỡi và khớp hàm chưa xác định.",
+      "wp": [
+        "WP-05",
+        "WP-06"
+      ],
+      "verification": "Inventory thực tế, test va chạm/răng/môi, mở hàm và reset."
+    },
+    {
+      "id": "AN-03",
+      "group": "Anatomical",
+      "name": "Tai, thái dương, da đầu",
+      "requirement": "Cấu tạo và chuyển tiếp hợp lý, bảo toàn liên kết với đầu/cổ; không suy hình tai từ tóc che.",
+      "status": "UNKNOWN",
+      "sources": [
+        "S05",
+        "S09",
+        "S11"
+      ],
+      "unknown": "Hình tai, góc tai, thái dương, scalp và chân tóc chính xác.",
+      "wp": [
+        "WP-02",
+        "WP-03",
+        "WP-07"
+      ],
+      "verification": "Góc nghiêng/sau và kiểm giao cắt; cần ảnh rõ để xác nhận nhận diện."
+    },
+    {
+      "id": "SU-01",
+      "group": "Surface",
+      "name": "Da và màu sắc",
+      "requirement": "Hồ sơ v002 mô tả tông sáng ấm, đồng đều; Gold cho thấy kết cấu da tự nhiên, highlight và sắc hồng.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "unknown": "Albedo thật, roughness, SSS, pore map, màu dưới ánh sáng trung tính chưa xác định.",
+      "wp": [
+        "WP-04",
+        "WP-08"
+      ],
+      "verification": "So clay riêng, render vật liệu riêng; không bake highlight/trang điểm thành mesh."
+    },
+    {
+      "id": "SU-02",
+      "group": "Surface",
+      "name": "Mống mắt, môi, trang điểm",
+      "requirement": "Gold có mắt nâu sẫm biểu kiến, mi đậm, môi hồng đỏ; đây là appearance tham chiếu, không phải màu vật lý đã đo.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S05"
+      ],
+      "unknown": "Màu vật lý, makeup mặc định, texture và các dấu bề mặt chưa duyệt.",
+      "wp": [
+        "WP-04",
+        "WP-08"
+      ],
+      "verification": "Render kiểm soát ánh sáng, vật liệu tách rời; không dùng ảnh nguồn công khai."
+    },
+    {
+      "id": "EX-01",
+      "group": "Expression",
+      "name": "Identity Core trung tính",
+      "requirement": "Một hình dạng neutral duy nhất có thể tái lập; biểu cảm ảnh gốc không được bake cứng vào core.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S05",
+        "S09"
+      ],
+      "unknown": "Neutral mesh được chủ dự án duyệt chưa có.",
+      "wp": [
+        "WP-04",
+        "WP-05",
+        "WP-06"
+      ],
+      "verification": "NT-01 và reset hình học/rig theo QA."
+    },
+    {
+      "id": "EX-02",
+      "group": "Expression",
+      "name": "Biểu cảm biến đổi",
+      "requirement": "Nhắm mắt, cười nhẹ, cười lộ răng, nhíu mày, mở hàm vừa/lớn; vẫn nhận ra DMV.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S05"
+      ],
+      "unknown": "Rig và độ biến dạng các biểu cảm chưa được nghiệm thu.",
+      "wp": [
+        "WP-06"
+      ],
+      "verification": "NT-02: front/¾, contact, topology, reset; không tái dùng index evaluated theo pose."
+    },
+    {
+      "id": "HA-01",
+      "group": "Hair",
+      "name": "Tóc và chân tóc",
+      "requirement": "v002 mô tả tóc dài qua vai, nâu đen, uốn nhẹ; Gold tóc tối gần thẳng. Kiểu tóc là biến thể, không đổi Identity Core.",
+      "status": "OBSERVED",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "unknown": "Đường chân tóc/scalp thật, kiểu tóc chuẩn cuối cùng chưa chốt.",
+      "wp": [
+        "WP-07"
+      ],
+      "verification": "NT-03: tắt tóc, tóc chuẩn, kiểu khác, cùng camera/ánh sáng/biểu cảm."
+    },
+    {
+      "id": "HA-02",
+      "group": "Hair",
+      "name": "Tách hệ tóc",
+      "requirement": "Groom bám scalp, không xuyên trán/tai/gáy ngoài tiếp xúc chủ ý, không đổi mặt hay mắt.",
+      "status": "LOCKED_RULE",
+      "sources": [
+        "S05",
+        "S09"
+      ],
+      "unknown": "Mapping chân tóc và clearance qua biểu cảm/pose chưa nghiệm thu.",
+      "wp": [
+        "WP-07",
+        "WP-08"
+      ],
+      "verification": "NT-03/04, hash/mesh mapping tương thích và kiểm va chạm."
+    }
+  ],
+  "unresolved_metrics": [
+    {
+      "id": "M01",
+      "name": "Chiều rộng/cao/sâu hộp sọ",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M02",
+      "name": "Chiều cao đầu và tỷ lệ đầu/thân",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M03",
+      "name": "Tỷ lệ các tầng khuôn mặt",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M04",
+      "name": "Khoảng cách hai mắt và chiều dài khe mi từng bên",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M05",
+      "name": "Độ mở khe mi trung tính và độ nghiêng khóe",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M06",
+      "name": "Chiều rộng mũi, chiều cao và độ nhô đầu mũi",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M07",
+      "name": "Chiều rộng miệng, độ dày môi và tỷ lệ môi trên/dưới neutral",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M08",
+      "name": "Độ nhô gò má và chiều rộng mặt",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M09",
+      "name": "Chiều rộng hàm, độ cao và độ nhô cằm",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M10",
+      "name": "Độ bất đối xứng neutral",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M11",
+      "name": "Bán kính/vị trí nhãn cầu, bề dày mí và giác mạc",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M12",
+      "name": "Hình học tai, scalp và chân tóc",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    },
+    {
+      "id": "M13",
+      "name": "Khoang miệng, răng, lưỡi và trục hàm",
+      "target": null,
+      "unit": null,
+      "tolerance": null,
+      "status": "UNKNOWN",
+      "rule": "Không khóa khi chưa có nguồn phù hợp và chủ dự án xác nhận; ghi rõ đơn vị, mốc đo, camera/mesh, phiên bản, độ tin cậy."
+    }
+  ],
+  "historical_landmarks": [
+    {
+      "source": "S03",
+      "count": 8,
+      "status": "ESTIMATED",
+      "coordinate_system": "meters; Z up, -Y forward",
+      "use": "Đọc nguyên bản theo source; không copy sang locked target, không reuse index."
+    },
+    {
+      "source": "S04",
+      "count": 8,
+      "status": "ESTIMATED",
+      "coordinate_system": "image pixels, mesh correspondence zero-based tied to source mesh blob",
+      "use": "Chỉ dùng khi source mesh/camera phù hợp; far eye excluded; mirror partners inferred."
+    },
+    {
+      "source": "S12",
+      "status": "ESTIMATED",
+      "use": "Reprojection in-sample; không dùng làm nhận diện hoặc dung sai."
+    }
+  ],
+  "interface": {
+    "source": "S08,S09,S10",
+    "units": "m",
+    "up": "+Z",
+    "forward": "-Y",
+    "native_body_head_edit_min_z_exclusive_m": 1.39,
+    "frozen_neck_band_m": [
+      1.36,
+      1.39
+    ],
+    "native_body_crown_frozen_z_gte_m": 1.645,
+    "frozen_delta_max_m": 0.000003,
+    "legacy_v44_body_frozen_below_z_m": 1.398,
+    "notes": "Hai ranh giới thuộc hai phiên bản/quy trình khác nhau; không tự hòa giải hoặc nới khóa. Giữ body, armature rest/world, baseline v791 và topology hiện hành; index chỉ dùng khi kiểm đúng neutral mesh, không giả định ổn định theo pose."
+  },
+  "research_control": {
+    "status": "PROVISIONAL_NOT_APPROVED",
+    "candidate": "SS04C",
+    "combined_delta_sha256": "39862793318f2ad31c7288fe7e094eca22cb6372836c9f16a45ef9d1667ba746",
+    "latest_reviewed": "IR07",
+    "current_run_at_intake": 48239974315,
+    "notes": "IR03/IR04B/IR05/IR06 không được chọn thay thế; IR07 cho thấy camera không giải quyết hết sai lệch; IR08 chưa được đánh giá khi soạn. Không dùng tham số thử nghiệm làm kích thước DNA."
+  },
+  "gates": [
+    {
+      "id": "NT-01",
+      "wp": "WP-04/WP-05",
+      "criteria": "Neutral giống cả hai nguồn, clay không tóc và góc nguồn, front/±45°/±90°; kiểm hình học, chủ dự án duyệt nhận diện trước WP-05; NT-01 hoàn tất tại WP-05.",
+      "status": "NOT_PASSED"
+    },
+    {
+      "id": "NT-02",
+      "wp": "WP-06",
+      "criteria": "Các biểu cảm bắt buộc đúng giải phẫu, không lỗi mesh/contact ngoài chủ ý, reset đúng neutral.",
+      "status": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "NT-03",
+      "wp": "WP-07",
+      "criteria": "Ba trạng thái tóc cùng camera, ánh sáng, biểu cảm; không đổi identity core, chân tóc bám và clearance hợp lý.",
+      "status": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "NT-04",
+      "wp": "WP-08",
+      "criteria": "Mở lại .blend, thử biểu cảm với hai kiểu tóc, reset, kiểm phụ thuộc và chủ dự án chốt Master.",
+      "status": "NOT_ESTABLISHED"
+    }
+  ],
+  "workflow_rule": "Mỗi vòng nêu ID DNA, nguồn, vùng tác động, giả thuyết, phiên bản control, QA, render đa góc, so cả hai nguồn, quyết định, điểm chưa biết và owner sign-off; nếu thiếu bằng chứng dừng thay đổi phụ thuộc. Không tự promote, không công khai ảnh/mesh, không merge main, không bật lịch.",
+  "review_record": {
+    "owner_approval": null,
+    "approved_at": null,
+    "open_issues": [
+      "Chưa có số đo đầu 3D thật hoặc bộ ảnh neutral đa góc đủ rõ",
+      "Chưa có nhận diện trung tính được duyệt",
+      "Nguồn local FACE009 cần tương thích trước sử dụng",
+      "Khoang miệng và rig biểu cảm chưa nghiệm thu",
+      "Camera ảnh gốc chưa hiệu chuẩn"
+    ],
+    "next": "Đọc kết quả IR08 khi hoàn tất; lập bảng sai lệch theo ID DNA, ưu tiên tổng thể trước chi tiết. Chủ dự án duyệt bộ đặc tả và mọi target số mới."
+  }
+}
