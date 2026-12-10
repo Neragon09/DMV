@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_PIN",
+  "version": "5.3.0",
+  "build_hash": "02f0899d78e3",
+  "platform": "linux-x64",
+  "archive": "blender-5.3.0-linux-x64.tar.xz",
+  "checksum_file": "blender-5.3.0.sha256",
+  "archive_sha256": "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05",
+  "checksum_file_sha256": "94f6b7fddba74a12b39a18b8f0b5ddb2859a0f5db825001335a9ca6705665f5d",
+  "release_tag": "blender-runtime-5.3.0",
+  "official_base": "https://download.blender.org/release/Blender5.3",
+  "policy": "Pin archive SHA256 from trusted official checksum evidence before executing. Release is transport, not independent authenticity proof. Never fall back to unverified binary.",
+  "archive_bytes": 406944100,
+  "checksum_file_bytes": 777,
+  "provenance": {
+    "transport": "Owner-provided GitHub Release blender-runtime-5.3.0, asset metadata digest",
+    "archive_corroboration": [
+      "https://openbenchmarking.org/innhold/35d3def6fa33c2eccb510f37cd9ee43eb17bda20",
+      "https://hub.docker.com/layers/blendergrid/blender/5.3.0/images/sha256-801231482422af65d2f21df7de43e34d4ac8a6527ba8a3a10b6c48f2847dce2d"
+    ],
+    "checksum_file": "Owner-provided checksum file metadata; official endpoint inaccessible independently. Bootstrap must verify actual checksum file bytes and matching archive entry before executing.",
+    "status": "Pinned with independent third-party archive corroboration; actual runner byte checks pending"
+  }
+}

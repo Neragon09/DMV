@@ -38,6 +38,17 @@
       "sha256": "D8F74BF5B748A7491E5FCE0B449316584F632BDCF96D58C5D6D99A4A3969A614",
       "description": "Active measurement & design specification (165 cm, 49 kg metadata, 92-58-94 cm)",
       "storage_note": "Stored locally / Google Drive (excluded from Git)"
+    },
+    {
+      "id": "identity_gold_reference_01",
+      "file_name": "DMV_IDENTITY_GOLD_REFERENCE_01.png",
+      "original_file_name": "DMV_face_origin_06_night_front_crop(2).png",
+      "bytes": 3057562,
+      "sha256": "F03D1E0573E15ED2E5E24B95FCF22CDD7182A1FC6837249EC386AEFA60C9A2D8",
+      "description": "Owner-provided supplementary mandatory facial identity and visual-quality target, confirmed 2026-12-09; preserves Origin (1).",
+      "storage_note": "Private Google Drive DMV_3D_MASTER folder, owner-only at verification; excluded from Git. Retrieve via authorized Drive, verify SHA-256. No public sharing or CI upload.",
+      "source": "Project owner supplied original PNG in chat on 2026-12-09",
+      "verification_note": "Metadata inherited from archived Head commit b2a4a3e9fc12f4e2fa53d72bb5a7eeb103256fa7; asset bytes, Drive permissions and availability not reverified during selective integration."
     }
   ]
 }

@@ -55,3 +55,15 @@ Mục tiêu: một Identity Core trung tính đúng nhận diện DMV Origin (1)
 Quy tắc thực thi: kiểm hình học cơ bản ngay khi nặn, giữ tất cả QA hiện hành, tránh tối ưu chi tiết khi primary form chưa ổn. Mỗi vòng nêu giả thuyết, phạm vi, nguồn, tham số thử nghiệm, kiểm hình học, render nhiều góc và quyết định dựa trên bằng chứng. Không coi tham số thử là số đo giải phẫu. Không giả định index evaluated mesh ổn định theo pose. Không tự chuyển WP khi đầu ra chưa đủ bằng chứng. Chủ dự án duyệt nhận diện và Master. Giữ baseline v791 bất biến, tách nhánh phát triển khỏi main, một heavy job mỗi lần trong cùng lane. Chỉ tích hợp thay đổi đã được đánh giá và được chủ dự án cho phép; không xuất nguồn riêng tư lên repo công khai. Không thay đổi lịch tự động hay quyền của lane khác.
 
 Tài liệu nghiên cứu tham khảo (không phải nghiệm thu): [DMV_HEAD_RESEARCH.md](blender_v53_native/specs/DMV_HEAD_RESEARCH.md). Các kết quả thử nghiệm không thay thế bản build được duyệt.
+
+## Tài liệu Head hiện hành sau chắt lọc
+
+Đọc [Head DNA v002](blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v002.md), [JSON](blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v002.json) và [bàn giao nghiên cứu](blender_v53_native/specs/DMV_HEAD_RESEARCH.md). DNA là draft; các tỷ lệ, mô tả giải phẫu và ngưỡng mới còn CXM, không ghi đè các quy định đã chốt. Tên thư mục `chatgpt_head` không quy định nhánh làm việc. Dùng nhánh mới từ main cho phát triển tiếp và chỉ tích hợp trong phạm vi được chủ dự án cho phép.
+
+### Chuẩn nhận diện bổ sung
+
+Giữ Origin (1) là nguồn nhận diện ưu tiên. Đối chiếu thêm `DMV_IDENTITY_GOLD_REFERENCE_01.png`, asset `identity_gold_reference_01` trong [manifest](blender_v53_native/BINARY_ASSETS_MANIFEST.json), theo chỉ thị chủ dự án được ghi nhận trong nhánh lưu trữ ngày 2026-12-09. Kiểm hash trước khi sử dụng; không thay hoặc sửa Origin (1), không đưa ảnh hay URL riêng tư lên Git/CI công khai. Crop local REF-06C có hash khác Gold; quan hệ thị giác giữa hai tệp còn CXM.
+
+Khi WP-04/NT-01, đối chiếu cả hai nguồn đã kiểm hash về tỷ lệ tổng thể, mắt–mũi–miệng, mí/khóe mắt, đầu/cánh mũi, môi, má, hàm/cằm. Tách hình học khỏi tóc che, trang điểm, ánh sáng và biểu cảm; không lấy ảnh hé môi làm yêu cầu neutral mở miệng. Dùng clay không tóc để kiểm hình khối và render vật liệu phù hợp để kiểm chất lượng thị giác, rồi kiểm nhận diện qua NT-02–04. Chủ dự án duyệt neutral trước WP-05 và quyết định Master. Giữ mọi QA hiện hành; không tự bật lịch.
+
+Phê duyệt chắt lọc code/tài liệu không đồng nghĩa phê duyệt DNA, nhận diện, facial rig, hair system hoặc Master. Trạng thái và hạn chế bằng chứng nằm trong tài liệu bàn giao nghiên cứu; không dùng checkpoint cũ làm trạng thái vĩnh viễn.

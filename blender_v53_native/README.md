@@ -54,3 +54,11 @@
   ```powershell
   python 02_Masters/Models/DMV/tools/run_dmv_workload.py
   ```
+
+## DMV Head — bộ nghiên cứu được giữ lại
+
+Đọc [bàn giao Head](specs/DMV_HEAD_RESEARCH.md) để biết kết luận, phương án đã loại, giới hạn bằng chứng và bước tiếp nhận. [Head DNA v002](chatgpt_head/DMV_HEAD_DNA_v002.md) / [JSON](chatgpt_head/DMV_HEAD_DNA_v002.json) là draft; các số liệu mới còn CXM. [Công cụ QA và runtime](chatgpt_head/runtime/README.md) cung cấp test offline và bootstrap Linux có pin hash.
+
+Quy định nghiệm thu NT-01–04 và workflow WP-01–08 lấy từ [AGENTS.md](../AGENTS.md). Việc tiếp nhận code/tài liệu không xác nhận nhận diện hoặc Master. Các nguồn `02_Masters/...` trong DNA thuộc workspace cha, không có sẵn trong clone độc lập.
+
+Nhánh Head cũ được lưu tại [tag archive/chatgpt-head-20261210](https://github.com/Neragon09/DMV/tree/archive/chatgpt-head-20261210). Tên thư mục `chatgpt_head/` được giữ để ổn định đường dẫn; không yêu cầu duy trì nhánh cùng tên. Đợt chắt lọc không nhập workflow thử nghiệm, Body v005/v006, ảnh, mesh hoặc `.blend`.
