@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "cli": "C:\\Users\\admin\\.gemini\\bin\\agy.exe",
+  "runtime": ".runtime/dmv_collaboration/gemini_bridge/managed",
+  "verified_test_model": "gemini-4-neon-low",
+  "proof": ".runtime/dmv_collaboration/gemini_bridge/bridge_20261202_235554_b02ef8/loop_verification.json",
+  "rules": [
+    "Oci owns task definitions and acceptance; Gemini submits READY_FOR_REVIEW only.",
+    "No --dangerously-skip-permissions and no wildcard command allow rule. Per-session settings only.",
+    "Native CLI optional terminal sandbox prevented the tested calculator on this machine. Successful test used exact command grants without that optional sandbox; filesystem boundaries are not OS-enforced by this controller.",
+    "Do not trust exit 0 or status SUCCESS alone. Require response, no denied actions, expected conversation and expected artifacts; visual/geometry acceptance is a separate Oci review.",
+    "Blender children still use shared per-job resource scheduler as gemini_worker. Keep one writer per lane.",
+    "Do not resume body/head production work merely because this communication test passed.",
+    "Gemini produces head/body/cloth/integration; Oci only coordinates and independently checks.",
+    "Continuity journal blocks duplicate dispatch, unreviewed next task, stale artifacts and changed inputs. No automatic quota probes with model calls."
+  ],
+  "continuity": ".runtime/dmv_collaboration/continuity/state.json",
+  "workflow": "P1_DMV_Model/02_Specs_Briefs/DMV_WORKLOAD.md",
+  "model_profiles": {
+    "light": {
+      "model": "gemini-4-neon-low",
+      "effort": "low"
+    },
+    "difficult": {
+      "model": "gemini-4-neon-high",
+      "effort": "high"
+    }
+  },
+  "continuity_policy": {
+    "single_executor": true,
+    "coordinator_lease_seconds": 900,
+    "observer_poll_seconds": 10,
+    "observer_lifetime_seconds": 3600,
+    "automatic_ai_retries": false,
+    "pause_requires_explicit_resume": true
+  },
+  "workflow_documents": {
+    "task_template": "P1_DMV_Model/02_Specs_Briefs/DMV_TASK_TEMPLATE.md",
+    "handoff_checklist": "P1_DMV_Model/02_Specs_Briefs/DMV_HANDOFF_CHECKLIST.md",
+    "qa_reuse": "P1_DMV_Model/02_Specs_Briefs/DMV_QA_REUSE.json",
+    "resume_plan": "P1_DMV_Model/02_Specs_Briefs/DMV_RESUME_PLAN.json"
+  }
+}

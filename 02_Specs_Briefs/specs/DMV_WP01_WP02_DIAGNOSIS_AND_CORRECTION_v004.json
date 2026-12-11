@@ -1,0 +1,71 @@
+{
+  "report_id": "DMV_WP01_WP02_DIAGNOSIS_AND_CORRECTION",
+  "version": "v004",
+  "created_local": "2026-12-09",
+  "wp01_data_integrity_audit": {
+    "audited_artifacts": [
+      "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v003.json",
+      "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_TECH_STANDARD_v002.json",
+      "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_ACCEPTANCE_v002.json",
+      "P1_DMV_Model/02_Specs_Briefs/specs/DMV_LANDMARK_ATLAS_v003.json",
+      "P1_DMV_Model/02_Specs_Briefs/specs/DMV_CROSS_SECTION_ATLAS_v003.json",
+      "P1_DMV_Model/02_Specs_Briefs/tools/dmv_legacy_tools/audit_dmv_body_dna_v003.py"
+    ],
+    "inconsistencies_found": [
+      {
+        "id": "INT-01",
+        "finding": "DMV_LANDMARK_ATLAS_v003.json & DMV_CROSS_SECTION_ATLAS_v003.json still held Observed Values extracted from v002.blend after v003.blend was built.",
+        "resolution": "Re-separate strictly in v004: Observed values always carry explicit candidate version tag (OBS_V002 vs OBS_V003); Target Geometry separated into DMV_TARGET_GEOMETRY_ATLAS_v004.json."
+      },
+      {
+        "id": "INT-02",
+        "finding": "DMV_BODY_ACCEPTANCE_v002.json still listed 4 stress poses (missing Hip_Tilt_Hand_On_Hip) and did not require true 3D volume drift or surface strain metrics.",
+        "resolution": "Upgraded Dynamic Validation in WP-06 (validate_dmv_dynamic_v004.py) with continuous multi-step joint sweeps, signed tetrahedral volume drift, edge stretch strain, and aspect ratio degradation."
+      },
+      {
+        "id": "INT-03",
+        "finding": "DMV_BODY_DNA_v003.json cited average human crural index [0.80, 0.88] without reconciling DMV's long-leg fashion proportion (v005 knee Z ~ 47-49.5 cm).",
+        "resolution": "Reconciled in WP-02: DMV Target Crural Index set to [0.85, 0.94] (strictly < 1.00, femur > tibia) with status CXM_DESIGN_TARGET_PROVISIONAL so long-leg identity is preserved."
+      },
+      {
+        "id": "INT-04",
+        "finding": "CONF-09 / CXM-08 (unitard sleeve length) resolved by Gon (2026-12-09: short sleeves), implemented in v003.blend and synced across Tech Standard.",
+        "resolution": "VERIFIED_CLOSED."
+      }
+    ]
+  },
+  "wp02_anatomical_correction_before_after": {
+    "anomaly_investigated": "v002 Femur 37.38 cm vs Tibia 46.13 cm (Crural Index = 1.234)",
+    "root_cause_decomposition": {
+      "measurement_protocol_error": "RULED OUT — 3D Euclidean (37.38 / 46.13 = 1.234) and vertical dZ (37.20 / 46.00 = 1.237) agreed within 0.3%.",
+      "ankle_bone_error": "RULED OUT — foot_l.head in v002 was at Z = 6.98 cm (4.2% height), anatomically accurate for malleolus.",
+      "hip_bone_error": "RULED OUT — thigh_l.head in v002 was at Z = 90.18 cm (54.7% height), consistent with DMV's long-leg silhouette.",
+      "primary_cause_bone_and_mesh_error": "CONFIRMED — calf_l.head (knee joint) and surrounding knee mesh in v002 were displaced ~5.8 cm too high (Z = 52.98 cm = 32.1% height) due to prior leg-elongation stretching, inverting femur < tibia."
+    },
+    "before_v002_observed": {
+      "height_final_cm": 164.76,
+      "waist_cm": 58.87,
+      "thigh_l_head_z_cm": 90.18,
+      "calf_l_head_z_cm": 52.98,
+      "foot_l_head_z_cm": 6.98,
+      "femur_cm": 37.38,
+      "tibia_cm": 46.13,
+      "crural_index": 1.234,
+      "medial_bust_arm_bleed": 0.1887,
+      "neutral_bvh_overlaps": 2068
+    },
+    "after_v003_observed": {
+      "height_final_cm": 165.00,
+      "waist_cm": 57.97,
+      "thigh_l_head_z_cm": 90.42,
+      "calf_l_head_z_cm": 47.22,
+      "foot_l_head_z_cm": 7.24,
+      "femur_cm": 43.36,
+      "tibia_cm": 40.13,
+      "crural_index": 0.926,
+      "medial_bust_arm_bleed": 0.0000,
+      "neutral_bvh_overlaps": 0
+    },
+    "identity_preservation_verdict": "Correction lowered knee joint from 52.98 cm to 47.22 cm (28.6% height), resolving anatomical inversion (femur 43.36 > tibia 40.13 cm) while preserving DMV's 165.00 cm height, 75.80 cm inseam, 90.42 cm hip joint, and sleek long-leg fashion aesthetic without mechanically forcing average-human 0.80 short calves."
+  }
+}

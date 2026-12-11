@@ -1,0 +1,87 @@
+{
+  "ledger_id": "DMV_DATA_CONFLICT_LEDGER",
+  "version": "v003",
+  "created_local": "2026-12-09",
+  "conflicts": [
+    {
+      "conflict_id": "CONF-01",
+      "origin_version": "v001",
+      "attribute_id": "CS_BUST_WIDTH_X",
+      "summary": "v001 FRONT width at Z=120-124 cm (39.57-40.20 cm) included arms/sleeves, contradicting shoulder width [35-38 cm].",
+      "resolution": "Reclassified as 2D full-silhouette width including arms; torso-only bust width separated via M4 protocol and kept CXM.",
+      "status": "RESOLVED_IN_SCHEMA_CXM_OPEN"
+    },
+    {
+      "conflict_id": "CONF-02",
+      "origin_version": "v001",
+      "attribute_id": "CS_BUST_DEPTH_Y",
+      "summary": "v001 RIGHT profile depth at Z=120 cm (29.43 cm) included hanging back hair, inflating AP depth by ~3-4 cm.",
+      "resolution": "Reclassified as 2D silhouette depth with hair occlusion; hair-free torso AP depth separated and kept CXM.",
+      "status": "RESOLVED_IN_SCHEMA_CXM_OPEN"
+    },
+    {
+      "conflict_id": "CONF-03",
+      "origin_version": "v001/v002",
+      "attribute_id": "ANT_INSEAM_CM",
+      "summary": "AI infographic claims 80-83 cm (48.5-50.3% of 165 cm); v001 used [75-80 cm]; v002 shifted to [74.5-79.0 cm]; observed v002 mesh = 74.43 cm.",
+      "resolution": "Kept strictly CXM; Target Value remains unverified provisional range [74.5, 79.0] cm; Observed Value recorded separately from mesh.",
+      "status": "OPEN_CXM"
+    },
+    {
+      "conflict_id": "CONF-04",
+      "origin_version": "v001/v002",
+      "attribute_id": "ANT_HEAD_TO_BODY_RATIO",
+      "summary": "AI sheet shows 6.6 heads vs ~7.2-7.5 heads visually in v005; Head Lane (Z > 1.39 m) is outside Body Lane scope.",
+      "resolution": "Excluded from Body Lane hard gates; logged as CXM pending Head Lane merge.",
+      "status": "OUT_OF_BODY_LANE_CXM"
+    },
+    {
+      "conflict_id": "CONF-05",
+      "origin_version": "v001/v002",
+      "attribute_id": "ANT_UNDERBUST_CM",
+      "summary": "DMV_profile_v002.json lists bra band/cup as null, while Gon authorized 73-77 cm on 2026-12-08 as a temporary build assumption.",
+      "resolution": "Governed as design_lock_status=PROVISIONAL_BUILD_ASSUMPTION, verification_status=CXM; never reported as physical bra size.",
+      "status": "OPEN_CXM"
+    },
+    {
+      "conflict_id": "CONF-06",
+      "origin_version": "v002",
+      "attribute_id": "ANT_SHOULDER_WIDTH_CM",
+      "summary": "v001 listed [35.0, 38.0] cm; v002 widened silently to [35.0, 38.5] cm without change log.",
+      "resolution": "Logged drift; retained [35.0, 38.5] cm strictly as CXM provisional range pending anatomical biacromial vs bideltoid confirmation.",
+      "status": "OPEN_CXM"
+    },
+    {
+      "conflict_id": "CONF-07",
+      "origin_version": "v002",
+      "attribute_id": "PROTOCOL_SUBSURF_HEIGHT_AND_IMF_SLICE",
+      "summary": "v002 mesh height was 165.00 cm pre-subsurf vs 164.76 cm post-subsurf; v002 underbust min-scan [110-116 cm] dropped to Z=110.0 cm (70.70 cm, upper waist) instead of true IMF.",
+      "resolution": "Standardized in WP-02 Measurement Protocol v003: dual-reporting PRE_SUBSURF_DEFORMED & FINAL_EVALUATED_MESH; underbust measured at anatomical IMF Z-level (derived from bust apex inferior slope, Z in [112.0, 115.5] cm).",
+      "status": "RESOLVED_IN_WP02"
+    },
+    {
+      "conflict_id": "CONF-08",
+      "origin_version": "v002",
+      "attribute_id": "DYN_POSE_REFERENCE_MAPPING",
+      "summary": "v002 replaced v001 'hip_tilt_hand_on_hip' with 'elbow_bend_90' on Elegant Gray Jumpsuit Studio Portrait.png.",
+      "resolution": "Restored 'hip_tilt_hand_on_hip' as dedicated Pose #3 alongside 'elbow_bend_90' (Pose #2) in v003 Layer 09.",
+      "status": "RESOLVED_IN_V003"
+    },
+    {
+      "conflict_id": "CONF-09",
+      "origin_version": "v001 vs TECH_v002",
+      "attribute_id": "TECH_UNITARD_SLEEVE_LENGTH",
+      "summary": "v001 pillar_5 specified 'short upper-arm sleeves' matching ghost mannequin ref; TECH_STANDARD_v002 wrote 'long sleeve' matching v002 mesh.",
+      "resolution": "RESOLVED BY GON (2026-12-09): Calibration unitard uses SHORT UPPER-ARM SLEEVES matching DMV_unitard_gray_ghost_mannequin.jpg.",
+      "status": "RESOLVED_BY_GON"
+    },
+    {
+      "conflict_id": "CONF-10",
+      "origin_version": "v002",
+      "attribute_id": "BIO_MEDIAL_BUST_WEIGHT_BLEED_ROI",
+      "summary": "v002 auditor checked raw bounding box |X|<0.13 m, Z in [1.10,1.28] m without torso vertex masking, catching inner upper-arm/axilla vertices (weight=1.0).",
+      "resolution": "Fixed in WP-02 & WP-11: medial bust weight audit filters strictly to torso-assigned vertices (excluding upperarm/lowerarm dominant groups) and reports lateral axilla boundary separately.",
+      "status": "RESOLVED_IN_WP02_WP11"
+    }
+  ]
+}

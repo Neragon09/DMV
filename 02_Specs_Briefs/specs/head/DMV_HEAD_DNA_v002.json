@@ -1,0 +1,478 @@
+{
+  "spec_id": "DMV_HEAD_DNA",
+  "version": "v002",
+  "editorial_revision": 5,
+  "status": "DRAFT_PENDING_OWNER_REVIEW",
+  "document_role": "Research data appendix only; requirements, workflow and acceptance criteria are in authoritative_document.",
+  "authoritative_document": "P1_DMV_Model/02_Specs_Briefs/specs/head/DMV_HEAD_DNA_v002.md",
+  "reference_authority": "P1_DMV_Model/01_References/INDEX.md",
+  "source_provenance": {
+    "repository": "Neragon09/DMV",
+    "source_commit": "b2a4a3e9fc12f4e2fa53d72bb5a7eeb103256fa7",
+    "archive_tag": "archive/chatgpt-head-20261210",
+    "source_json": "https://github.com/Neragon09/DMV/blob/b2a4a3e9fc12f4e2fa53d72bb5a7eeb103256fa7/blender_v53_native/chatgpt_head/DMV_HEAD_DNA_v002.json",
+    "editorial_scope": "Consolidation only; no new measurement, neutral identity or Master approval."
+  },
+  "measurement_receipts": {
+    "status": "CXM_UNVERIFIED_REPORTED_2D_RATIO",
+    "measurement_script": null,
+    "raw_landmark_receipt": null,
+    "reported_method": "Archived draft reports MediaPipe FaceLandmarker 478, image rotation along #468 -> #473 and IPD normalization; not reproduced in this edit.",
+    "values_are_3d_measurements": false,
+    "reported_values_are_acceptance_gates": false
+  },
+  "source_receipts": [
+    {
+      "id": "REF-06C",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+      "dimensions_px": [
+        1315,
+        1196
+      ],
+      "bytes": 2400870,
+      "sha256": "24f28bd367879c36a731489f1a44284ef9cb01c6ef7710cc65213440427f8c9f"
+    },
+    {
+      "id": "REF-01",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset.jpg",
+      "dimensions_px": [
+        612,
+        915
+      ],
+      "bytes": 100403,
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab"
+    },
+    {
+      "id": "REF-01C",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset_crop.png",
+      "dimensions_px": [
+        340,
+        340
+      ],
+      "bytes": 125021,
+      "sha256": "87c1f747c41cfad82468c7c25b0eba5a4e01a58900e610df196d8a91f3ede9fd"
+    },
+    {
+      "id": "REF-02",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_02_night_front_soft.jpg",
+      "dimensions_px": [
+        808,
+        694
+      ],
+      "bytes": 38110,
+      "sha256": "ac8b70bc881fa8743b4e7e8addf73f9932e27c41428bac9423de0e4db3a71377"
+    },
+    {
+      "id": "REF-03",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_03_night_hair_cover.jpg",
+      "dimensions_px": [
+        836,
+        716
+      ],
+      "bytes": 55951,
+      "sha256": "45ebd36fe826d90735318c027af147f65903f7270ee136b19c8683c976c9052f"
+    },
+    {
+      "id": "REF-04",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_04_night_3q_right.jpg",
+      "dimensions_px": [
+        722,
+        709
+      ],
+      "bytes": 46729,
+      "sha256": "0bf1120388051df8ddf632a73b0973a0c908be18b56eb5c916e22ba2245bab14"
+    },
+    {
+      "id": "REF-05",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_05_night_hand_hair.jpg",
+      "dimensions_px": [
+        965,
+        813
+      ],
+      "bytes": 63572,
+      "sha256": "18eeab6de6b55a4111e07d901325f729d0c898e33cdb62110339d133b64eadf2"
+    },
+    {
+      "id": "REF-06",
+      "workspace_path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front.jpg",
+      "dimensions_px": [
+        930,
+        712
+      ],
+      "bytes": 60596,
+      "sha256": "b23240f3e5dfa98ba3ee0e655f1cbbbe6362dbff08f1d6954ebb58d9b0725f9e"
+    },
+    {
+      "id": "REF-3V",
+      "workspace_path": "P1_DMV_Model/01_References/03_reference_sheets/DMV_head_3views_camera.png",
+      "dimensions_px": [
+        1448,
+        993
+      ],
+      "bytes": 2160243,
+      "sha256": "352ce99fd43e1fdc5a88d2ff216913b5848f8833fee5095cde74df5e78b30a8f"
+    }
+  ],
+  "source_receipt_scope": "Local content hashes and byte counts checked during consolidation; visual descriptions, photographic provenance and camera calibration are not certified by file hashes. Roles and priority remain defined only in reference_authority.",
+  "reported_2d_ratios": [
+    {
+      "id": "R01",
+      "name": "outercanthal_dist_over_ipd",
+      "landmarks": [
+        33,
+        263
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 1.418,
+        "REF-01": 1.41,
+        "REF-02": 1.412,
+        "REF-06": 1.401
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R02",
+      "name": "intercanthal_dist_over_ipd",
+      "landmarks": [
+        133,
+        362
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.561,
+        "REF-01": 0.58,
+        "REF-02": 0.605,
+        "REF-06": 0.579
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R03",
+      "name": "intercanthal_over_unoccluded_eye_width",
+      "landmarks": [
+        133,
+        362,
+        263
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 1.244,
+        "REF-01": 1.36,
+        "REF-02": 1.479,
+        "REF-06": 1.322
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R04",
+      "name": "eye_height_over_eye_width_unoccluded",
+      "landmarks": [
+        386,
+        374,
+        362,
+        263
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.322,
+        "REF-01": 0.298,
+        "REF-02": 0.33,
+        "REF-06": 0.339
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R05",
+      "name": "canthal_tilt_deg",
+      "landmarks": [
+        33,
+        133,
+        362,
+        263
+      ],
+      "unit": "deg",
+      "reported_values_cxm": {
+        "REF-06C": [
+          6.18,
+          5.45
+        ],
+        "REF-01": [
+          4.75,
+          4.53
+        ],
+        "REF-02": [
+          6.84,
+          6.26
+        ],
+        "REF-06": [
+          6.31,
+          5.28
+        ]
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R06",
+      "name": "alar_nose_width_over_ipd",
+      "landmarks": [
+        129,
+        358
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.566,
+        "REF-01": 0.581,
+        "REF-02": 0.591,
+        "REF-06": 0.564
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R07",
+      "name": "mouth_width_over_ipd",
+      "landmarks": [
+        61,
+        291
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.709,
+        "REF-01": 0.773,
+        "REF-02": 0.681,
+        "REF-06": 0.705
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R08",
+      "name": "philtrum_subnasale_to_cupid_over_ipd",
+      "landmarks": [
+        2,
+        0
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.169,
+        "REF-01": 0.167,
+        "REF-02": 0.187,
+        "REF-06": 0.171
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R09",
+      "name": "upper_to_lower_lip_vermilion_ratio",
+      "landmarks": [
+        0,
+        13,
+        14,
+        17
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.606,
+        "REF-01": 0.637,
+        "REF-02": 0.651,
+        "REF-06": 0.627
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R10",
+      "name": "total_lip_height_over_ipd",
+      "landmarks": [
+        0,
+        17
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.42,
+        "REF-01": 0.407,
+        "REF-02": 0.314,
+        "REF-06": 0.44
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R11",
+      "name": "eye_line_to_menton_over_ipd",
+      "landmarks": [
+        468,
+        473,
+        152
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 1.646,
+        "REF-01": 1.666,
+        "REF-02": 1.574,
+        "REF-06": 1.647
+      },
+      "accepted_target": null
+    },
+    {
+      "id": "R12",
+      "name": "bigonial_over_bizygomatic_ratio",
+      "landmarks": [
+        172,
+        397,
+        234,
+        454
+      ],
+      "reported_values_cxm": {
+        "REF-06C": 0.784,
+        "REF-01": 0.792,
+        "REF-02": 0.769,
+        "REF-06": 0.782
+      },
+      "accepted_target": null
+    }
+  ],
+  "unknown_3d_metrics": [
+    {
+      "id": "M01",
+      "name": "Cranial width/height/depth (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M02",
+      "name": "Head height & head-to-body ratio",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M03",
+      "name": "Absolute 3D facial thirds (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M04",
+      "name": "Absolute IPD & palpebral fissure length (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M05",
+      "name": "Neutral palpebral aperture height (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M06",
+      "name": "Absolute nose width/height/projection (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M07",
+      "name": "Absolute mouth width & lip thickness (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M08",
+      "name": "Absolute bizygomatic width & malar projection (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M09",
+      "name": "Absolute bigonial width & chin projection (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M10",
+      "name": "Absolute neutral 3D asymmetry (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M11",
+      "name": "Eyeball radius/position & eyelid margin thickness (mm)",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M12",
+      "name": "Upper ear, temple & true scalp hairline geometry",
+      "target": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "M13",
+      "name": "Oral cavity, full dental arch & TMJ pivot coordinates",
+      "target": null,
+      "status": "UNKNOWN"
+    }
+  ],
+  "gate_status_snapshot": {
+    "basis": "Status inherited from archived research, not new model QA.",
+    "gates": [
+      {
+        "id": "NT-01",
+        "status": "NOT_PASSED"
+      },
+      {
+        "id": "NT-02",
+        "status": "NOT_ESTABLISHED"
+      },
+      {
+        "id": "NT-03",
+        "status": "NOT_ESTABLISHED"
+      },
+      {
+        "id": "NT-04",
+        "status": "NOT_ESTABLISHED"
+      }
+    ]
+  },
+  "owner_identity_approval": null,
+  "approved_at": null,
+  "legacy_asset_ids": [
+    "identity_gold_reference_01"
+  ],
+  "legacy_asset_registry": "DMV_repo/blender_v53_native/BINARY_ASSETS_MANIFEST.json",
+  "working_source_selection": {
+    "status": "TECHNICAL_SOURCE_SELECTED_FOR_FITTING_TRIAL",
+    "selected_on": "2026-12-11",
+    "selected_by": "Oci under Gon instruction to choose a source",
+    "path": "P1_DMV_Model/03_Working/DMV_GENESIS_BASE_RAW.blend",
+    "sha256": "1151f21f7424c8d254671b51786b3939e4da7e91f0b7bb04b107d432e9f7a3fb",
+    "source_family": "Amala for Genesis 9",
+    "role": "Immutable Genesis 9 head fitting source; Body v013 is an integration reference only",
+    "basis": {
+      "vertices": 25182,
+      "polygons": 25156,
+      "quad_polygons": 25156,
+      "main_rig_bones": 233,
+      "facial_named_bones": 28,
+      "separate_eye_eyelash_and_mouth_components": true,
+      "facial_expression_controls_verified": false,
+      "same_genesis_family_as_body_v013": true,
+      "immutable_source_preferred_over_mutating_body_file": true
+    },
+    "reference_authority": "P1_DMV_Model/01_References/INDEX.md",
+    "supporting_sources": [
+      {
+        "path": ".runtime/keentools/origins_multiview_v001/head.blend",
+        "sha256": "f769c3ac70124ea62bf33f86c0a6819487e9c2c0a83a28ebd680ddbc7f9762e3",
+        "role": "Historical geometry/material comparison only; do not apply its vertex mappings/deltas to Genesis"
+      },
+      {
+        "path": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/face009_fit_v002.blend",
+        "sha256": "71dda20674161cb0b1f6caf91d908be94008e021908ee6b2575d1ba106d21fe8",
+        "role": "Historical geometry/material comparison only; do not apply its vertex mappings/deltas to Genesis"
+      }
+    ],
+    "license_status": "CXM_ASSET_ENTITLEMENT_AND_PERMITTED_AUTOMATION_USE_NOT_VERIFIED",
+    "identity_approved": false,
+    "master_approved": false,
+    "automatic_build_started": false,
+    "integration_status": "NOT_A_DROP_IN_REPLACEMENT_FOR_NATIVE_V791; new component bindings and a compatible integration contract must be reviewed before using the legacy worker or attaching to another Body",
+    "constraints": [
+      "Preserve the RAW source and Body work file; future fitting uses a new revision from RAW.",
+      "Do not transfer v791/FACE009 vertex IDs, topology mappings, correction deltas or receipts to this mesh.",
+      "Complete neutral likeness review, expression/eye-mouth deformation tests and hair separation before Master acceptance.",
+      "Do not claim a generic free Genesis Starter entitlement for the installed Amala asset."
+    ],
+    "body_integration_reference": {
+      "path": "P1_DMV_Model/03_Working/DMV_BODY_QUAD_v013.blend",
+      "sha256_observed_at_selection": "31c447c858a3f8573601a7232764219a3dac0d0281aca7746e98aaa12e6361d5",
+      "role": "Mutable Body work file; verify again before integration, not the pinned Head source"
+    }
+  }
+}

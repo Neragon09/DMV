@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-11T07:06:16.339756+00:00",
+  "status": "PASS_DELIVERY_CONSISTENCY_ONLY",
+  "checks": {
+    "blend_fresh_reopen_sha": true,
+    "build_script_provenance_sha": true,
+    "rendered_blend_sha": true,
+    "seven_cycles_frames": true,
+    "render_images_hash_and_size": true,
+    "single_cycles_context_actual": true,
+    "baseline_camera_equal": true,
+    "interchange_files_reimport_sha": true,
+    "no_hidden_full_body_mesh": true,
+    "no_working_head_backup_junk": true,
+    "all_current_json_parse": true,
+    "qa_fail_recorded_consistently": true,
+    "readme_local_links_exist": true,
+    "protected_sources_unchanged": true,
+    "vietnamese_text_valid": true
+  },
+  "quality_result": "FAIL_IDENTITY_AND_POSED_INTEGRATION",
+  "not_master_approval": true
+}

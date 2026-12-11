@@ -1,0 +1,69 @@
+{
+  "register_id": "DMV_OPEN_ISSUES",
+  "version": "v004",
+  "created_local": "2026-12-09",
+  "policy": "Complete transparent inventory of unresolved technical, anatomical, and visual issues backed by executed WP-04 & WP-06 evidence.",
+  "open_issues": [
+    {
+      "issue_id": "OPEN-01",
+      "severity": "HIGH",
+      "status": "PARTIALLY_IMPROVED_IN_V004",
+      "domain": "WP-06 Dynamic Volume Preservation",
+      "description": "At extreme 70 deg forward trunk bend (SW-04), driven SK_Corr_ForwardBend_Volume reduced volume drift from 5.79% to 5.01% and edge stretch from 2.05x to 1.81x, but extreme 70 deg bend still exceeds 3.0% threshold.",
+      "evidence": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v004/v004_qa/dynamic_validation_v004_report.json",
+      "recommended_fix": "Increase abdominal/lumbar corrective amplitude or add dual-quaternion skinning in advanced rigging phase."
+    },
+    {
+      "issue_id": "OPEN-02",
+      "severity": "HIGH",
+      "status": "PARTIALLY_IMPROVED_IN_V004",
+      "domain": "WP-06 Dynamic Surface Strain",
+      "description": "Driven SK_Corr_Axilla_L/R reduced 120 deg overhead axillary stretch from 6.38x to 5.31x (SW-01) and 7.47x to 6.65x (SW-02); still above 3.5x at extreme 120 deg.",
+      "evidence": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v004/v004_qa/dynamic_validation_v004_report.json",
+      "recommended_fix": "Bake full scapular bone + dual-quaternion corrective sculpt in advanced rigging phase."
+    },
+    {
+      "issue_id": "OPEN-03",
+      "severity": "MEDIUM",
+      "status": "OPEN_EXTREME_SQUAT_ONLY",
+      "domain": "WP-06 Deep Squat Clearance",
+      "description": "Neutral pose (0) and Elbow flexion (0) remain overlap-free, but extreme deep squat (-85/+95 deg) still has 2,865 garment BVH overlaps (simple -Y crease shift was insufficient for deep thigh-to-abdomen fold).",
+      "evidence": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v004/v004_qa/dynamic_validation_v004_report.json",
+      "recommended_fix": "Address with cloth simulation / sculpted hip-crease corrective during dynamic animation stage."
+    },
+    {
+      "issue_id": "OPEN-04",
+      "severity": "MEDIUM",
+      "status": "ADDRESSED_IN_V004_PENDING_GON_VISUAL_CHECK",
+      "domain": "WP-04 Silhouette Overlay vs v005",
+      "description": "Lifted inferior bust pole (+1.0 cm to Z=119.50 cm, RIGHT IoU improved to 0.772) while keeping locked 92.15-57.97-94.00 cm; tightened crew neckline on short-sleeve unitard.",
+      "evidence": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v004/v004_qa/silhouette_overlay_v003_vs_v005.png",
+      "recommended_fix": "Awaiting Gon visual review."
+    },
+    {
+      "issue_id": "OPEN-05",
+      "severity": "LOW",
+      "status": "ADDRESSED_IN_V004_PENDING_GON_VISUAL_CHECK",
+      "domain": "WP-04 Visual Detail",
+      "description": "Added outward-only cushion ring on Unitard around bust apex (0 neutral BVH overlaps) to soften nipple protrusion.",
+      "evidence": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v004/3d_renders/anatomy_closeups.png",
+      "recommended_fix": "Awaiting Gon visual review."
+    },
+    {
+      "issue_id": "OPEN-06",
+      "severity": "BLOCKED_EXTERNAL",
+      "domain": "Skin Identity & Head Lane Merge (L10)",
+      "description": "Regional physiological skin albedo map & seamless neck color continuity (Delta E < 2.0 across Z=1.36-1.39 m) cannot be verified until Head Lane is delivered and merged.",
+      "evidence": "DMV_CXM_REGISTER_v003.json (CXM-07)",
+      "recommended_fix": "Calibrate jointly upon Head Lane delivery."
+    },
+    {
+      "issue_id": "OPEN-07",
+      "severity": "CXM_GOVERNANCE",
+      "domain": "Unverified CXM Anthropometry",
+      "description": "Underbust (73-77 cm provisional), shoulder width, inseam, secondary limb girths, and exact crural index (0.926) remain CXM until explicitly signed off by Gon.",
+      "evidence": "DMV_TARGET_GEOMETRY_ATLAS_v004.json & DMV_CXM_REGISTER_v003.json",
+      "recommended_fix": "Keep strictly CXM; never promote to Ground Truth without Gon sign-off."
+    }
+  ]
+}

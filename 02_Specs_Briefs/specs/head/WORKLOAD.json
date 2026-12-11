@@ -1,0 +1,582 @@
+{
+  "version": 1,
+  "objective": "Hoàn thiện DMV bằng nguồn 3D native chỉnh sửa và tái sử dụng được: identity theo INDEX (#6 ưu tiên 1; #1 ưu tiên 2), chuẩn v002 165 cm và 92–58–94 cm, dáng đứng thẳng hai tay duỗi, bộ đồ xám và năm góc từ cùng model đạt chất lượng như tham chiếu. Gemini thực hiện toàn bộ dựng/sửa đầu, mặt, tóc, thân, tay chân, trang phục, tích hợp và xuất bản làm việc. Oci chỉ lập phiếu, điều phối và kiểm độc lập; Gon duyệt cuối. Ưu tiên tiết kiệm quota và hiệu năng máy: một Gemini thực thi, một job Blender nặng, preview vùng nhỏ trước, tái dùng bằng chứng còn hợp lệ và tiếp tục sau gián đoạn bằng journal; không hạ tiêu chí chất lượng hoặc tự duyệt Master.",
+  "policy": {
+    "execution_agents": 1,
+    "parallel_heavy_blender_jobs": 1,
+    "preview_views": [
+      "front"
+    ],
+    "additional_views_only_after_visual_gain": true,
+    "final_views": [
+      "front",
+      "front_three_quarter",
+      "right",
+      "back",
+      "rear_three_quarter"
+    ],
+    "final_resolution": [
+      1080,
+      1440
+    ],
+    "final_samples": 64,
+    "full_QA_before_final_delivery": true,
+    "never_reuse_changed_geometry": true,
+    "never_promote_without_Gon": true,
+    "heavy_jobs_per_owner": 1,
+    "resource_policy": "P1_DMV_Model/02_Specs_Briefs/DMV_RESOURCE_POLICY.json"
+  },
+  "blender": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
+  "scratch": ".runtime/dmv_gemini_head",
+  "canonical_scene": ".runtime/facefit/native_assembly_v791/study.blend",
+  "canonical_sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB",
+  "profile": "P1_DMV_Model/DMV_profile_v002.json",
+  "profile_sha256": "2ED5F73921622D3D8AD6F475B623B9F9D5F9D64CBE87885D7E64E7526D721B3E",
+  "origin": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+  "origin_sha256": "24F28BD367879C36A731489F1A44284EF9CB01C6EF7710CC65213440427F8C9F",
+  "component_names": [
+    "Body",
+    "DMV_CSG_Head_v289",
+    "Eyes_v288",
+    "DMV_Cornea_Left_v288",
+    "DMV_Cornea_Right_v288",
+    "DMV_Origin_Aligned_Lashes_v658",
+    "DMV_Gray_Unitard"
+  ],
+  "current_task": {
+    "id": "HAIR002-BUILD-002",
+    "status": "CHANGES_REQUIRED_PARTIAL_PART_GAIN",
+    "review": "P1_DMV_Model\\02_Specs_Briefs\\OCI_REVIEW\\HAIR002_v002_review.json",
+    "next": "Primary-origin face appearance diagnosis before one bounded Gemini ticket"
+  },
+  "remaining": [
+    "Face identity/albedo/eyes/jaw geometry",
+    "Hair roots/flow/length/material and continuous separation",
+    "Five head views and close-up QA",
+    "Editable head delivery and verified integration interface"
+  ],
+  "rejected": [
+    "face831_extra_brow_tail",
+    "hair838_rope_locks",
+    "cloth842_skin_penetration"
+  ],
+  "decision": "Gemini is sole head/face/hair producer under DMV_WORKLOAD.md; Oci coordinates and independently reviews. Legacy Oci history is read-only evidence.",
+  "history": [
+    {
+      "id": "face_origin1_priority",
+      "component": "face",
+      "change": "Disable secondary source2 fusion only; primaryorigin1 and inferredmirror unchanged. Candidate not yet accepted.",
+      "before": ".runtime/facefit/face_repair_v833/study.blend",
+      "after": ".runtime/facefit/face_repair_v833/origin1_priority/study.blend",
+      "orbit_object": "v833 Camera and light orbit",
+      "resolution": [
+        640,
+        850
+      ],
+      "samples": 48,
+      "scale": 0.34,
+      "side_scale": 0.43,
+      "status": "modular_gain_kept_after_direct_three_view_review_not_final"
+    },
+    {
+      "id": "jaw_fair",
+      "component": "face_geometry",
+      "change": "PostBoolean front jaw fairing, leaving upperface/ears/trunk and other meshes unchanged; fresh full Body QA required",
+      "before": ".runtime/facefit/face_repair_v833/origin1_priority/study.blend",
+      "after": ".runtime/dmv_workload/jaw_fair/candidate.blend",
+      "build_op": {
+        "name": "fair_joined_jaw",
+        "parameters": {
+          "iterations": 40,
+          "max_offset_m": 0.0012,
+          "lower_z_m": [
+            1.395,
+            1.415
+          ],
+          "upper_z_m": [
+            1.455,
+            1.485
+          ],
+          "front_y_m": [
+            -0.02,
+            -0.045
+          ],
+          "lateral_x_m": [
+            0.048,
+            0.07
+          ]
+        }
+      },
+      "primary_view": "front_three_quarter",
+      "orbit_object": "v833 Camera and light orbit",
+      "resolution": [
+        640,
+        850
+      ],
+      "samples": 48,
+      "scale": 0.34,
+      "side_scale": 0.43,
+      "status": "minor_improvement_only_jaw_crease_remaining"
+    },
+    {
+      "id": "jaw_fair_2",
+      "component": "face_geometry",
+      "change": "PostBoolean front jaw fairing, leaving upperface/ears/trunk and other meshes unchanged; fresh full Body QA required",
+      "before": ".runtime/facefit/face_repair_v833/origin1_priority/study.blend",
+      "after": ".runtime/dmv_workload/jaw_fair_2/candidate.blend",
+      "build_op": {
+        "name": "fair_joined_jaw",
+        "parameters": {
+          "iterations": 80,
+          "max_offset_m": 0.0025,
+          "lower_z_m": [
+            1.395,
+            1.415
+          ],
+          "upper_z_m": [
+            1.455,
+            1.485
+          ],
+          "front_y_m": [
+            -0.02,
+            -0.045
+          ],
+          "lateral_x_m": [
+            0.048,
+            0.07
+          ]
+        }
+      },
+      "primary_view": "front_three_quarter",
+      "orbit_object": "v833 Camera and light orbit",
+      "resolution": [
+        640,
+        850
+      ],
+      "samples": 48,
+      "scale": 0.34,
+      "side_scale": 0.43,
+      "status": "reviewed_not_selected"
+    },
+    {
+      "id": "hair_blend",
+      "component": "hair",
+      "change": "Blend existing native flow with reduced coherent round-lock structure; all seven actor meshes/roots/radii fixed",
+      "before": ".runtime/facefit/native_assembly_v791/study.blend",
+      "after": ".runtime/dmv_workload/hair_blend/candidate.blend",
+      "build_op": {
+        "name": "blend_groom",
+        "mutable_meshes": [],
+        "parameters": {
+          "manifest": ".runtime/facefit/hair_shape_v838/solution.json",
+          "positions": ".runtime/facefit/hair_shape_v838/positions_world.npy",
+          "positions_sha256": "E252CEB6E02886D15288D49A6B4B6059FA9BC1F803BF14B7CB886A48862FEDAF",
+          "base_positions": ".runtime/facefit/ray_drape_v785/positions_world.npy",
+          "crown_fraction": 0.25,
+          "tail_fraction": 0.45,
+          "transition_start_m": 0.08,
+          "transition_length_m": 0.1
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "front_reviewed_not_selected_crown_and_fuzz_remain"
+    },
+    {
+      "id": "asset_longhair",
+      "kind": "asset_screen",
+      "component": "hair_asset",
+      "primary_view": "front",
+      "screen_parameters": {
+        "asset": ".runtime/reference_assets/hair_reference_v628/blender_female_hair_styles.blend",
+        "asset_sha256": "1AD6202095C1793678FEE7D69A7E9F8B5FDB6E5C293D300EB1062D2D437E8D48",
+        "output": ".runtime/dmv_workload/asset_longhair"
+      },
+      "status": "screened_natural_root_flow_keep_for_fitting_not_DMV",
+      "change": "Screen original existing 3D hairstyle quality before deciding whether to fit; source generic head is NOT DMV"
+    },
+    {
+      "id": "hair_asset_fit",
+      "component": "hair",
+      "change": "Fit existing professional native hair asset to actual DMV scalp, mirrored part, original guides extended, dark original DMV hair shader; seven actor meshes stay fixed",
+      "before": ".runtime/facefit/native_assembly_v791/study.blend",
+      "after": ".runtime/dmv_workload/hair_asset_fit/candidate.blend",
+      "build_op": {
+        "name": "fit_demo_hair",
+        "mutable_meshes": [],
+        "parameters": {
+          "source_asset": ".runtime\\dmv_workload\\asset_longhair\\source_asset.blend",
+          "source_asset_sha256": "0294B5058970FD553F2F2156D25B3DA16E106AE15B14B4B24A914EB94C524613",
+          "mirror_x": true,
+          "root_offset_m": 0.0004,
+          "density": 20000,
+          "length_factor": 1.8,
+          "extension_anchor_z": 1.5,
+          "max_world_radius_m": 4.5e-05
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "front_fit_scale_correct_but_length_and_gloss_not_target"
+    },
+    {
+      "id": "hair_asset_fit_2",
+      "component": "hair",
+      "change": "Fit existing professional native hair asset to actual DMV scalp, mirrored part, original guides extended, dark original DMV hair shader; seven actor meshes stay fixed",
+      "before": ".runtime/facefit/native_assembly_v791/study.blend",
+      "after": ".runtime/dmv_workload/hair_asset_fit_2/candidate.blend",
+      "build_op": {
+        "name": "fit_demo_hair",
+        "mutable_meshes": [],
+        "parameters": {
+          "source_asset": ".runtime\\dmv_workload\\asset_longhair\\source_asset.blend",
+          "source_asset_sha256": "0294B5058970FD553F2F2156D25B3DA16E106AE15B14B4B24A914EB94C524613",
+          "mirror_x": true,
+          "root_offset_m": 0.0004,
+          "density": 20000,
+          "length_factor": 1.0,
+          "extension_anchor_z": 1.5,
+          "max_world_radius_m": 4.5e-05,
+          "target_tip_z": 1.1,
+          "hair_color": [
+            0.0035,
+            0.0027,
+            0.0022
+          ],
+          "hair_roughness": 0.42
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "front_reviewed_short_visible_length_after_extension_most_long_hair_behind_body"
+    },
+    {
+      "id": "hair_front_drape",
+      "component": "hair",
+      "change": "Keep source procedural groom and frozen body; evaluated native editable curves with root-locked left frontal shoulder drape",
+      "before": ".runtime/dmv_workload/hair_asset_fit_2/candidate.blend",
+      "after": ".runtime/dmv_oci_head/hair_front_drape/candidate.blend",
+      "build_op": {
+        "name": "drape_fitted_hair",
+        "mutable_meshes": [],
+        "parameters": {
+          "root_x_max_m": -0.012,
+          "root_y_max_m": 0.025,
+          "tip_x_max_m": -0.045,
+          "wave_m": 0.005,
+          "surface_gap_m": 0.008,
+          "seed": 20261202
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "front_reviewed_FAIL_not_selected_blocky_shoulder_lock_and_visible_intersections"
+    },
+    {
+      "id": "hair_front_drape_2",
+      "component": "hair",
+      "change": "Only frontal left-root family, constant per-curve gap, smooth path; retain all procedural source and frozen actor meshes",
+      "before": ".runtime/dmv_workload/hair_asset_fit_2/candidate.blend",
+      "after": ".runtime/dmv_oci_head/hair_front_drape_2/candidate.blend",
+      "build_op": {
+        "name": "drape_fitted_hair",
+        "mutable_meshes": [],
+        "parameters": {
+          "root_x_max_m": -0.012,
+          "root_y_max_m": -0.08,
+          "tip_x_max_m": -0.045,
+          "wave_m": 0.003,
+          "surface_gap_m": 0.009,
+          "seed": 20261202,
+          "smoothing_passes": 2
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "front_reviewed_FAIL_not_selected_disconnected_hair_fragments_from_occlusion"
+    },
+    {
+      "id": "hair_supported_1",
+      "component": "hair",
+      "change": "Resample whole professional groom to native tapered POLY, route lower hair outside actual body and cloth, project clearances and conservatively test every segment before preview",
+      "before": ".runtime/dmv_workload/hair_asset_fit_2/candidate.blend",
+      "after": ".runtime/dmv_oci_head/hair_supported_1/candidate.blend",
+      "build_op": {
+        "name": "build_supported_groom",
+        "mutable_meshes": [],
+        "parameters": {
+          "output": ".runtime/dmv_oci_head/hair_supported_1/geometry",
+          "preview_stride": 4,
+          "points_per_curve": 96,
+          "front_root_y_max_m": -0.055,
+          "body_gap_m": 0.009,
+          "wave_m": 0.004,
+          "projection_passes": 4
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "geometry_not_pass_no_preview"
+    },
+    {
+      "id": "hair_supported_4",
+      "component": "hair",
+      "change": "Whole supported tapered groom; all visible finite segments verified, unresolved stray curves physically removed with IDs retained and original procedural source preserved",
+      "before": ".runtime/dmv_workload/hair_asset_fit_2/candidate.blend",
+      "after": ".runtime/dmv_oci_head/hair_supported_4/candidate.blend",
+      "build_op": {
+        "name": "apply_verified_supported_groom",
+        "mutable_meshes": [],
+        "parameters": {
+          "output": ".runtime\\dmv_oci_head\\hair_supported_4\\geometry",
+          "report_sha256": "990A93B11AB613BFDDCF64DDFAAB493DCF2B64594D5CB5F68768BC857BB60533",
+          "source_scene_sha256": "4C29E4324AE4DD81739D795EDFB969215E3721E0A3689A04803A56B23549C15F",
+          "files_sha256": {
+            "main": "452150DC491E6ADCD001CAAA6DB54466C7F3F7B6E486963B78D9D29ED4ECE90F",
+            "strands": "366CC5B0ECB82018AF38DCC7220DDC0104E634900F3A32B3C7E278F1D6BB285E"
+          }
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "geometry_not_pass_no_preview"
+    },
+    {
+      "id": "hair_supported_4",
+      "component": "hair",
+      "change": "Supported tapered visible groom, unresolved strays physically pruned; immutable native source saved, resume failed render from verified cache",
+      "before": ".runtime/dmv_workload/hair_asset_fit_2/candidate.blend",
+      "after": ".runtime/dmv_oci_head/hair_supported_4/candidate.blend",
+      "build_op": {
+        "name": "apply_verified_supported_groom",
+        "mutable_meshes": [],
+        "parameters": {
+          "output": ".runtime\\dmv_oci_head\\hair_supported_4\\geometry",
+          "report_sha256": "990A93B11AB613BFDDCF64DDFAAB493DCF2B64594D5CB5F68768BC857BB60533",
+          "source_scene_sha256": "4C29E4324AE4DD81739D795EDFB969215E3721E0A3689A04803A56B23549C15F",
+          "files_sha256": {
+            "main": "452150DC491E6ADCD001CAAA6DB54466C7F3F7B6E486963B78D9D29ED4ECE90F",
+            "strands": "366CC5B0ECB82018AF38DCC7220DDC0104E634900F3A32B3C7E278F1D6BB285E"
+          }
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.36,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        576,
+        768
+      ],
+      "samples": 32,
+      "scale": 0.76,
+      "side_scale": 0.76,
+      "seed": 0,
+      "status": "front_reviewed_FAIL_not_selected_sparse_grey_crown_and_chin_strays"
+    },
+    {
+      "id": "head_origin1_projection_1",
+      "component": "face_material",
+      "change": "Integrate retained native origin1-priority projection on complete canonical DMV, freeze body color below neck; preserve original long DMV groom",
+      "before": ".runtime/facefit/native_assembly_v791/study.blend",
+      "after": ".runtime/dmv_oci_head/head_origin1_projection_1/candidate.blend",
+      "build_op": {
+        "name": "apply_head_origin_projection",
+        "mutable_meshes": [],
+        "parameters": {
+          "source_code": ".runtime\\facefit\\face_repair_v833\\study.py",
+          "source_code_sha256": "B5B78DE70F5F06D10BFB365B1C860D7FD428254F0E7656321A67EBDF28AB8F83",
+          "head_color_start_z_m": 1.39,
+          "head_color_full_z_m": 1.415
+        }
+      },
+      "primary_view": "front",
+      "studio": "portrait",
+      "target_z": 1.49,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        640,
+        850
+      ],
+      "samples": 32,
+      "scale": 0.39,
+      "side_scale": 0.43,
+      "seed": 0,
+      "opaque_world": true,
+      "status": "front_material_gain_kept_not_final"
+    },
+    {
+      "id": "jaw_curvature_fair_1",
+      "component": "face_geometry",
+      "change": "Curvature-guided local fairing of actual rendered Body jaw crease; fixed vertex-index weights, all other anatomy frozen. Clay diagnostic only; no final appearance claim.",
+      "before": ".runtime/dmv_oci_head/head_origin1_projection_1/candidate.blend",
+      "after": ".runtime/dmv_oci_head/jaw_curvature_fair_1/candidate.blend",
+      "build_op": {
+        "name": "fair_jaw_curvature",
+        "mutable_meshes": [
+          "Body"
+        ],
+        "parameters": {
+          "weights": ".runtime\\dmv_oci_head\\jaw_curvature_fair_1\\weights.npy",
+          "weights_sha256": "51F2CF89D038401741C99A384EEB03B8115A3B6451A62E26C74696E8308C2AB5",
+          "body_world_sha256": "975DF28D35DD058928E586EA184F17D80B6A42FC211B282EC0B4E4707F46D7B2",
+          "helper_code_sha256": "A0752B13FE5BE04041A1F9CB4732DFBA89A7B271EF864EF8F571C1E0D8699D84",
+          "iterations": 128,
+          "max_offset_m": 0.0015,
+          "output_delta": ".runtime\\dmv_oci_head\\jaw_curvature_fair_1\\head_world_delta.npy"
+        }
+      },
+      "primary_view": "front_three_quarter",
+      "studio": "portrait",
+      "target_z": 1.51,
+      "orbit_object": "DMV_Workload_Photo_Orbit",
+      "resolution": [
+        480,
+        640
+      ],
+      "samples": 16,
+      "scale": 0.34,
+      "side_scale": 0.4,
+      "seed": 0,
+      "opaque_world": true,
+      "clay_geometry_diagnostic": true,
+      "status": "clay_reviewed_not_selected_local_ripples"
+    }
+  ],
+  "selected_modules": {
+    "face_material": ".runtime/dmv_oci_head/head_origin1_projection_1/candidate.blend",
+    "complete_actor_baseline": ".runtime/facefit/native_assembly_v791/study.blend",
+    "folded_gray": ".runtime/facefit/native_gray_source_v790/DMV_GRAY_UNITARD_spec.json"
+  },
+  "owner": "gemini_worker",
+  "lane_objective": "Produce head/face/eyes/lashes/hair; preserve body/gray/rig/neck/crown constraints.",
+  "collaboration_contract": "P1_DMV_Model/02_Specs_Briefs/DMV_COLLABORATION.json",
+  "status": "WAIT_OCI_INTAKE_REVIEW",
+  "overall_project_objective": "Hoàn thiện DMV bằng nguồn 3D native chỉnh sửa và tái sử dụng được: identity theo INDEX (#6 ưu tiên 1; #1 ưu tiên 2), chuẩn v002 165 cm và 92–58–94 cm, dáng đứng thẳng hai tay duỗi, bộ đồ xám và năm góc từ cùng model đạt chất lượng như tham chiếu. Gemini thực hiện toàn bộ dựng/sửa đầu, mặt, tóc, thân, tay chân, trang phục, tích hợp và xuất bản làm việc. Oci chỉ lập phiếu, điều phối và kiểm độc lập; Gon duyệt cuối. Ưu tiên tiết kiệm quota và hiệu năng máy: một Gemini thực thi, một job Blender nặng, preview vùng nhỏ trước, tái dùng bằng chứng còn hợp lệ và tiếp tục sau gián đoạn bằng journal; không hạ tiêu chí chất lượng hoặc tự duyệt Master.",
+  "future_out_of_lane_goal": [],
+  "resume_instruction": "Oci reviews existing head comparison before commissioning a small new head task. Legacy current_task recipe is not permission to rebuild. Gemini writes only new head revisions.",
+  "dispatch_enabled": false,
+  "previous_task": {
+    "id": "jaw_local_fair_2",
+    "component": "face_geometry",
+    "change": "Fixed-boundary continuous local second-order fairing; head-bound correction vectors; same pinned anatomy, no curvature-cluster patches",
+    "before": ".runtime/dmv_oci_head/head_origin1_projection_1/candidate.blend",
+    "after": ".runtime/dmv_oci_head/jaw_local_fair_2/candidate.blend",
+    "build_op": {
+      "name": "apply_head_local_delta",
+      "mutable_meshes": [
+        "Body"
+      ],
+      "parameters": {
+        "delta": ".runtime\\dmv_oci_head\\jaw_local_fair_2\\delta_world.npy",
+        "delta_sha256": "94513AAFC6B12AD525DFD22D139E40A7558023C46711E0B3DC60642DA210450E",
+        "body_world_sha256": "975DF28D35DD058928E586EA184F17D80B6A42FC211B282EC0B4E4707F46D7B2",
+        "helper_code_sha256": "15382056EBD95670F2195F24DACB0B22AA2BA68074ADEFA332AE7E070305C468"
+      }
+    },
+    "primary_view": "front_three_quarter",
+    "studio": "portrait",
+    "target_z": 1.51,
+    "orbit_object": "DMV_Workload_Photo_Orbit",
+    "resolution": [
+      480,
+      640
+    ],
+    "samples": 16,
+    "scale": 0.34,
+    "side_scale": 0.4,
+    "seed": 0,
+    "opaque_world": true,
+    "clay_geometry_diagnostic": true,
+    "status": "active"
+  },
+  "reference_policy": {
+    "authority": "P1_DMV_Model/01_References/INDEX.md",
+    "primary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+    "primary_full_image": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front.jpg",
+    "secondary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset.jpg",
+    "secondary_crop": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset_crop.png",
+    "supporting_originals": [
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_02_night_front_soft.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_03_night_hair_cover.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_04_night_3q_right.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_05_night_hand_hair.jpg"
+    ],
+    "head_hair_design_comparison": "P1_DMV_Model/01_References/03_reference_sheets/DMV_head_3views_camera.png",
+    "standing_visual_target": "P1_DMV_Model/01_References/01_original_references/DMV_body_turnaround_5views_v005.png",
+    "unitard_design": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+    "limits": "INDEX controls source roles and priority. Design sheets and pose images are visual references, not measured anatomy or calibrated cameras. Historical receipts retain original inputs; this update does not approve a candidate or Master."
+  },
+  "head_dna": "P1_DMV_Model/02_Specs_Briefs/specs/head/DMV_HEAD_DNA_v002.md",
+  "source_selection_record": "P1_DMV_Model/02_Specs_Briefs/specs/head/DMV_HEAD_DNA_v002.json#/working_source_selection"
+}

@@ -1,0 +1,299 @@
+{
+  "blender": "5.3.0",
+  "device": "CPU",
+  "engine": "CYCLES",
+  "samples": 64,
+  "adaptive_sampling": true,
+  "adaptive_threshold": 0.02500000037252903,
+  "denoising": true,
+  "threads": 4,
+  "resolution": [
+    1080,
+    1440
+  ],
+  "percentage": 100,
+  "color_management": {
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "lights": {
+    "Key": {
+      "energy_W": 6.0,
+      "size_m": 0.6499999761581421,
+      "location": [
+        -0.41999998688697815,
+        -0.6499999761581421,
+        1.9600000381469727
+      ]
+    },
+    "Fill": {
+      "energy_W": 1.5,
+      "size_m": 0.550000011920929,
+      "location": [
+        0.47999998927116394,
+        -0.44999998807907104,
+        1.649999976158142
+      ]
+    },
+    "Rim": {
+      "energy_W": 5.0,
+      "size_m": 0.47999998927116394,
+      "location": [
+        0.2800000011920929,
+        0.3799999952316284,
+        1.8600000143051147
+      ]
+    }
+  },
+  "world_strength": 0.10000000149011612,
+  "head_blend_sha256": "3983fae258d34fee62eeabbc211967595957093254c63a05f42d43d532aaede7",
+  "views": [
+    {
+      "label": "front",
+      "kind": "candidate",
+      "angle_degrees": 0,
+      "path": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_front.png",
+      "camera_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          -1.0,
+          -1.3019999265670776
+        ],
+        [
+          0.0,
+          1.0,
+          -1.6292068494294654e-07,
+          1.4948099851608276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": "ORTHO",
+      "ortho_scale_m": 0.36500000953674316,
+      "sha256": "7f084a5ed8424a735ace272931002e55d387652bfab805acac0a652e48fc1f61"
+    },
+    {
+      "label": "three_quarter_left",
+      "kind": "candidate",
+      "angle_degrees": -40,
+      "path": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_three_quarter_left.png",
+      "camera_world": [
+        [
+          0.7660444378852844,
+          -1.0810850881171064e-08,
+          -0.6427876353263855,
+          -0.8356239199638367
+        ],
+        [
+          -0.6427876353263855,
+          1.0762689583998508e-07,
+          -0.7660444378852844,
+          -0.9978577494621277
+        ],
+        [
+          7.746282904008694e-08,
+          1.0,
+          7.549790126404332e-08,
+          1.4948099851608276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": "ORTHO",
+      "ortho_scale_m": 0.36500000953674316,
+      "sha256": "2c9375cbcbdec604cf13b024e6ef093cdc99469c49018987c8a68a734635e060"
+    },
+    {
+      "label": "three_quarter_right",
+      "kind": "candidate",
+      "angle_degrees": 40,
+      "path": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_three_quarter_right.png",
+      "camera_world": [
+        [
+          0.7660444378852844,
+          1.0810850881171064e-08,
+          0.6427876353263855,
+          0.8356239199638367
+        ],
+        [
+          0.6427876353263855,
+          1.0762689583998508e-07,
+          -0.7660444378852844,
+          -0.9978577494621277
+        ],
+        [
+          -7.746282904008694e-08,
+          1.0,
+          7.549790126404332e-08,
+          1.4948099851608276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": "ORTHO",
+      "ortho_scale_m": 0.36500000953674316,
+      "sha256": "87bff2bfd996f029893938c2ab829954223a7efffa02d9cfa5883343371f8b84"
+    },
+    {
+      "label": "profile_left",
+      "kind": "candidate",
+      "angle_degrees": -90,
+      "path": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_profile_left.png",
+      "camera_world": [
+        [
+          -4.371138828673793e-08,
+          -4.371138828673793e-08,
+          -1.0,
+          -1.2999999523162842
+        ],
+        [
+          -1.0,
+          1.910685676922942e-15,
+          4.371138828673793e-08,
+          -0.0020000000949949026
+        ],
+        [
+          0.0,
+          1.0,
+          -4.371138828673793e-08,
+          1.4948099851608276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": "ORTHO",
+      "ortho_scale_m": 0.36500000953674316,
+      "sha256": "853010cda0b93d594d374410f2370166d53b48990bc21a9a9fdac39f2c29d9c1"
+    },
+    {
+      "label": "profile_right",
+      "kind": "candidate",
+      "angle_degrees": 90,
+      "path": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_profile_right.png",
+      "camera_world": [
+        [
+          -4.371138828673793e-08,
+          4.371138828673793e-08,
+          1.0,
+          1.2999999523162842
+        ],
+        [
+          1.0,
+          1.910685676922942e-15,
+          4.371138828673793e-08,
+          -0.0020000000949949026
+        ],
+        [
+          0.0,
+          1.0,
+          -4.371138828673793e-08,
+          1.4948099851608276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": "ORTHO",
+      "ortho_scale_m": 0.36500000953674316,
+      "sha256": "e88dd000a41d929f2a80e93f57f8ac4e46d1b82a5954773e71c4663f74363d4d"
+    },
+    {
+      "label": "back",
+      "kind": "candidate",
+      "angle_degrees": 180,
+      "path": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_back.png",
+      "camera_world": [
+        [
+          -1.0,
+          1.5099580252808664e-07,
+          -1.1399865765455465e-14,
+          1.5920407760118202e-16
+        ],
+        [
+          0.0,
+          7.549790126404332e-08,
+          1.0,
+          1.2979999780654907
+        ],
+        [
+          1.5099580252808664e-07,
+          1.0,
+          -7.549790126404332e-08,
+          1.4948099851608276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": "ORTHO",
+      "ortho_scale_m": 0.36500000953674316,
+      "sha256": "25cd2fe0df333f32fc8f8c35f522361c79ca9084d9b54db6934d91d4224972ca"
+    },
+    {
+      "label": "baseline_front",
+      "kind": "baseline_same_camera_lights_materials",
+      "angle_degrees": 0,
+      "path": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_baseline_front.png",
+      "camera_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          -1.0,
+          -1.3019999265670776
+        ],
+        [
+          0.0,
+          1.0,
+          -1.6292068494294654e-07,
+          1.4948099851608276
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection": "ORTHO",
+      "ortho_scale_m": 0.36500000953674316,
+      "sha256": "60da37085100cddcf33cb6cd7f1415e4cc58c87a6f3dbbf36d412da8497ca606"
+    }
+  ]
+}

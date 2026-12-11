@@ -1,0 +1,73 @@
+{
+  "version": "DMV_HEAD_v001",
+  "purpose": "Neutral form trial steps1-4",
+  "created_utc": "2026-12-11T06:55:26.473898+00:00",
+  "source": "04_Working\\EXP-001\\DMV_GENESIS_BASE_RAW.blend",
+  "source_sha256_before": "1151f21f7424c8d254671b51786b3939e4da7e91f0b7bb04b107d432e9f7a3fb",
+  "source_sha256_after": "1151f21f7424c8d254671b51786b3939e4da7e91f0b7bb04b107d432e9f7a3fb",
+  "body_sha256_at_check": "36a6fabf2f0871e88c9e63a55e912ddfa78da520761f96a1dd5a0918ed69c089",
+  "build_script": "04_Working\\EXP-001\\DMV_HEAD_v001_build.py",
+  "build_script_sha256": "47f492001955cc91a88dba75dda168e02900fa67e6d1f1d3fc348c7e683828a2",
+  "parameters": {
+    "lower_cheek_width_m": 0.0035,
+    "cheek_forward_m": 0.0018,
+    "chin_raise_m": 0.003,
+    "chin_retract_m": 0.0025,
+    "bridge_retract_m": 0.003,
+    "nose_width_fraction": 0.1,
+    "upper_lip_height_m": 0.0033,
+    "lower_lip_height_m": 0.0022,
+    "lip_forward_m": 0.0032,
+    "mouth_narrow_fraction": 0.045,
+    "eye_center_lateral_m": 0.0008,
+    "brow_soften_m": 0.0018
+  },
+  "alignment_translation_m": [
+    0.0,
+    0.0,
+    -0.050189971923828125
+  ],
+  "body_neck_adapter": "Thin-plate RBF interpolated source-ID seam residual, fade zero by source Z=1.480m; facial geometry unchanged by adapter",
+  "method": "Analytic deterministic mesh fitting and rig-anchor placement, authored and visually reviewed with AI-assistant help; no ComfyUI/FaceID/MediaPipe/neural fitting/training processing of Daz content",
+  "reference_authority": "02_Masters/Models/DMV/references/INDEX.md",
+  "reference_priority": [
+    "06 crop + full",
+    "01 + crop",
+    "02-05 supporting"
+  ],
+  "license_status": "CXM_AMALA_ENTITLEMENT_AND_PERMITTED_AUTOMATION",
+  "distribution": "LOCAL_PRIVATE_NO_PUBLIC_UPLOAD",
+  "assumptions_cxm": [
+    "Neutral mouth state",
+    "Absolute head dimensions M01-M13",
+    "Occluded anatomy / ears / rear cranium",
+    "Profile lacks calibrated 90 degree source",
+    "Mirror convention and camera calibration"
+  ],
+  "not_done": [
+    "Facial deformation qualification",
+    "Hair",
+    "Production retopology / cleaned facial rig",
+    "Master approval"
+  ],
+  "rebuild_dependency_note": "Pinned RAW and Body Scratch snapshot required for exact script rebuild; head blend opens independently",
+  "lighting_finish": {
+    "exposure": 0,
+    "gamma": 1,
+    "Key_W": 6,
+    "Fill_W": 1.5,
+    "Rim_W": 5,
+    "world_strength": 0.1
+  },
+  "neck_band_trial": "Temporary diagnostic only; permanent band change rolled back to exact pre-band blend matching seven existing Cycles renders",
+  "AI_assistance_disclosure": {
+    "assistant": "Oci authored and reviewed deterministic Blender Python and directly inspected clay renders",
+    "tool_boundaries": "Daz files/renders were not submitted to ComfyUI, FaceID, MediaPipe, neural fitting or training tools. MediaPipe ran only on original DMV photographs.",
+    "rights_limit": "Amala asset entitlement and license interpretation remain CXM; this record does not claim complete license compliance."
+  },
+  "export_limits": {
+    "OBJ": "Static geometry/UV only; no rig, morphs or Blender drivers",
+    "GLB": "Skins and 95 head morph keys retained; all influences exported. Blender driver and custom-control logic not serialized. .blend remains authoritative.",
+    "GLB_material_warning": "Exporter warned unused active vertex color for a material; complete material/render fidelity is not qualified."
+  }
+}

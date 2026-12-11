@@ -1,0 +1,35 @@
+{
+  "registry_id": "DMV_IDENTITY_LOCK_REGISTRY",
+  "version": "v004",
+  "created_local": "2026-12-09",
+  "classification_tiers": {
+    "IDENTITY_LOCK": "Core recognizable traits of DMV that MUST NEVER be altered by any optimization, retopology, or pose script without explicit Gon redesign approval.",
+    "ANATOMY_LOCK": "Hard physiological & structural invariants required for realistic digital human validity (bilateral symmetry, femur > tibia, 0 weight bleed on medial bust, frozen neck band).",
+    "PROPORTION_LOCK": "Locked macro dimensions from DMV_profile_v002.json and approved ratio bounds.",
+    "DYNAMIC_FREEDOM": "Properties permitted and expected to vary lawfully with pose, gravity, compression, lighting, or downstream garment fitting."
+  },
+  "attributes": [
+    {"id": "ID-01", "attribute": "Hourglass silhouette archetype (high-set full bust + narrow high waist + violin-free curved hip + long slender legs)", "tier": "IDENTITY_LOCK", "authority": "DMV_profile_v002 + v005"},
+    {"id": "ID-02", "attribute": "Delicate, narrow, gently sloped East Asian feminine shoulders (no boxy/athletic bulk)", "tier": "IDENTITY_LOCK", "authority": "v005 + REG-01"},
+    {"id": "ID-03", "attribute": "Warm fair East Asian ivory-peach skin complexion & seamless Head Lane neck transition", "tier": "IDENTITY_LOCK", "authority": "DMV_profile_v002 + origin_01/06"},
+    {"id": "ID-04", "attribute": "Step 3 baseline identity-mark state (no silver anklet; tattoo deferred)", "tier": "IDENTITY_LOCK", "authority": "Gon decision 2026-12-08"},
+    {"id": "ID-05", "attribute": "Short-sleeve lightweight matte gray calibration unitard", "tier": "IDENTITY_LOCK", "authority": "Gon decision 2026-12-09"},
+
+    {"id": "AN-01", "attribute": "Frozen Neck Interface Band Z in [1.360, 1.390] m (max delta <= 3 um)", "tier": "ANATOMY_LOCK", "authority": "DMV_COLLABORATION.json"},
+    {"id": "AN-02", "attribute": "Bilateral skeletal symmetry <= 0.50 mm & torso L/R asymmetry <= 1.0%", "tier": "ANATOMY_LOCK", "authority": "SKL-01 / CS-01"},
+    {"id": "AN-03", "attribute": "Anatomical leg order: Femur > Tibia (crural index < 1.00, target [0.85, 0.94] CXM)", "tier": "ANATOMY_LOCK", "authority": "WP-02"},
+    {"id": "AN-04", "attribute": "Vertical landmark hierarchy: heel < ankle < knee < crotch < hip < waist < IMF < bust < neck", "tier": "ANATOMY_LOCK", "authority": "L02"},
+    {"id": "AN-05", "attribute": "Medial bust upperarm weight bleed <= 0.01 (MP-07) & 53-bone game_engine rig", "tier": "ANATOMY_LOCK", "authority": "BIO-03"},
+    {"id": "AN-06", "attribute": "100% Pure Quad topology (0 tris/ngons/non-manifold/poles >= 6, >= 97% val4) on .blend & .obj", "tier": "ANATOMY_LOCK", "authority": "TECH_STANDARD"},
+
+    {"id": "PR-01", "attribute": "Standing height = 165.00 +/- 0.20 cm (final subdivided)", "tier": "PROPORTION_LOCK", "authority": "DMV_profile_v002 (T1)"},
+    {"id": "PR-02", "attribute": "Bust = 92.0 +/- 0.50 cm, Waist = 58.0 +/- 0.50 cm, Hip = 94.0 +/- 0.50 cm", "tier": "PROPORTION_LOCK", "authority": "DMV_profile_v002 (T1)"},
+    {"id": "PR-03", "attribute": "WHR = 0.617 +/- 0.010; WBR = 0.630 +/- 0.010", "tier": "PROPORTION_LOCK", "authority": "Derived T1"},
+    {"id": "PR-04", "attribute": "Weight metadata = 49.0 kg (non-mesh metadata)", "tier": "PROPORTION_LOCK", "authority": "DMV_profile_v002 (T1)"},
+
+    {"id": "DF-01", "attribute": "Soft-tissue gravity shift in forward bend / overhead reach / supine poses", "tier": "DYNAMIC_FREEDOM", "authority": "DYN-02"},
+    {"id": "DF-02", "attribute": "Joint flexion creases & local soft-tissue compression under volume conservation", "tier": "DYNAMIC_FREEDOM", "authority": "DYN-01"},
+    {"id": "DF-03", "attribute": "Garment tension folds & micro-drape across dynamic poses", "tier": "DYNAMIC_FREEDOM", "authority": "T3 pose refs"},
+    {"id": "DF-04", "attribute": "Lighting specular / SSS optical response across different studio or scene HDRIs", "tier": "DYNAMIC_FREEDOM", "authority": "Cycles AgX"}
+  ]
+}

@@ -1,0 +1,711 @@
+{
+  "atlas_id": "DMV_LANDMARK_ATLAS",
+  "version": "v003",
+  "created_local": "2026-12-09",
+  "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+  "measurement_protocol": "MP-05_3D_LANDMARK_EXTRACTION",
+  "data_governance_warning": "ALL observed_value_xyz_m coordinates below were extracted from DMV_BODY_QUAD_BASELINE_v002.blend and MUST NOT be treated as verified physical Ground Truth.",
+  "source_mesh_observed": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+  "landmark_count": 31,
+  "derived_inter_landmark_relations_observed": {
+    "biacromial_joint_span_cm": 27.68,
+    "humerus_length_cm": 22.09,
+    "forearm_length_cm": 19.79,
+    "clavicle_elevation_deg": -8.42,
+    "bust_apex_inter_distance_cm": 20.9,
+    "femur_length_cm": 37.38,
+    "tibia_length_cm": 46.13,
+    "crural_index_tibia_over_femur": 1.234,
+    "inseam_z_cm": 75.55
+  },
+  "landmarks": [
+    {
+      "landmark_id": "LM-01",
+      "name": "NECK_BASE_C7",
+      "anatomical_definition": "Base of cervical spine / neck_01 joint origin.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.0,
+        0.0014,
+        1.3916
+      ],
+      "observed_z_pct_height": 84.34,
+      "relationships": [
+        "Inferior to Head Lane Z=1.39 m",
+        "Defines frozen neck band Z=[1.36,1.39] m"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 0.3,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-02",
+      "name": "SUPRASTERNAL_NOTCH",
+      "anatomical_definition": "Anterior midline sternal notch at base of neck.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.0,
+        -0.0932,
+        1.3187
+      ],
+      "observed_z_pct_height": 79.92,
+      "relationships": [
+        "Anterior anchor of clavicle pair LM-03L/R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-03L",
+      "name": "CLAVICLE_MEDIAL_L",
+      "anatomical_definition": "Left sternoclavicular joint origin.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.0242,
+        -0.0182,
+        1.3191
+      ],
+      "observed_z_pct_height": 79.95,
+      "relationships": [
+        "Mirrors LM-03R across X=0 (<=0.5 mm)"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 0.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-03R",
+      "name": "CLAVICLE_MEDIAL_R",
+      "anatomical_definition": "Right sternoclavicular joint origin.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.0242,
+        -0.0182,
+        1.3191
+      ],
+      "observed_z_pct_height": 79.95,
+      "relationships": [
+        "Mirrors LM-03L across X=0 (<=0.5 mm)"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 0.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-04L",
+      "name": "ACROMION_SHOULDER_L",
+      "anatomical_definition": "Left glenohumeral/acromion shoulder pivot.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.1384,
+        -0.0219,
+        1.3022
+      ],
+      "observed_z_pct_height": 78.92,
+      "relationships": [
+        "Defines biacromial span with LM-04R; clavicle slope with LM-03L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-04R",
+      "name": "ACROMION_SHOULDER_R",
+      "anatomical_definition": "Right glenohumeral/acromion shoulder pivot.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.1384,
+        -0.0219,
+        1.3022
+      ],
+      "observed_z_pct_height": 78.92,
+      "relationships": [
+        "Defines biacromial span with LM-04L; clavicle slope with LM-03R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-05L",
+      "name": "ELBOW_JOINT_L",
+      "anatomical_definition": "Left humeroulnar elbow hinge axis.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.1908,
+        -0.0262,
+        1.0876
+      ],
+      "observed_z_pct_height": 65.92,
+      "relationships": [
+        "Humerus segment LM-04L -> LM-05L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-05R",
+      "name": "ELBOW_JOINT_R",
+      "anatomical_definition": "Right humeroulnar elbow hinge axis.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.1908,
+        -0.0262,
+        1.0876
+      ],
+      "observed_z_pct_height": 65.92,
+      "relationships": [
+        "Humerus segment LM-04R -> LM-05R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-06L",
+      "name": "WRIST_JOINT_L",
+      "anatomical_definition": "Left radiocarpal wrist pivot.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.2224,
+        -0.1203,
+        0.9164
+      ],
+      "observed_z_pct_height": 55.54,
+      "relationships": [
+        "Forearm segment LM-05L -> LM-06L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-06R",
+      "name": "WRIST_JOINT_R",
+      "anatomical_definition": "Right radiocarpal wrist pivot.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.2224,
+        -0.1203,
+        0.9164
+      ],
+      "observed_z_pct_height": 55.54,
+      "relationships": [
+        "Forearm segment LM-05R -> LM-06R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-07L",
+      "name": "BUST_APEX_THELION_L",
+      "anatomical_definition": "Anterior-most projection point of left breast.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.1045,
+        -0.2079,
+        1.1846
+      ],
+      "observed_z_pct_height": 71.79,
+      "relationships": [
+        "Superior to IMF LM-08L; symmetric with LM-07R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 2.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-07R",
+      "name": "BUST_APEX_THELION_R",
+      "anatomical_definition": "Anterior-most projection point of right breast.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.1045,
+        -0.2079,
+        1.1846
+      ],
+      "observed_z_pct_height": 71.79,
+      "relationships": [
+        "Superior to IMF LM-08R; symmetric with LM-07L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 2.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-08L",
+      "name": "INFRAMAMMARY_FOLD_L",
+      "anatomical_definition": "Left inferior breast-thorax crease.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.106,
+        -0.1361,
+        1.123
+      ],
+      "observed_z_pct_height": 68.06,
+      "relationships": [
+        "Inferior to LM-07L; anchors MP-03 underbust plane"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-08R",
+      "name": "INFRAMAMMARY_FOLD_R",
+      "anatomical_definition": "Right inferior breast-thorax crease.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.106,
+        -0.1361,
+        1.123
+      ],
+      "observed_z_pct_height": 68.06,
+      "relationships": [
+        "Inferior to LM-07R; anchors MP-03 underbust plane"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-09",
+      "name": "LUMBAR_WAIST_SPINE",
+      "anatomical_definition": "Lumbar spine_01 pivot behind natural waist.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.0,
+        0.0266,
+        0.9792
+      ],
+      "observed_z_pct_height": 59.35,
+      "relationships": [
+        "Anchors lumbar lordosis & forward-bend hinge"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-10L",
+      "name": "WAIST_LATERAL_INDENT_L",
+      "anatomical_definition": "Left lateral narrowest waist indentation.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.1083,
+        -0.0255,
+        1.0483
+      ],
+      "observed_z_pct_height": 63.53,
+      "relationships": [
+        "Defines waist width X with LM-10R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-10R",
+      "name": "WAIST_LATERAL_INDENT_R",
+      "anatomical_definition": "Right lateral narrowest waist indentation.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.1083,
+        -0.0255,
+        1.0483
+      ],
+      "observed_z_pct_height": 63.53,
+      "relationships": [
+        "Defines waist width X with LM-10L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-11",
+      "name": "PELVIS_ROOT_CENTER",
+      "anatomical_definition": "Pelvic center / root bone pivot.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.0,
+        -0.022,
+        0.9138
+      ],
+      "observed_z_pct_height": 55.38,
+      "relationships": [
+        "Primary mass center of lower torso"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-12L",
+      "name": "HIP_ACETABULUM_L",
+      "anatomical_definition": "Left femoral head / hip socket pivot.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.1017,
+        -0.0168,
+        0.9028
+      ],
+      "observed_z_pct_height": 54.72,
+      "relationships": [
+        "Femur origin; symmetric with LM-12R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-12R",
+      "name": "HIP_ACETABULUM_R",
+      "anatomical_definition": "Right femoral head / hip socket pivot.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.1017,
+        -0.0168,
+        0.9028
+      ],
+      "observed_z_pct_height": 54.72,
+      "relationships": [
+        "Femur origin; symmetric with LM-12L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-13L",
+      "name": "OUTER_HIP_MAX_L",
+      "anatomical_definition": "Left widest lateral hip/trochanter contour.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.2373,
+        -0.1183,
+        0.9174
+      ],
+      "observed_z_pct_height": 55.6,
+      "relationships": [
+        "Defines max hip breadth with LM-13R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-13R",
+      "name": "OUTER_HIP_MAX_R",
+      "anatomical_definition": "Right widest lateral hip/trochanter contour.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.2373,
+        -0.1183,
+        0.9174
+      ],
+      "observed_z_pct_height": 55.6,
+      "relationships": [
+        "Defines max hip breadth with LM-13L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-14L",
+      "name": "GLUTEAL_APEX_L",
+      "anatomical_definition": "Left posterior-most gluteal projection.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.0467,
+        0.0888,
+        0.9185
+      ],
+      "observed_z_pct_height": 55.67,
+      "relationships": [
+        "Superior/posterior dual-peak partner to LM-13L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 2.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-14R",
+      "name": "GLUTEAL_APEX_R",
+      "anatomical_definition": "Right posterior-most gluteal projection.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.0467,
+        0.0888,
+        0.9185
+      ],
+      "observed_z_pct_height": 55.67,
+      "relationships": [
+        "Superior/posterior dual-peak partner to LM-13R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 2.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-15",
+      "name": "CROTCH_INSEAM_LOWEST",
+      "anatomical_definition": "Lowest medial perineal/crotch surface point.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.0217,
+        -0.0273,
+        0.7555
+      ],
+      "observed_z_pct_height": 45.79,
+      "relationships": [
+        "Defines standing inseam height from Z=0"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 2.0,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-16L",
+      "name": "KNEE_JOINT_L",
+      "anatomical_definition": "Left tibiofemoral knee hinge axis.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.1173,
+        -0.05,
+        0.5308
+      ],
+      "observed_z_pct_height": 32.17,
+      "relationships": [
+        "Femur LM-12L->LM-16L; Tibia LM-16L->LM-17L"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-16R",
+      "name": "KNEE_JOINT_R",
+      "anatomical_definition": "Right tibiofemoral knee hinge axis.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.1173,
+        -0.05,
+        0.5308
+      ],
+      "observed_z_pct_height": 32.17,
+      "relationships": [
+        "Femur LM-12R->LM-16R; Tibia LM-16R->LM-17R"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 1.5,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-17L",
+      "name": "ANKLE_MALLEOLUS_L",
+      "anatomical_definition": "Left talocrural ankle joint axis.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.144,
+        -0.0285,
+        0.0708
+      ],
+      "observed_z_pct_height": 4.29,
+      "relationships": [
+        "Inferior end of tibia segment"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 0.8,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-17R",
+      "name": "ANKLE_MALLEOLUS_R",
+      "anatomical_definition": "Right talocrural ankle joint axis.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.144,
+        -0.0285,
+        0.0708
+      ],
+      "observed_z_pct_height": 4.29,
+      "relationships": [
+        "Inferior end of tibia segment"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 0.8,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-18L",
+      "name": "HEEL_PLANTAR_FLOOR_L",
+      "anatomical_definition": "Left barefoot plantar floor contact.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        0.1248,
+        -0.1754,
+        0.0
+      ],
+      "observed_z_pct_height": 0.0,
+      "relationships": [
+        "Floor reference Z=0.000 m"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 0.2,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    },
+    {
+      "landmark_id": "LM-18R",
+      "name": "HEEL_PLANTAR_FLOOR_R",
+      "anatomical_definition": "Right barefoot plantar floor contact.",
+      "coordinate_system": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+      "unit": "m",
+      "target_value_xyz_m": null,
+      "observed_value_xyz_m": [
+        -0.1248,
+        -0.1754,
+        0.0
+      ],
+      "observed_z_pct_height": 0.0,
+      "relationships": [
+        "Floor reference Z=0.000 m"
+      ],
+      "source_reference": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v002\\3d\\DMV_BODY_QUAD_BASELINE_v002.blend",
+      "source_reliability": "OBSERVED_V002_MESH_ONLY",
+      "design_lock_status": "UNLOCKED_OBSERVED_ONLY",
+      "tolerance_cm": 0.2,
+      "verification_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH"
+    }
+  ],
+  "height_observed_cm": {
+    "pre_subsurf_deformed_cm": 165.0,
+    "final_subdivided_cm": 164.76,
+    "subsurf_shrinkage_cm": 0.24
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "spec_id": "DMV_HEAD_v001",
+  "project_id": "P1_DMV_Model",
+  "status": "AUTHORIZED_BUILD_TRIAL_NOT_MASTER_APPROVAL",
+  "execution": "LOCAL_DETERMINISTIC_BLENDER_5_3",
+  "scope": "Steps 1-4: Genesis interface, separate head file, neutral identity fitting, no-hair clay review",
+  "authority": {
+    "head_dna": "P1_DMV_Model/02_Specs_Briefs/specs/head/DMV_HEAD_DNA_v002.md",
+    "references": "P1_DMV_Model/01_References/INDEX.md",
+    "profile": "P1_DMV_Model/DMV_profile_v002.json",
+    "technical_standard": ".agents/skills/blender-garment-3d/SKILL.md",
+    "visual_qa": ".agents/skills/visual-qa/SKILL.md"
+  },
+  "source": {
+    "path": "P1_DMV_Model/03_Working/_RAW_G9_Amala.blend",
+    "sha256": "1151f21f7424c8d254671b51786b3939e4da7e91f0b7bb04b107d432e9f7a3fb",
+    "immutable": true,
+    "family": "Amala for Genesis 9",
+    "license_status": "CXM_ASSET_ENTITLEMENT_AND_PERMITTED_AUTOMATION_USE",
+    "no_ml_or_generative_processing_of_daz_content": true,
+    "no_public_upload": true
+  },
+  "body_reference": {
+    "path": "P1_DMV_Model/03_Working/DMV_BODY_v001.blend",
+    "mutable_upstream": true,
+    "read_only": true,
+    "hash_policy": "Record at actual interface check; never overwrite or use as the pinned Head source"
+  },
+  "inputs": {
+    "model": "Genesis 9 head from pinned RAW",
+    "garment": null,
+    "pose": "rest pose; reference-matched expression comparisons kept separate from neutral",
+    "scene": "fixed neutral gray clay studio, no hair and no identity texture"
+  },
+  "reference_ids": {
+    "priority_1": [
+      "REF-06C",
+      "REF-06"
+    ],
+    "priority_2": [
+      "REF-01",
+      "REF-01C"
+    ],
+    "supporting": [
+      "REF-02",
+      "REF-03",
+      "REF-04",
+      "REF-05"
+    ],
+    "head_design_guide": "REF-3V"
+  },
+  "references": [
+    {
+      "id": "REF-06C",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png"
+    },
+    {
+      "id": "REF-06",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front.jpg"
+    },
+    {
+      "id": "REF-01",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset.jpg"
+    },
+    {
+      "id": "REF-01C",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset_crop.png"
+    },
+    {
+      "id": "REF-02",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_02_night_front_soft.jpg"
+    },
+    {
+      "id": "REF-03",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_03_night_hair_cover.jpg"
+    },
+    {
+      "id": "REF-04",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_04_night_3q_right.jpg"
+    },
+    {
+      "id": "REF-05",
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_05_night_hand_hair.jpg"
+    },
+    {
+      "id": "REF-3V",
+      "path": "P1_DMV_Model/01_References/03_reference_sheets/DMV_head_3views_camera.png"
+    }
+  ],
+  "steps": [
+    {
+      "id": 1,
+      "task": "Measure and record actual Genesis Head/Body integration interface; no legacy v791 assumptions"
+    },
+    {
+      "id": 2,
+      "task": "Extract separate head-neck asset with eye/lash/mouth dependencies and required rig; create new Working file"
+    },
+    {
+      "id": 3,
+      "task": "Fit primary then secondary facial forms under reference hierarchy; label occluded geometry assumptions CXM"
+    },
+    {
+      "id": 4,
+      "task": "Render no-hair clay and source comparisons; run geometry/interface/fresh-reopen checks and independent QA"
+    }
+  ],
+  "preserve": [
+    "01_Raw/**",
+    "P1_DMV_Model/01_References/**",
+    "P1_DMV_Model/03_Working/DMV_GENESIS_BASE_RAW.blend",
+    "P1_DMV_Model/03_Working/DMV_BODY_QUAD_v013.blend",
+    "P<N>_<Project>/05_Approved/**"
+  ],
+  "interface_rules": {
+    "new_genesis_contract_required": true,
+    "record": [
+      "units",
+      "axes",
+      "object_world_transforms",
+      "rig_rest_transforms",
+      "neck_boundary_loops",
+      "topology_fingerprints",
+      "vertex_mapping_provenance",
+      "head_to_body_relation"
+    ],
+    "body_edit_allowed": false,
+    "head_boundary_may_be_open_for_integration": true,
+    "other_mesh_holes_not_accepted": true,
+    "numeric_acceptance_thresholds": "Not introduced by this brief"
+  },
+  "views": [
+    "front",
+    "three_quarter_left",
+    "three_quarter_right",
+    "profile_left",
+    "profile_right",
+    "back"
+  ],
+  "outputs": {
+    "blend": "P1_DMV_Model/03_Working/DMV_HEAD_v001.blend",
+    "build_script": "P1_DMV_Model/03_Working/DMV_HEAD_v001_build.py",
+    "review_directory": "P1_DMV_Model/04_Reviews/DMV_HEAD_v001/",
+    "required_reports": [
+      "geometry.json",
+      "interface.json",
+      "fresh_reopen.json",
+      "provenance.json",
+      "qa_review.json"
+    ],
+    "source_comparison_required": true,
+    "baseline_candidate_same_conditions": true,
+    "temporary_qa_location": "Scratch outside Working/Masters"
+  },
+  "cxm": [
+    "Amala asset entitlement and permitted automation use",
+    "Camera calibration and mirror convention",
+    "Hair-occluded contour/ears/scalp/rear cranium and unobserved profile",
+    "Neutral mouth state and absolute 3D metrics M01-M13",
+    "Genesis integration interface until measured",
+    "Identity acceptance and expression deformation until tested"
+  ],
+  "acceptance": {
+    "numerical_identity_gate_allowed": false,
+    "owner_identity_approval_required": true,
+    "claim_master_approval": false,
+    "allowed_report_statuses": [
+      "PASS",
+      "FAIL",
+      "CXM",
+      "NOT_TESTED"
+    ],
+    "remaining_visible_defects_require_fail": true,
+    "whole_body_measurement_claim_from_head_only_asset": false
+  },
+  "execution_guards": {
+    "one_heavy_blender_job_at_a_time": true,
+    "source_hash_before_after": true,
+    "disable_embedded_scripts": true,
+    "no_source_save": true,
+    "no_dispatch_or_schedule_changes": true
+  }
+}

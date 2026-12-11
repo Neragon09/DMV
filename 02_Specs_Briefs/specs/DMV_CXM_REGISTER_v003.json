@@ -1,0 +1,118 @@
+{
+  "register_id": "DMV_CXM_REGISTER",
+  "version": "v003",
+  "created_local": "2026-12-09",
+  "governance_rule": "No item in this register may be treated as verified Ground Truth or promoted to LOCKED_DESIGN_TARGET without explicit Gon sign-off and independent verification evidence.",
+  "cxm_items": [
+    {
+      "cxm_id": "CXM-01",
+      "attribute_id": "ANT_UNDERBUST_CM",
+      "layer": "L01_ANTHROPOMETRY",
+      "current_status": "PROVISIONAL_BUILD_ASSUMPTION",
+      "provisional_range": "73.0 - 77.0 cm (target 74.5 cm)",
+      "observed_v002_mesh": "74.40 cm (v002 IMF band) / 70.70 cm (erroneous Z=110 min scan fixed in WP-02)",
+      "reason": "DMV_profile_v002.json has bra_band_and_cup_size=null; 73-77 cm is Gon's 2026-12-08 temporary build assumption, not physical bra sizing.",
+      "closure_criteria": "Explicit Gon confirmation of final underbust circumference & bra band/cup mapping."
+    },
+    {
+      "cxm_id": "CXM-02",
+      "attribute_id": "ANT_SHOULDER_WIDTH_CM",
+      "layer": "L01_ANTHROPOMETRY",
+      "current_status": "CXM_VISUAL_ESTIMATE",
+      "provisional_range": "35.0 - 38.5 cm (bideltoid); 27.68 cm observed biacromial joint span",
+      "observed_v002_mesh": "37.38 cm (bideltoid)",
+      "reason": "Derived from 2D turnaround photos; drifted from [35, 38] in v001 to [35, 38.5] in v002 (CONF-06).",
+      "closure_criteria": "Gon visual sign-off on 3D FRONT silhouette overlay vs v005."
+    },
+    {
+      "cxm_id": "CXM-03",
+      "attribute_id": "ANT_INSEAM_AND_CRURAL_INDEX",
+      "layer": "L01_ANTHROPOMETRY / L03_SKELETAL",
+      "current_status": "CXM_CONFLICTING_SOURCES",
+      "provisional_range": "Inseam 74.5 - 79.0 cm; natural female crural index (tibia/femur) ~0.80 - 0.86",
+      "observed_v002_mesh": "Inseam 75.55 cm (pre-subsurf) / 74.43 cm (final); femur 37.38 cm, tibia 46.13 cm -> crural index 1.234 (anatomically elevated shin ratio!)",
+      "reason": "AI sheet claims 80-83 cm (CONF-03); WP-03 extraction also revealed v002 mesh has tibia > femur (1.234) requiring anatomical leg-segment review.",
+      "closure_criteria": "Gon decision on exact inseam & knee height Z in v003 mesh refinement."
+    },
+    {
+      "cxm_id": "CXM-04",
+      "attribute_id": "ANT_SECONDARY_LIMBS_NECK_HAND_FOOT",
+      "layer": "L01_ANTHROPOMETRY",
+      "current_status": "CXM_AI_ESTIMATE",
+      "provisional_range": "neck 29-32, upper_arm 23-26, forearm 19-22, wrist 13-15, hand_len 15-17, upper_thigh 51-57, mid_thigh 44-49, knee 30-34, calf 30-34, ankle 19-22, foot_len 22-24 cm",
+      "observed_v002_mesh": "Recorded per Z-slice in DMV_CROSS_SECTION_ATLAS_v003.json",
+      "reason": "Originates from unverified T4 AI anthropometric sheet.",
+      "closure_criteria": "Visual & dimensional verification against v005 turnaround and Gon sign-off."
+    },
+    {
+      "cxm_id": "CXM-05",
+      "attribute_id": "LM_3D_LANDMARK_COORDINATES",
+      "layer": "L02_LANDMARKS",
+      "current_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH",
+      "provisional_range": "31 landmarks in DMV_LANDMARK_ATLAS_v003.json",
+      "observed_v002_mesh": "All 31 XYZ coordinates recorded strictly as observed_value",
+      "reason": "Mesh-extracted coordinates reflect v002 baseline geometry, not verified physical anthropometry.",
+      "closure_criteria": "Gon approval of Body Baseline master mesh after resolving v002 proportion & leg-ratio findings."
+    },
+    {
+      "cxm_id": "CXM-06",
+      "attribute_id": "CS_CONTINUOUS_CONTOUR_ATLAS",
+      "layer": "L06_CROSS_SECTIONAL",
+      "current_status": "OBSERVED_FROM_V002_MESH_NOT_GROUND_TRUTH",
+      "provisional_range": "205 slices (10 mm base / 5 mm dense) in DMV_CROSS_SECTION_ATLAS_v003.json",
+      "observed_v002_mesh": "Bust W/D=1.121, Waist W/D=1.524, Hip W/D=1.828 (pre-subsurf)",
+      "reason": "2D v005 photos suffer sleeve/hair occlusion (CONF-01/02); 3D atlas is observed from v002 mesh.",
+      "closure_criteria": "Multi-view 3D-vs-v005 silhouette overlay sign-off by Gon."
+    },
+    {
+      "cxm_id": "CXM-07",
+      "attribute_id": "SKN_NECK_CONTINUITY_AND_REGIONAL_MAP",
+      "layer": "L10_SKIN_IDENTITY",
+      "current_status": "CXM_PENDING_HEAD_LANE_MERGE",
+      "provisional_range": "Warm fair East Asian ivory-peach; seamless neck transition across Z=1.36-1.39 m",
+      "observed_v002_mesh": "Placeholder warm fair tone (no Head Lane texture merged yet)",
+      "reason": "Final calibrated color & melanin/hemoglobin balance across Z=1.36-1.39 m requires Head Lane delivery from GitHub/ChatGPT team.",
+      "closure_criteria": "Joint Body+Head Lane Cycles AgX render match across neck seam."
+    },
+    {
+      "cxm_id": "CXM-08",
+      "attribute_id": "TECH_UNITARD_SLEEVE_LENGTH",
+      "layer": "TECHNICAL_STANDARD_DOMAIN",
+      "current_status": "CLOSED_RESOLVED_BY_GON_2026_12_09",
+      "provisional_range": "SHORT UPPER-ARM SLEEVES (confirmed by Gon on 2026-12-09 matching DMV_unitard_gray_ghost_mannequin.jpg)",
+      "observed_v002_mesh": "Long-sleeve in v002; rebuilt as short-sleeve in v003",
+      "reason": "Resolved CONF-09 per Gon explicit decision.",
+      "closure_criteria": "CLOSED."
+    },
+    {
+      "cxm_id": "CXM-09",
+      "attribute_id": "ANT_HEAD_TO_BODY_RATIO",
+      "layer": "OUT_OF_BODY_LANE_SCOPE",
+      "current_status": "CXM_HEAD_LANE_DEPENDENT",
+      "provisional_range": "6.6 (AI sheet) vs ~7.2-7.5 (v005 visual)",
+      "observed_v002_mesh": "Not evaluated (Head Lane Z > 1.39 m excluded)",
+      "reason": "Belongs to Head Lane & full-body integration stage.",
+      "closure_criteria": "Evaluate after Head Lane merge."
+    },
+    {
+      "cxm_id": "CXM-10",
+      "attribute_id": "SFT_GRAVITY_AND_COMPRESSION_MODULI",
+      "layer": "L05_SOFT_TISSUE / L09_DYNAMIC",
+      "current_status": "CXM_QUALITATIVE_ONLY",
+      "provisional_range": "Qualitative volume preservation & gravity droop behavior from T3 pose refs",
+      "observed_v002_mesh": "Static armature + CorrectiveSmooth (no soft-tissue FEM/jiggle solver yet)",
+      "reason": "Physical soft-tissue elasticity cannot be measured from 2D photos; governed qualitatively until pose-corrective shape keys are authored.",
+      "closure_criteria": "Pose-corrective shape keys verified visually against 02_pose_references/."
+    },
+    {
+      "cxm_id": "CXM-11",
+      "attribute_id": "GARMENT_FIT_AND_PATTERN_GRADING",
+      "layer": "DOWNSTREAM_PRODUCTION",
+      "current_status": "CXM_PHYSICAL_REQUIRED",
+      "provisional_range": "Briefs M provisional (hip 94 cm), bra band/cup null",
+      "observed_v002_mesh": "N/A",
+      "reason": "3D meshes and 2D images never replace physical garment pattern grading and fitting.",
+      "closure_criteria": "Physical prototype fitting outside digital twin scope."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "spec_id": "DMV_BODY_ACCEPTANCE",
+  "version": "v002",
+  "spec_type": "Quantitative Verification & Acceptance Standard (Body Lane)",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.36 m). Defines exact PASS / FAIL / CXM acceptance gates executed by audit_dmv_body_dna_v002.py plus mandatory Visual QA and Gon Sign-Off.",
+  "companion_documents": {
+    "body_dna_json": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v002.json",
+    "tech_standard_json": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_TECH_STANDARD_v002.json",
+    "automated_qa_script": "P1_DMV_Model/02_Specs_Briefs/tools/dmv_legacy_tools/audit_dmv_body_dna_v002.py",
+    "visual_qa_skill": ".agents/skills/visual-qa/SKILL.md"
+  },
+  "verdict_governance": {
+    "no_evidence_no_pass_rule": "NEVER report PASS unless automated audit JSON was executed on the exact candidate .blend AND visual QA renders were inspected directly via read_file. Unexecuted gates MUST report NOT_EXECUTED, preventing overall PASS.",
+    "cxm_isolation_rule": "Attributes marked CXM or CXM_PROVISIONAL_BUILD_TARGET MUST be reported as CXM (or CXM_IN_PROVISIONAL_RANGE / CXM_OUT_OF_PROVISIONAL_RANGE) and NEVER upgraded to LOCKED PASS without Gon's explicit confirmation.",
+    "overall_verdict_logic": {
+      "PASS_TECHNICAL_PENDING_VISUAL_AND_GON": "All automated HARD gates (G1..G5) PASS; awaiting Visual QA (G6) and Gon approval (G7).",
+      "PASS_READY_FOR_GON_APPROVAL": "All automated HARD gates (G1..G5) PASS AND independent Visual QA (G6) PASS with 0 critical defects.",
+      "APPROVED_MASTER": "Only after Gon explicitly approves (G7) and Archivist promotes to P<N>_<Project>/05_Approved/ or 02_Masters/.",
+      "FAIL": "Any automated HARD gate fails OR any Visual QA critical defect exists."
+    }
+  },
+  "five_pillars_mapping": {
+    "Identity": ["G1_PROPORTION (WHR/WBR hourglass contrast)", "G2_LANDMARKS_AND_CROSS_SECTION", "G6_VISUAL_QA (5-view silhouette alignment vs v005)"],
+    "Anatomy": ["G2_LANDMARKS_AND_CROSS_SECTION (landmark Z & cross-section W/D)", "G4_SKELETAL_AND_WEIGHTS (symmetry & medial bust bleed)", "G6_VISUAL_QA (4x-6x anatomy close-ups)"],
+    "Proportion": ["G1_PROPORTION (165 cm, 92-58-94 cm locked tolerances + CXM tracking)"],
+    "Topology": ["G3_TOPOLOGY (100% quad, 0 tris/ngons/non-manifold/poles>=6, >=97% valence-4, .obj quad parity)"],
+    "Deformation": ["G4_SKELETAL_AND_WEIGHTS (53-bone rig, medial bust bleed <=0.01)", "G5_CLEARANCE_AND_DEFORMATION (4-pose stress test: 0 zero-area faces, BVH clearance)", "G6_VISUAL_QA (4-pose render check)"]
+  },
+  "automated_gates": {
+    "G1_PROPORTION": {
+      "pillar": "Proportion & Identity",
+      "protocol": "M1_TORSO_CONVEX_HULL + M2_VERTICAL_EXTENT + M3_LINEAR_LANDMARK_SPAN",
+      "hard_checks": {
+        "height_cm": {"target": 165.0, "tolerance": 0.20, "status_type": "LOCKED"},
+        "bust_cm": {"target": 92.0, "tolerance": 0.50, "status_type": "LOCKED"},
+        "waist_cm": {"target": 58.0, "tolerance": 0.50, "status_type": "LOCKED"},
+        "hip_cm": {"target": 94.0, "tolerance": 0.50, "status_type": "LOCKED"},
+        "whr_ratio": {"target": 0.617, "tolerance": 0.010, "status_type": "LOCKED"},
+        "wbr_ratio": {"target": 0.630, "tolerance": 0.010, "status_type": "LOCKED"}
+      },
+      "cxm_tracked_checks": {
+        "underbust_cm": {"provisional_range": [73.0, 77.0], "status_type": "CXM_PROVISIONAL_BUILD_TARGET"},
+        "shoulder_width_cm": {"provisional_range": [35.0, 38.5], "status_type": "CXM_PROVISIONAL_BUILD_TARGET"},
+        "inseam_cm": {"provisional_range": [74.5, 79.0], "status_type": "CXM_PROVISIONAL_BUILD_TARGET"}
+      }
+    },
+    "G2_LANDMARKS_AND_CROSS_SECTION": {
+      "pillar": "Anatomy & Identity",
+      "protocol": "M3_LINEAR_LANDMARK_SPAN + M4_CROSS_SECTION_AXES",
+      "hard_checks": {
+        "bust_z_cm": {"min": 117.0, "max": 126.0, "note": "Bust apex Z-band anatomical sanity"},
+        "waist_z_cm": {"min": 101.0, "max": 112.0, "note": "High natural waist Z-band"},
+        "hip_z_cm": {"min": 82.0, "max": 98.0, "note": "Fullest hip/gluteal Z-band"},
+        "anatomical_vertical_order": "hip_z_cm < waist_z_cm < underbust_z_cm < bust_z_cm"
+      },
+      "cxm_tracked_checks": {
+        "bust_cross_section_wd_ratio": {"provisional_range": [1.05, 1.35], "status_type": "CXM"},
+        "waist_cross_section_wd_ratio": {"provisional_range": [1.15, 1.45], "status_type": "CXM"},
+        "hip_cross_section_wd_ratio": {"provisional_range": [1.20, 1.55], "status_type": "CXM"}
+      }
+    },
+    "G3_TOPOLOGY": {
+      "pillar": "Topology",
+      "protocol": "Blender bmesh base & evaluated mesh inspection (+ optional .obj parser)",
+      "hard_checks": {
+        "body_base_quad_pct": {"min": 100.0},
+        "body_base_tris": {"max": 0},
+        "body_base_ngons": {"max": 0},
+        "body_base_non_manifold_edges": {"max": 0},
+        "body_base_zero_area_faces": {"max": 0},
+        "body_base_valence_4_pct": {"min": 97.0},
+        "body_base_poles_ge_6": {"max": 0},
+        "unitard_base_quad_pct": {"min": 100.0, "when_present": true},
+        "unitard_base_tris": {"max": 0, "when_present": true},
+        "unitard_base_ngons": {"max": 0, "when_present": true},
+        "obj_quad_pct": {"min": 100.0, "when_obj_provided": true}
+      }
+    },
+    "G4_SKELETAL_AND_WEIGHTS": {
+      "pillar": "Anatomy & Deformation",
+      "protocol": "Armature bone count, L/R symmetry, medial bust weight audit, neck band guard",
+      "hard_checks": {
+        "deform_bone_count": {"exact": 53},
+        "bilateral_bone_symmetry_max_m": {"max": 0.0005},
+        "medial_bust_upperarm_weight_bleed_max": {"max": 0.01},
+        "neck_band_vertices_present": {"min": 1, "note": "Confirm Z in [1.36, 1.39] m interface exists"},
+        "neck_band_delta_vs_ref_m": {"max": 0.000003, "when_ref_blend_provided": true}
+      }
+    },
+    "G5_CLEARANCE_AND_DEFORMATION": {
+      "pillar": "Deformation",
+      "protocol": "M5_BVH_CLEARANCE + M6_POSE_DEFORMATION_CHECK",
+      "hard_checks": {
+        "neutral_body_zero_area_faces": {"max": 0},
+        "pose_test_zero_area_faces_max": {"max": 0, "when_run_poses": true},
+        "neutral_garment_bvh_overlaps_max": {
+          "strict_target": 0,
+          "note": "Any >0 BVH overlap between Body and Unitard MUST be reported honestly as FAIL or WARNING_NONZERO_MICRO_CONTACT (never hidden as 0). Hard fail if > 0 in strict mode."
+        }
+      },
+      "standard_stress_poses": [
+        {"name": "Arms_Raised_80deg", "bones": {"upperarm_l": [0, 0, -80], "upperarm_r": [0, 0, 80]}},
+        {"name": "Elbow_Bend_90deg", "bones": {"lowerarm_l": [0, 0, 90], "lowerarm_r": [0, 0, -90]}},
+        {"name": "Forward_Bend_45deg", "bones": {"spine_01": [22, 0, 0], "spine_02": [23, 0, 0]}},
+        {"name": "Squat_Hip65_Knee75", "bones": {"thigh_l": [-65, 0, 0], "thigh_r": [-65, 0, 0], "calf_l": [75, 0, 0], "calf_r": [75, 0, 0]}}
+      ]
+    }
+  },
+  "manual_and_visual_gates": {
+    "G6_VISUAL_QA": {
+      "owner": "qa-reviewer (independent read-only audit per .agents/skills/visual-qa/SKILL.md)",
+      "required_artifacts": [
+        "3d_renders/five_views.png",
+        "3d_renders/anatomy_closeups.png",
+        "3d_renders/deformation_4poses.png"
+      ],
+      "readme_section_7_criteria_applicable_to_body_lane": [
+        "2. Silhouette & hourglass proportion fidelity vs DMV_body_turnaround_5views_v005.png",
+        "3. Natural anatomical realism (clavicle, bust/IMF curve, waist taper, gluteal fold, hands, feet)",
+        "4. Calibration gray unitard matte fabric look & tension readability",
+        "5. Zero visible skin poke-through or garment self-intersection",
+        "6. Natural Cycles AgX studio lighting & shadow falloff",
+        "7. Clean deformation across all 4 stress poses without tearing or pinching"
+      ],
+      "excluded_head_lane_criteria": [
+        "1. Facial likeness & hair (Z > 1.39 m — owned by Head Lane)"
+      ]
+    },
+    "G7_GON_SIGN_OFF": {
+      "owner": "Gon",
+      "rule": "Mandatory explicit approval from Gon before promoting any Body Lane package from P<N>_<Project>/04_Reviews/ to P<N>_<Project>/05_Approved/ or 02_Masters/."
+    }
+  }
+}

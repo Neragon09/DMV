@@ -1,0 +1,74 @@
+{
+  "audit_id": "DMV_REGRESSION_AUDIT_v001_v002_to_v003",
+  "version": "v003",
+  "created_local": "2026-12-09",
+  "compared_versions": {
+    "v001": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v001.json",
+    "v002": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v002.json",
+    "profile_locked_ref": "P1_DMV_Model/DMV_profile_v002.json",
+    "v003_target": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v003.json"
+  },
+  "locked_core_integrity_check": {
+    "height_cm": {"profile": 165.0, "v001": 165.0, "v002": 165.0, "v003": 165.0, "status": "PRESERVED_EXACT"},
+    "weight_kg_metadata": {"profile": 49.0, "v001": 49.0, "v002": 49.0, "v003": 49.0, "status": "PRESERVED_EXACT"},
+    "bust_cm": {"profile": 92.0, "v001": 92.0, "v002": 92.0, "v003": 92.0, "status": "PRESERVED_EXACT"},
+    "waist_cm": {"profile": 58.0, "v001": 58.0, "v002": 58.0, "v003": 58.0, "status": "PRESERVED_EXACT"},
+    "hip_cm": {"profile": 94.0, "v001": 94.0, "v002": 94.0, "v003": 94.0, "status": "PRESERVED_EXACT"}
+  },
+  "regressions_detected_v001_to_v002": [
+    {
+      "regression_id": "REG-01",
+      "category": "LOST_ATTRIBUTES",
+      "severity": "HIGH",
+      "details": [
+        "neck_circumference_cm ([29.0, 32.0] cm in v001) was dropped in v002.",
+        "hand_length_cm ([15.0, 17.0] cm) and foot_length_cm ([22.0, 24.0] cm) were demoted from structured anthropometry fields to prose text in v002 Layer 07.",
+        "v005 2D silhouette profile tables (14 FRONT Z-slices & 23 RIGHT Z-slices) were dropped in v002 instead of being preserved with occlusion metadata."
+      ],
+      "v003_remediation": "Restored neck_circumference_cm, hand_length_cm, foot_length_cm as first-class 14-field attributes in Layer 01 (status=CXM), and preserved v005 2D silhouette reference tables as T2_VISUAL_2D_OBSERVED_REF alongside 3D Cross-sectional Geometry Atlas."
+    },
+    {
+      "regression_id": "REG-02",
+      "category": "REFERENCE_POSE_DRIFT",
+      "severity": "HIGH",
+      "details": "v001 pillar_4 defined 'hip_tilt_hand_on_hip' (asymmetric waist cinch & lateral hip expansion) from Elegant Gray Jumpsuit Studio Portrait.png. v002 Layer 09 replaced it with 'pose_2_elbow_bend_90', silently losing the asymmetric hip/waist deformation test.",
+      "v003_remediation": "Restored 'hip_tilt_hand_on_hip' as canonical Dynamic Pose #3 alongside 'elbow_bend_90' (Pose #2), preserving all 5 dynamic biomechanics/deformation scenarios mapped explicitly to 02_pose_references/."
+    },
+    {
+      "regression_id": "REG-03",
+      "category": "UNLOGGED_RANGE_AND_TOLERANCE_DRIFT",
+      "severity": "MEDIUM",
+      "details": [
+        "shoulder_width_cm widened silently from [35.0, 38.0] cm (v001) to [35.0, 38.5] cm (v002).",
+        "inseam_cm shifted silently from [75.0, 80.0] cm (v001) to [74.5, 79.0] cm (v002).",
+        "calibration_garment sleeve spec contradicted between v001 ('short upper-arm sleeves') and TECH_STANDARD_v002 ('long sleeve')."
+      ],
+      "v003_remediation": "Logged all range shifts in DMV_DATA_CONFLICT_LEDGER_v003.json; locked all unverified ranges strictly as CXM (never promoted to ground truth); flagged unitard sleeve spec conflict (CONF-09) for Gon verification."
+    },
+    {
+      "regression_id": "REG-04",
+      "category": "MEASUREMENT_PROTOCOL_AMBIGUITY",
+      "severity": "HIGH",
+      "details": [
+        "Subdivision Surface shrinkage caused 0.24 cm height discrepancy between base cage (165.00 cm) and evaluated render mesh (164.76 cm).",
+        "underbust_cm scan in v002 auditor searched min across [110, 116] cm and hit Z=110.0 cm (upper waist = 70.70 cm) instead of the true inframammary fold (Z~112.5-115.0 cm).",
+        "medial_bust_upperarm_weight_bleed bounding box (|X|<0.13, Z in [1.10,1.28]) accidentally caught inner-arm/axilla vertices (weight=1.0) because torso-vertex masking was omitted."
+      ],
+      "v003_remediation": "Created dedicated WP-02 Measurement Protocol Standard (DMV_MEASUREMENT_PROTOCOL_v003.json/.md) specifying exact mesh evaluation state (PRE_SUBSURF_DEFORMED vs FINAL_SUBDIVIDED), exact IMF inflection detection for underbust, and torso-only vertex masking for bust weight bleed."
+    },
+    {
+      "regression_id": "REG-05",
+      "category": "CONFLATION_OF_DNA_AND_SHADER_IMPLEMENTATION",
+      "severity": "MEDIUM",
+      "details": "v002 Layer 10 (Skin DNA) mixed anatomical skin identity directly with Cycles Principled BSDF implementation constants (linear RGB, SSS scale_m, roughness scalar).",
+      "v003_remediation": "Separated Skin Identity (color zones, undertone, regional vascularity/melanin variation, surface micro-features, Head Lane continuity contract) in Body DNA v003 from Cycles BSDF shader parameters in Technical Standard."
+    },
+    {
+      "regression_id": "REG-06",
+      "category": "DATA_GOVERNANCE_GAP",
+      "severity": "HIGH",
+      "details": "v001 and v002 used a single 'value' key, risking conflation of Target Value, Observed Value (from mesh), and Verified Value, and lacked attribute_id, coordinate_system, design_lock_status, dependencies, and evidence.",
+      "v003_remediation": "Enforced strict 14-field data governance schema across every attribute in DMV_BODY_DNA_v003.json; Target Value, Observed Value, and Verified Value are strictly separated."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "version": 4,
+  "updated_local": "2026-12-07",
+  "objective": "Phân tách 2 làn song song theo chỉ thị ngày 2026-12-07 của Gon: (1) Làn Đầu (Z > 1.39 m) do ChatGPT trên GitHub đảm nhiệm theo đặc tả Head DNA hiện hành tại P1_DMV_Model/02_Specs_Briefs/specs/head/DMV_HEAD_DNA_v002.md; (2) Làn Thân (Z < 1.36 m: body, tay, chân/móng, đồ xám, rig 53 xương) do Oci trên workspace local đảm nhiệm. Hai bên khóa cứng dải cổ 1.36–1.39 m (sai lệch <= 3 micromet), bảo toàn số đo v002 (165 cm / 92–58–94 cm) và chỉ trình Gon duyệt chốt cuối.",
+  "source": {
+    "scene": ".runtime/facefit/native_assembly_v791/study.blend",
+    "sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB"
+  },
+  "profile": {
+    "path": "P1_DMV_Model/DMV_profile_v002.json",
+    "sha256": "2ED5F73921622D3D8AD6F475B623B9F9D5F9D64CBE87885D7E64E7526D721B3E",
+    "height_cm": 165,
+    "bust_cm": 92,
+    "waist_cm": 58,
+    "hip_cm": 94
+  },
+  "origin": {
+    "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+    "sha256": "24f28bd367879c36a731489f1a44284ef9cb01c6ef7710cc65213440427f8c9f"
+  },
+  "lanes": {
+    "gemini_head": {
+      "config": "P1_DMV_Model/02_Specs_Briefs/specs/head/WORKLOAD.json",
+      "write": [
+        "P1_DMV_Model/02_Specs_Briefs/specs/head/",
+        ".runtime/dmv_gemini_head/"
+      ],
+      "scope": "All head/face/eyes/lashes/hair production; legacy boundary verifier lane oci_head is a region identifier only"
+    },
+    "gemini_body": {
+      "config": "P1_DMV_Model/02_Specs_Briefs/GEMINI_BODY/WORKLOAD.json",
+      "write": [
+        "P1_DMV_Model/02_Specs_Briefs/GEMINI_BODY/",
+        ".runtime/dmv_gemini_body/"
+      ],
+      "scope": "Body/hands/feet/nails/gray garment production; existing candidate is immutable intake anchor"
+    },
+    "gemini_integration": {
+      "write": [
+        ".runtime/dmv_gemini_integration/"
+      ],
+      "scope": "Combine independently accepted modules; revalidate full actor"
+    },
+    "oci_review": {
+      "config": "P1_DMV_Model/02_Specs_Briefs/OCI_REVIEW/WORKLOAD.json",
+      "write": [
+        "P1_DMV_Model/02_Specs_Briefs/OCI_REVIEW/",
+        ".runtime/dmv_oci_review/",
+        ".runtime/dmv_collaboration/"
+      ],
+      "scope": "Task definitions, independent visual/geometry checks, evidence and continuity; do not edit production mesh/material/rig/garment sources"
+    }
+  },
+  "interface": {
+    "version": 1,
+    "units": "Blender world meters, +Z up, front toward -Y; inherit canonical world transforms and pose",
+    "body_object": "Body",
+    "body_lower_owner": "oci_local",
+    "body_upper_owner": "chatgpt_github",
+    "gemini_body_edit_z_max_exclusive_m": 1.36,
+    "oci_head_edit_z_min_exclusive_m": 1.39,
+    "shared_neck_band_z_m": [
+      1.36,
+      1.39
+    ],
+    "shared_neck_band_editable": false,
+    "evaluated_body_topology": "Keep evaluated vertex ordering/count and triangle indices identical to baseline in interface v1; append new separate objects for nails if needed. Do not remesh/split Body. Any necessary topology change needs a versioned interface change and integration plan first.",
+    "max_frozen_world_delta_m": 3e-06,
+    "freeze_armature_rest_pose_and_world": true,
+    "freeze_Body_crown_z_at_or_above_m": 1.645,
+    "seam_snapshot": ".runtime/dmv_collaboration/interface_v1.npz",
+    "seam_manifest": ".runtime/dmv_collaboration/interface_v1.json",
+    "scope_status": "Technical collaboration partition, not an anatomical measurement or new approved proportion",
+    "legacy_verifier_lanes": {
+      "head": "oci_head",
+      "body": "gemini_body"
+    }
+  },
+  "shared_compute": {
+    "heavy_jobs_max": 1,
+    "runner": "P1_DMV_Model/02_Specs_Briefs/tools/dmv_legacy_tools/dmv_serial.py",
+    "locking": "Per-job CPU/RAM admission; one heavy process total. No whole-batch resource lease. Separate source revisions and short shared-file lock only when needed.",
+    "max_active_per_owner": 1,
+    "resource_policy": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_RESOURCE_POLICY.json"
+  },
+  "integration": {
+    "owner": "gemini_worker",
+    "rule": "Start from immutable baseline, combine lane operations/deltas; never replace one whole scene with the other. Body masks overlap in fixed neck band. Recheck materials, surface, measurements, hair/cloth collisions, rig and five final views.",
+    "goal_complete": false,
+    "requires_Gon_for_master_promotion": true,
+    "reviewer": "oci_review"
+  },
+  "status": "SPLIT_LANE_OCI_BODY_CHATGPT_HEAD",
+  "coordination": {
+    "owner": "oci_local",
+    "protocol": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_GEMINI_CONTROL.md",
+    "config": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_GEMINI_CONTROL.json",
+    "gemini_submission": "SUPERSEDED_BY_SPLIT_LANE",
+    "acceptance": "Two-lane parallel development: ChatGPT owns Head (Z > 1.39 m) via GitHub DMV_repo; Oci owns Body/Hands/Feet/Nails/Unitard (Z < 1.36 m) locally; shared neck band 1.36–1.39 m frozen; Gon final approval.",
+    "head_goal_independent": false,
+    "continuity": "P1_DMV_Model/02_Specs_Briefs/DMV_CONTINUITY.md",
+    "execution_mode": "GEMINI_DIRECT_IDE_HANDOFF"
+  },
+  "roles": {
+    "builder": "gemini_worker",
+    "coordinator": "oci_review",
+    "independent_reviewer": "oci_review",
+    "final_approver": "Gon",
+    "single_builder": true
+  },
+  "workflow_documents": {
+    "task_template": "P1_DMV_Model/02_Specs_Briefs/DMV_TASK_TEMPLATE.md",
+    "handoff_checklist": "P1_DMV_Model/02_Specs_Briefs/DMV_HANDOFF_CHECKLIST.md",
+    "qa_reuse": "P1_DMV_Model/02_Specs_Briefs/DMV_QA_REUSE.json",
+    "resume_plan": "P1_DMV_Model/02_Specs_Briefs/DMV_RESUME_PLAN.json"
+  },
+  "targets": {
+    "A": {
+      "status": "GON_ORIGINAL_FINAL_TARGET",
+      "description": "Đích A là yêu cầu gốc của Gon và là chuẩn nghiệm thu cuối. Dựng DMV trong workspace bằng nguồn 3D chỉnh sửa và tái sử dụng được, giữ identity theo INDEX (#6 ưu tiên 1; #1 ưu tiên 2), bộ số đo v002 165 cm và 92–58–94 cm, dáng đứng thẳng hai tay duỗi, bộ đồ xám và năm góc từ cùng model với chất lượng hình thể/nhận diện như ảnh tham chiếu, có QA, phép kiểm, nguồn tái dựng và OBJ/GLB mở lại được."
+    },
+    "A_prime": {
+      "status": "GON_AUTHORIZED_PROVISIONAL_BUILD_TARGET",
+      "definition": "P1_DMV_Model/02_Specs_Briefs/DMV_TARGET_DEFINITION_v001.json",
+      "board": "P1_DMV_Model/02_Specs_Briefs/DMV_TARGET_REVIEW_v001.html",
+      "priority": "A takes precedence; final visual approval pending Gon"
+    }
+  },
+  "direct_handoff": {
+    "mode": "GEMINI_DIRECT_IDE_HANDOFF",
+    "authorization": "Gon 2026-12-05 explicitly keeps A and authorizes A-prime provisionally for building; requests new goal and prompt for Gemini.",
+    "prompt": "P1_DMV_Model/02_Specs_Briefs/DMV_GEMINI_DIRECT_PROMPT_v001.md",
+    "producer": "Gemini",
+    "independent_reviewer": "Oci when available",
+    "final_approver": "Gon",
+    "checkpoint": ".runtime/dmv_gemini_integration/A_PRIME_DIRECT_v001/checkpoint.json",
+    "allow_candidate_iterations_without_oci_between_tickets": true,
+    "self_check_can_approve_master": false,
+    "managed_dispatch_enabled": false,
+    "external_executor_started_by_oci": false,
+    "resource_scheduler_required": true
+  },
+  "updated_date_local": "2026-12-05",
+  "reference_policy": {
+    "authority": "P1_DMV_Model/01_References/INDEX.md",
+    "primary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+    "primary_full_image": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front.jpg",
+    "secondary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset.jpg",
+    "secondary_crop": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset_crop.png",
+    "supporting_originals": [
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_02_night_front_soft.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_03_night_hair_cover.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_04_night_3q_right.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_05_night_hand_hair.jpg"
+    ],
+    "head_hair_design_comparison": "P1_DMV_Model/01_References/03_reference_sheets/DMV_head_3views_camera.png",
+    "standing_visual_target": "P1_DMV_Model/01_References/01_original_references/DMV_body_turnaround_5views_v005.png",
+    "unitard_design": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+    "limits": "INDEX controls source roles and priority. Design sheets and pose images are visual references, not measured anatomy or calibrated cameras. Historical receipts retain original inputs; this update does not approve a candidate or Master."
+  },
+  "head_dna": "P1_DMV_Model/02_Specs_Briefs/specs/head/DMV_HEAD_DNA_v002.md"
+}

@@ -1,0 +1,132 @@
+{
+  "artifacts": {
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\body_context_manifest.json": {
+      "size": 4830,
+      "sha256": "588d57c2d919ec5971cc85cf2e22d9a2864b93fb3574ee7e70fa759253324a25"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\delivery_validation.json": {
+      "size": 808,
+      "sha256": "f0b5a5a1a8f27e8a5542cbefcad4cf4a331516a297d3fb60e253c4a7448f164c"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_back.png": {
+      "size": 995148,
+      "sha256": "25cd2fe0df333f32fc8f8c35f522361c79ca9084d9b54db6934d91d4224972ca"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_baseline_front.png": {
+      "size": 1052108,
+      "sha256": "60da37085100cddcf33cb6cd7f1415e4cc58c87a6f3dbbf36d412da8497ca606"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_body_context_front.png": {
+      "size": 450470,
+      "sha256": "ce6b7ff4682df2c3162c9daaba6d2a60e8b87f4fd9c08386f6b3c112a981b319"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_body_context_welded_front.png": {
+      "size": 450148,
+      "sha256": "13ee0c9b0d2e9999d54c45caccd1a9e3a328e00d0f015a989c230c235aa4fc02"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_front.png": {
+      "size": 1052596,
+      "sha256": "7f084a5ed8424a735ace272931002e55d387652bfab805acac0a652e48fc1f61"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_neck_context_3q.png": {
+      "size": 573247,
+      "sha256": "c3e0c4a340120b1d37af8da9bfdcea5ce1c8210260340bb521c7a88582938925"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_neck_context_cycles_3q.png": {
+      "size": 501286,
+      "sha256": "bcb4ea0742848eb8497e48d6fb2cccc2a1f127621af0d81f164bb1e2668fc0d4"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_neck_context_welded_3q.png": {
+      "size": 573600,
+      "sha256": "29a11b588328ea61fad862a99159122bc36ff016b0fc9cbda61de2cd8c2ece85"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_profile_left.png": {
+      "size": 1025128,
+      "sha256": "853010cda0b93d594d374410f2370166d53b48990bc21a9a9fdac39f2c29d9c1"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_profile_right.png": {
+      "size": 1020485,
+      "sha256": "e88dd000a41d929f2a80e93f57f8ac4e46d1b82a5954773e71c4663f74363d4d"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_six_views.png": {
+      "size": 431513,
+      "sha256": "e58cb80e2a4508ced6e5d57a8c1c0eb63854a5761457b127c349d54711c3f5e1"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_source_comparison.png": {
+      "size": 345602,
+      "sha256": "97cdc42d935234ef37e67129601f6287b509b08b85b090d0823795046bddb623"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_three_quarter_left.png": {
+      "size": 1044539,
+      "sha256": "2c9375cbcbdec604cf13b024e6ef093cdc99469c49018987c8a68a734635e060"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_three_quarter_right.png": {
+      "size": 1046527,
+      "sha256": "87bff2bfd996f029893938c2ab829954223a7efffa02d9cfa5883343371f8b84"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\export_reimport.json": {
+      "size": 3987,
+      "sha256": "8e46560c6d60315f6614a88b2a6f9e33ac813881608d85b8c1d5a18cb87f0f4f"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\fresh_reopen.json": {
+      "size": 1222,
+      "sha256": "4e804d55b2a222cb681f0b1f021d45ea243f934e051d796965af9227d6cae30e"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\geometry.json": {
+      "size": 6406,
+      "sha256": "2e4dbbb948dde1b58a69c70b302cc753ca43d3ff50efe24424a49bf9e53ccd38"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\interface.json": {
+      "size": 111140,
+      "sha256": "0b0642678734c1e0dedc76555d15f3087d17834cd98e9ed412588569187cf4f8"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\neck_context_cycles_manifest.json": {
+      "size": 3041,
+      "sha256": "715236088b860abe54d5b913c9a3d7febaf48f49576174de07c02ba3cef97cd5"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\protected_integrity.json": {
+      "size": 774,
+      "sha256": "1bbac0fee6d359e69ca70408def6f707f156537e355efbc64c807625b518db30"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\provenance.json": {
+      "size": 3504,
+      "sha256": "50dda424e7052c0ca82fa2e3ac2664527e1fb2c064445e6dac7bc52b7493c922"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\qa_review.json": {
+      "size": 6703,
+      "sha256": "348e3d7d3663aaa7378670b15cdb4a3e13aac5aafbc16f91016c1a6eb5a23e85"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\README.md": {
+      "size": 4205,
+      "sha256": "29f12d6f32d8cf3379309c542c18b2cfe0b2c4ef49249c593111451e74f9798d"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\render_manifest.json": {
+      "size": 7238,
+      "sha256": "15081e14313e025727832dc529e79906f40391e181ccb7dae8d3c9afa5b3ed94"
+    },
+    "05_Reviews\\EXP-001\\DMV_HEAD_v001\\version_record.json": {
+      "size": 3608,
+      "sha256": "ec6d6285479a916cef1c0489155ec02eb722dcf95e70ab640b862a7dca32c525"
+    },
+    "04_Working\\EXP-001\\DMV_HEAD_v001.blend": {
+      "size": 1309662,
+      "sha256": "3983fae258d34fee62eeabbc211967595957093254c63a05f42d43d532aaede7"
+    },
+    "04_Working\\EXP-001\\DMV_HEAD_v001.glb": {
+      "size": 3531488,
+      "sha256": "ad05157e14ee4323fd28bb6dcbc1a43acb1e94afed411440dea3d3a03bf6061e"
+    },
+    "04_Working\\EXP-001\\DMV_HEAD_v001.mtl": {
+      "size": 1221,
+      "sha256": "cc804c795bae07ea5f69da936188ecacf5311987316b95dafadf6afc76c69e02"
+    },
+    "04_Working\\EXP-001\\DMV_HEAD_v001.obj": {
+      "size": 2050038,
+      "sha256": "5dccb6cfc1ecdfe34e7e6bf4694505511030e1085941709e602a1758a7546199"
+    },
+    "04_Working\\EXP-001\\DMV_HEAD_v001_build.py": {
+      "size": 27537,
+      "sha256": "47f492001955cc91a88dba75dda168e02900fa67e6d1f1d3fc348c7e683828a2"
+    }
+  }
+}

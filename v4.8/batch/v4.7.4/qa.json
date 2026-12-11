@@ -1,7 +1,0 @@
-{
-  "status": "IDENTITY_NOT_ACCEPTED",
-  "reason": "Only single oblique photo, manual/heuristic correspondences; no independent 3D reference or confirmed likeness. Numerical fit cannot establish identity.",
-  "independent_validation": false,
-  "head_candidate": "v4.7.2/head.obj",
-  "promotion_allowed": false
-}

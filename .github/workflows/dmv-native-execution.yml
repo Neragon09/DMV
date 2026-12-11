@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/dmv-native-execution.yml'
-      - 'blender_v53_native/bridge/native_probe.py'
+      - '02_Specs_Briefs/tools/github_bridge/native_probe.py'
 permissions:
   contents: read
 jobs:
@@ -58,14 +58,14 @@ jobs:
       - name: Open and audit native scene without saving
         run: |
           set -euo pipefail
-          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/bridge/native_probe.py" -- "$GITHUB_WORKSPACE/native-evidence" audit
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/02_Specs_Briefs/tools/github_bridge/native_probe.py" -- "$GITHUB_WORKSPACE/native-evidence" audit
           test -s native-evidence/scene_audit.json
       - name: Render saved review camera in Cycles CPU
         if: matrix.id == 'review'
         timeout-minutes: 12
         run: |
           set -euo pipefail
-          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/blender_v53_native/bridge/native_probe.py" -- "$GITHUB_WORKSPACE/native-evidence" render
+          "$BLENDER" --background --factory-startup --disable-autoexec -t 4 "$SOURCE" --python-exit-code 17 --python "$GITHUB_WORKSPACE/02_Specs_Briefs/tools/github_bridge/native_probe.py" -- "$GITHUB_WORKSPACE/native-evidence" render
           test -s native-evidence/render_receipt.json
       - name: Upload native evidence only
         if: always()

@@ -1,0 +1,70 @@
+{
+  "version": "DMV_BODY_v001",
+  "blend": "P1_DMV_Model\\03_Working\\DMV_BODY_v001.blend",
+  "height_cm": 165.0,
+  "bust": {
+    "girth_cm": 91.92,
+    "z_cm": 119.5,
+    "width_cm": 28.63,
+    "depth_cm": 25.18,
+    "wd_ratio": 1.137
+  },
+  "waist": {
+    "girth_cm": 58.0,
+    "z_cm": 104.5,
+    "width_cm": 20.97,
+    "depth_cm": 14.99,
+    "wd_ratio": 1.399
+  },
+  "hip_max_even_slice": {
+    "girth_cm": 93.92,
+    "z_cm": 84.0,
+    "width_cm": 34.04,
+    "depth_cm": 22.51,
+    "wd_ratio": 1.512
+  },
+  "hip_slices": {
+    "Z_80cm": {
+      "girth_cm": 92.16,
+      "width_cm": 34.08,
+      "depth_cm": 20.29,
+      "wd_ratio": 1.68
+    },
+    "Z_82cm": {
+      "girth_cm": 93.78,
+      "width_cm": 34.32,
+      "depth_cm": 21.41,
+      "wd_ratio": 1.603
+    },
+    "Z_84cm": {
+      "girth_cm": 93.92,
+      "width_cm": 34.04,
+      "depth_cm": 22.51,
+      "wd_ratio": 1.512
+    },
+    "Z_86cm": {
+      "girth_cm": 92.67,
+      "width_cm": 33.5,
+      "depth_cm": 22.57,
+      "wd_ratio": 1.484
+    },
+    "Z_88cm": {
+      "girth_cm": 90.3,
+      "width_cm": 32.85,
+      "depth_cm": 21.97,
+      "wd_ratio": 1.495
+    },
+    "Z_90cm": {
+      "girth_cm": 87.0,
+      "width_cm": 31.89,
+      "depth_cm": 21.07,
+      "wd_ratio": 1.514
+    }
+  },
+  "true_crotch_inseam_cm": 79.0,
+  "femur_cm": 40.56,
+  "tibia_cm": 40.01,
+  "crural_index": 0.986,
+  "biacromial_bone_cm": 27.06,
+  "outer_deltoid_shoulder_cm": 38.26
+}

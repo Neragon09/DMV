@@ -1,0 +1,135 @@
+{
+  "protocol_id": "DMV_MEASUREMENT_PROTOCOL",
+  "version": "v003",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.360 m). Authoritative reproducible measurement standard for all DMV Body DNA v003 attributes, 3D Landmarks, Cross-Sectional Atlas, and QA validation.",
+  "coordinate_system": {
+    "id": "DMV_WORLD_METRIC_ZUP_YNEG_FRONT",
+    "handedness": "Right-handed Cartesian (Blender World Space)",
+    "length_unit_world": "meter (m)",
+    "reporting_units": {
+      "anthropometry": "centimeter (cm)",
+      "slicing_and_clearance": "millimeter (mm)",
+      "cross_section_area": "cm^2",
+      "curvature": "dimensionless_turning_angle_rad_per_cm & convexity_ratio",
+      "asymmetry": "percent (%) & mm",
+      "angles": "degree (deg)"
+    },
+    "axes": {
+      "+X": "Subject anatomical LEFT",
+      "-X": "Subject anatomical RIGHT",
+      "-Y": "Subject anatomical ANTERIOR (front)",
+      "+Y": "Subject anatomical POSTERIOR (back)",
+      "+Z": "Subject anatomical SUPERIOR (up)"
+    },
+    "origin_definition": {
+      "X_0": "Midsagittal symmetry plane of pelvis/spine (X = 0.0000 m)",
+      "Y_0": "World origin reference near ankle/pelvic vertical plumb axis",
+      "Z_0": "Plantar floor plane normalized to min_z(evaluated_body_vertices) = 0.0000 m"
+    }
+  },
+  "canonical_pose": {
+    "id": "DMV_NEUTRAL_STANDING_REST",
+    "description": "Barefoot upright standing rest pose, all Armature pose bone rotations at identity (0,0,0), feet flat on Z=0.000 m, arms hanging naturally at sides with palms facing medially, zero facial/body morph overrides.",
+    "preconditions": [
+      "All scale transforms applied cleanly (world scale = 1.0).",
+      "No garment/unitard mesh included in anatomical body measurements.",
+      "Measurements NEVER executed on triangulated .glb exports for topology checks."
+    ]
+  },
+  "mesh_evaluation_states": {
+    "FINAL_EVALUATED_MESH": "Full Blender depsgraph evaluated mesh (Armature + CorrectiveSmooth + Subdivision Surface). Used for MP-01 height, MP-08 BVH clearance, and final render silhouette.",
+    "PRE_SUBSURF_DEFORMED": "Depsgraph evaluated mesh with Subdivision Surface temporarily bypassed in memory (Armature + CorrectiveSmooth active, exact 1:1 vertex index parity with base mesh vertex groups). Used for MP-02 torso-only bone-group masking and MP-07 weight bleed.",
+    "BASE_CAGE_MESH": "Raw obj.data mesh before modifiers. Used for topology quad/valence/pole verification."
+  },
+  "protocols": {
+    "MP-01_VERTICAL_STATURE": {
+      "name": "Total Barefoot Standing Height",
+      "mesh_state": "FINAL_EVALUATED_MESH (also log PRE_SUBSURF_DEFORMED for subsurf-shrinkage delta)",
+      "target_object": "Body mesh only",
+      "algorithm": "height_cm = (max(v.z) - min(v.z)) * 100.0; z_floor_m = min(v.z).",
+      "tolerance": "+/- 0.20 cm on LOCKED target 165.0 cm",
+      "reproducibility": "Deterministic to 1e-4 cm in Blender 5.3 --factory-startup."
+    },
+    "MP-02_TORSO_CONVEX_HULL_GIRTH": {
+      "name": "Torso-Only Horizontal Convex Hull Circumference",
+      "mesh_state": "PRE_SUBSURF_DEFORMED (for exact bone-group vertex masking)",
+      "target_object": "Body mesh torso/pelvis/upper-thigh vertices (excluding dominant bone groups containing: upperarm, lowerarm, hand, thumb, index, middle, ring, pinky, head)",
+      "algorithm": "Intersect all masked mesh edges with horizontal plane Z = z_floor_m + z_m; compute 2D monotone-chain convex hull of intersection points; perimeter_cm = sum(edge lengths) * 100.0.",
+      "scan_bands_cm": {
+        "bust": {"z_range": [117.0, 126.0], "step_cm": 0.25, "objective": "MAX perimeter"},
+        "waist": {"z_range": [101.0, 112.0], "step_cm": 0.25, "objective": "MIN perimeter"},
+        "hip": {"z_range": [82.0, 98.0], "step_cm": 0.25, "objective": "MAX perimeter"}
+      },
+      "tolerance": "+/- 0.50 cm on LOCKED targets (92, 58, 94 cm)"
+    },
+    "MP-03_ANATOMICAL_IMF_UNDERBUST": {
+      "name": "Inframammary Fold (Underbust) Circumference",
+      "mesh_state": "PRE_SUBSURF_DEFORMED",
+      "target_object": "Torso-only masked Body mesh",
+      "algorithm": "Locate bust_apex_z first via MP-02; scan inferior to bust_apex in Z in [bust_apex_z - 7.5 cm, bust_apex_z - 4.0 cm] (clamped to [111.5, 116.0] cm, NEVER dropping into upper waist Z <= 110.5 cm). Select Z where anterior-most breast overhang terminates (steepest anterior +Y retraction inflection, or local minimum anterior depth -min_y) and compute torso convex-hull perimeter.",
+      "tolerance": "Provisional CXM range [73.0, 77.0] cm (not locked physical bra band)"
+    },
+    "MP-04_CONTINUOUS_CROSS_SECTION_ATLAS": {
+      "name": "Continuous Multi-Component Cross-Sectional Geometry Extraction",
+      "mesh_state": "PRE_SUBSURF_DEFORMED",
+      "sampling_schedule": {
+        "base_step_mm": 10.0,
+        "dense_step_mm": 5.0,
+        "z_range_mm": [10.0, 1360.0],
+        "dense_anatomical_zones_mm": [
+          {"name": "ankle_malleolus", "range_mm": [50, 120]},
+          {"name": "knee_patella", "range_mm": [450, 540]},
+          {"name": "crotch_gluteal_hip", "range_mm": [720, 950]},
+          {"name": "natural_waist", "range_mm": [1010, 1100]},
+          {"name": "imf_and_bust", "range_mm": [1110, 1260]},
+          {"name": "clavicle_and_neck_boundary", "range_mm": [1300, 1360]}
+        ]
+      },
+      "component_separation": "Partition mesh vertices into 5 anatomical regions by dominant bone group: TORSO (spine/pelvis/clavicle/neck), ARM_L, ARM_R, LEG_L, LEG_R. At each Z plane, intersect edges per component and cluster connected 2D contour loops cleanly so multi-body-part slices (torso + arms, or left + right leg) are NEVER fused into one false hull.",
+      "computed_metrics_per_component": [
+        "contour_2d_mm (ordered closed polygon vertices via angular/connectivity tracing)",
+        "width_x_mm, depth_y_mm, aspect_ratio_wd",
+        "perimeter_mm (both actual ordered contour perimeter and convex hull perimeter)",
+        "area_cm2 (signed shoelace polygon area)",
+        "centroid_xy_mm (polygon area-weighted centroid)",
+        "curvature (mean_abs_turning_deg, max_turning_deg, convexity_ratio = area / hull_area)",
+        "asymmetry (for TORSO: L/R mirror X-half width difference in mm & %; for paired limbs: |L - R| perimeter/area delta in %)"
+      ]
+    },
+    "MP-05_3D_LANDMARK_EXTRACTION": {
+      "name": "3D Anatomical Landmark Coordinate Extraction",
+      "mesh_state": "FINAL_EVALUATED_MESH + Armature Rest Pose Bones",
+      "algorithm": "Extract exact world-space XYZ (normalized to floor Z=0) from named anatomical bone joints (acromion, elbow, wrist, hip/trochanter, knee, ankle) and surface geometric extrema (bust apex anterior -Y max, IMF fold, waist lateral X-min, gluteal posterior +Y max, outer hip lateral X-max, medial crotch Z-min, suprasternal notch).",
+      "governance_rule": "Mesh-extracted coordinates are ALWAYS stored as observed_value (never overwritten onto target_value or verified_value without independent Ground Truth approval)."
+    },
+    "MP-06_LINEAR_AND_ANGULAR_SPAN": {
+      "name": "Linear Span & Joint Axis Angle Measurement",
+      "mesh_state": "FINAL_EVALUATED_MESH + Armature",
+      "algorithm": "Euclidean distance or axis projection (cm) between paired/ordered 3D landmarks (e.g., bideltoid shoulder span, biacromial bone span, inseam crotch height, thigh/shin segment ratios, clavicle elevation angle in deg)."
+    },
+    "MP-07_TORSO_MASKED_WEIGHT_BLEED": {
+      "name": "Medial Bust Upperarm Skinning Bleed Audit",
+      "mesh_state": "BASE_CAGE_MESH vertex groups + world coordinates",
+      "algorithm": "Filter strictly to Body vertices whose dominant bone group is TORSO (excluding upperarm/lowerarm/hand dominant groups) inside anterior medial bust ROI (Z in [1.10, 1.26] m, Y < -0.02 m, |X| < 0.11 m). Compute max(weight(upperarm_l) + weight(upperarm_r)).",
+      "tolerance": "<= 0.01 (1%)"
+    },
+    "MP-08_BVH_CLEARANCE": {
+      "name": "Body-to-Garment BVH Overlap & Clearance",
+      "mesh_state": "FINAL_EVALUATED_MESH (triangulated in memory)",
+      "algorithm": "Build BVHTree.FromBMesh on evaluated Body and Unitard; report exact overlap pair count honestly (0 strict target)."
+    },
+    "MP-09_TRANSIENT_POSE_DEFORMATION": {
+      "name": "Transient 5-Pose Kinematic & Deformation Stress Test",
+      "mesh_state": "FINAL_EVALUATED_MESH under transient pose evaluation (restored to identity; file never saved)",
+      "poses": [
+        "Arms_Raised_80deg",
+        "Elbow_Bend_90deg",
+        "Hip_Tilt_Hand_On_Hip",
+        "Forward_Bend_45deg",
+        "Squat_Hip65_Knee75"
+      ],
+      "metrics": "zero_area_faces (< 1e-10 m^2), garment BVH overlap count, bust/waist volume drift check."
+    }
+  }
+}

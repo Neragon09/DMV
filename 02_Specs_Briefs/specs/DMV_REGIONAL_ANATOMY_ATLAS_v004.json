@@ -1,0 +1,151 @@
+{
+  "atlas_id": "DMV_REGIONAL_ANATOMY_ATLAS",
+  "version": "v004",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.360 m). Partitions DMV into 7 deep anatomical regions detailing Osteology, Deep Muscular Anatomy, Deep Soft Tissue Mechanics, Landmarks, Cross-Sections, Surface Morphology, Identity Signatures, and Deformation Laws.",
+  "regions": [
+    {
+      "region_id": "REG-01_CERVICAL_CLAVICULAR_SHOULDER",
+      "z_band_cm": [126.0, 136.0],
+      "skeletal_structure": "Lower cervical vertebrae (C6-C7), manubrium sterni, slender S-curved clavicles sloping gently downward-laterally (-8 deg nominal), acromion processes, scapular spine. Narrow female shoulder girdle (biacromial joint span ~27.7 cm; bideltoid 35.0-38.5 cm CXM).",
+      "muscular_anatomy": {
+        "primary_groups": [
+          {"muscle": "Sternocleidomastoid (SCM)", "hypertrophy": "low_refined", "surface_effect": "Soft diagonal neck column fading cleanly into suprasternal notch; never stringy/gaunt."},
+          {"muscle": "Upper Trapezius", "hypertrophy": "low_sloped", "surface_effect": "Graceful concave neck-to-shoulder slope; zero bulky hunched trapezoid ridge."},
+          {"muscle": "Anterior/Lateral/Posterior Deltoid", "hypertrophy": "low_rounded", "surface_effect": "Smooth feminine shoulder cap tapering seamlessly into upper arm without square athletic blockiness."}
+        ]
+      },
+      "soft_tissue_distribution": {
+        "subcutaneous_layer": "Thin, even subcutaneous adipose (~3-5 mm) softening bony clavicle edges while preserving delicate suprasternal hollow.",
+        "gravity_and_compression": "Minimal gravity sag; axilla skin folds compress smoothly during arm adduction without pinching."
+      },
+      "landmarks": ["LM-01 (Neck C7)", "LM-02 (Suprasternal Notch)", "LM-03L/R (Clavicle Medial)", "LM-04L/R (Acromion)"],
+      "cross_section_signature": "Neck Z=1350 mm circular-oval (29-32 cm CXM); shoulder Z=1310 mm wide gentle oval.",
+      "surface_morphology": "Subtle refined collarbone highlight, soft suprasternal hollow, smooth deltoid-pectoral groove.",
+      "identity_signature": "Delicate, narrow, gently sloped East Asian feminine shoulders — key contrast amplifying hourglass bust/hip curve.",
+      "deformation_laws": "Scapulohumeral rhythm: arm abduction > 60 deg couples clavicle elevation at 25-33%; Z >= 1.360 m strictly frozen (<= 3 um)."
+    },
+    {
+      "region_id": "REG-02_THORACIC_MAMMARY_BUST",
+      "z_band_cm": [111.0, 126.0],
+      "skeletal_structure": "Thoracic spine (T3-T9), sternum body, narrow conical ribcage (ribs 3-9) tapering sharply inward below the inframammary fold toward the 58 cm waist.",
+      "muscular_anatomy": {
+        "primary_groups": [
+          {"muscle": "Pectoralis Major", "hypertrophy": "low_supportive", "surface_effect": "Forms smooth upper-chest pectoral shelf above upper mammary pole; never harsh athletic chest-plate edge."},
+          {"muscle": "Latissimus Dorsi & Serratus Anterior", "hypertrophy": "low_sleek", "surface_effect": "Clean lateral thoracic taper from armpit to waist; zero wide V-taper bodybuilder wing."}
+        ]
+      },
+      "soft_tissue_distribution": {
+        "mammary_architecture": "High-set, full, cohesive rounded upper-pole teardrop volume producing locked 92.0 cm bust circumference over a narrow 73-77 cm (CXM) underbust frame.",
+        "fascia_and_cohesion": "Strong Cooper's ligament visual support: forward cohesive projection (inter-apex ~19-21 cm), NOT splayed laterally into axilla and NOT pendulous.",
+        "gravity_and_compression": "Upright = lifted rounded teardrop; arms overhead = slight superior lift & medial cohesion; forward bend = anterior-inferior gravity projection while conserving volume; smooth un-pointed contour under calibration unitard."
+      },
+      "landmarks": ["LM-07L/R (Bust Apex)", "LM-08L/R (Inframammary Fold)"],
+      "cross_section_signature": "Bust Z~1185 mm torso-only W/D ~ 1.12 (deep forward projection); sharp circumference drop (-15 to -19 cm) to underbust IMF Z~1115-1140 mm.",
+      "surface_morphology": "Smooth upper-pole slope, clean curved inframammary crease, soft central sternum valley, clean mid-back spinal furrow.",
+      "identity_signature": "Signature DMV high-set full bust (92 cm) contrasting dramatically with narrow ribcage and 58 cm waist (WBR = 0.630).",
+      "deformation_laws": "Torso-masked medial bust vertices MUST have <= 0.01 upperarm weight bleed (MP-07) so raising arms never flattens or tears bust."
+    },
+    {
+      "region_id": "REG-03_ABDOMINAL_WAIST_LUMBAR",
+      "z_band_cm": [96.0, 111.0],
+      "skeletal_structure": "Floating ribs (11-12) cleanly tucked inward; lumbar spine (L1-L5) with graceful female lordosis flowing smoothly into sacrum.",
+      "muscular_anatomy": {
+        "primary_groups": [
+          {"muscle": "Rectus Abdominis & Transversus Abdominis", "hypertrophy": "low_taut", "surface_effect": "Flat, taut anterior abdominal wall with soft vertical linea alba; zero 6-pack separation or belly protrusion."},
+          {"muscle": "External & Internal Obliques", "hypertrophy": "low_smooth", "surface_effect": "Creates high-set, deeply cinched hourglass waist indentation (58.0 cm) without blocky side-oblique slabs."},
+          {"muscle": "Erector Spinae", "hypertrophy": "low_refined", "surface_effect": "Gentle twin paraspinous mounds framing a clean central lumbar furrow."}
+        ]
+      },
+      "soft_tissue_distribution": {
+        "subcutaneous_layer": "Lean anterior/lateral abdominal adipose (~4-7 mm) preserving crisp 58.0 cm waist cinch; smooth transition downward into soft suprapubic/iliac curve.",
+        "gravity_and_compression": "Skin compresses cleanly into soft horizontal micro-creases on forward flexion > 45 deg and unilateral cinch on hip tilt."
+      },
+      "landmarks": ["LM-09 (Lumbar Spine)", "LM-10L/R (Waist Lateral Indent)"],
+      "cross_section_signature": "High natural waist Z~1055 mm oval (perimeter 58.0 +/- 0.5 cm, W/D ~ 1.35-1.53).",
+      "surface_morphology": "Clean inward lateral waist curve, soft umbilical depression, graceful lumbar S-curve.",
+      "identity_signature": "High-set narrow 58.0 cm waist anchoring WHR = 0.617 and WBR = 0.630.",
+      "deformation_laws": "Lumbopelvic coupling: forward bend distributes smoothly across spine_01 + spine_02 without accordion kinking or volume collapse."
+    },
+    {
+      "region_id": "REG-04_PELVIC_HIP_GLUTEAL",
+      "z_band_cm": [75.0, 96.0],
+      "skeletal_structure": "Broad female iliac wings, sacrum with subtle anterior pelvic tilt (~10-15 deg), greater trochanters positioned smoothly below iliac crests (hip socket Z~90 cm).",
+      "muscular_anatomy": {
+        "primary_groups": [
+          {"muscle": "Gluteus Maximus", "hypertrophy": "moderate_lifted", "surface_effect": "Provides firm, round, high-lifted posterior gluteal projection peaking ~Z=88-90 cm."},
+          {"muscle": "Gluteus Medius & Tensor Fasciae Latae", "hypertrophy": "smooth_filling", "surface_effect": "Fills upper-lateral hip transition smoothly, preventing deep violin/hip-dip hollow."}
+        ]
+      },
+      "soft_tissue_distribution": {
+        "gluteal_and_trochanteric_pads": "Plush, smooth subcutaneous adipose over gluteus maximus and lateral trochanter forming DMV's dual-peak 94.0 cm hourglass hip (posterior gluteal apex + smooth lateral outer hip).",
+        "gravity_and_compression": "Maintains round lifted silhouette in standing & forward bend; compresses/widens subtly under sitting/squat load while conserving volume."
+      },
+      "landmarks": ["LM-11 (Pelvis Root)", "LM-12L/R (Hip Acetabulum)", "LM-13L/R (Outer Hip Max)", "LM-14L/R (Gluteal Apex)", "LM-15 (Crotch Inseam)"],
+      "cross_section_signature": "Hip Z~875 mm wide-posterior dual-peak oval (perimeter 94.0 +/- 0.5 cm, W/D ~ 1.50-1.83).",
+      "surface_morphology": "Smooth violin-free outer hip curve, crisp high gluteal fold, soft sacral dimples.",
+      "identity_signature": "Locked 94.0 cm curved hourglass hip + lifted round gluteal shelf contrasting against 58.0 cm waist.",
+      "deformation_laws": "Hip flexion up to 125 deg (squat) MUST avoid hip-wing bulge, gluteal flattening, or crotch mesh pinching."
+    },
+    {
+      "region_id": "REG-05_UPPER_LIMB_ARM_HAND",
+      "z_band_cm": [65.0, 132.0],
+      "skeletal_structure": "Slender humerus (~22.1 cm observed), radius/ulna (~19.8 cm observed) with mild female carrying angle, delicate carpal/metacarpal/phalangeal hand frame.",
+      "muscular_anatomy": {
+        "primary_groups": [
+          {"muscle": "Biceps & Triceps Brachii", "hypertrophy": "low_slender", "surface_effect": "Smooth cylindrical-tapered upper arm (23-26 cm CXM); zero harsh bicep peak or hanging triceps."},
+          {"muscle": "Brachioradialis & Forearm Flexors", "hypertrophy": "low_tapered", "surface_effect": "Graceful taper from elbow to delicate 13-15 cm (CXM) wrist."}
+        ]
+      },
+      "soft_tissue_distribution": {
+        "subcutaneous_layer": "Thin smooth adipose softening bony olecranon/ulnar styloid; slender padded palm and tapered fingers.",
+        "gravity_and_compression": "Inner elbow soft tissue compresses smoothly into clean crease at 90-145 deg flexion."
+      },
+      "landmarks": ["LM-04L/R (Shoulder)", "LM-05L/R (Elbow)", "LM-06L/R (Wrist)"],
+      "cross_section_signature": "Separated ARM_L/ARM_R circular-oval sections tapering cleanly from upper arm to wrist.",
+      "surface_morphology": "Smooth slender forearms, delicate wrist bones, relaxed hands with thumbs naturally tucked along palms.",
+      "identity_signature": "Slender, graceful feminine arms that never compete visually with torso hourglass curves.",
+      "deformation_laws": "Elbow hinge 0-145 deg with volume preservation; forearm pronation/supination distributed cleanly along radius."
+    },
+    {
+      "region_id": "REG-06_THIGH_KNEE",
+      "z_band_cm": [44.0, 76.0],
+      "skeletal_structure": "Elongated femur (~43.4 cm observed in v003) with natural female Q-angle (~12-15 deg) converging cleanly to straight patella/tibiofemoral knee axis at Z~47.2 cm (28.6% height).",
+      "muscular_anatomy": {
+        "primary_groups": [
+          {"muscle": "Quadriceps Femoris (Rectus & Vastus)", "hypertrophy": "low_smooth", "surface_effect": "Gentle anterior thigh fullness tapering cleanly above patella without harsh athletic teardrop bulge."},
+          {"muscle": "Hamstrings & Medial Adductors", "hypertrophy": "low_sleek", "surface_effect": "Smooth posterior line under gluteal fold; taut continuous hamstring line in forward bend."}
+        ]
+      },
+      "soft_tissue_distribution": {
+        "thigh_adipose": "Plush upper-thigh fullness (51-57 cm CXM) tapering smoothly to sleek knee (30-34 cm CXM) with narrow high inner-thigh gap in neutral stance.",
+        "gravity_and_compression": "Posterior thigh & popliteal crease compress cleanly during deep squat without knee V-collapse."
+      },
+      "landmarks": ["LM-12L/R (Hip Socket)", "LM-15 (Crotch)", "LM-16L/R (Knee Axis)"],
+      "cross_section_signature": "Separated LEG_L/LEG_R ovals below Z=758 mm tapering smoothly to circular-oval knee.",
+      "surface_morphology": "Smooth anterior patella plane, clean lateral sweep, delicate knee contour.",
+      "identity_signature": "Curvy upper thighs transitioning into sleek, straight, long-legged silhouette (femur > tibia).",
+      "deformation_laws": "Knee hinge 0-140 deg (0 deg varus/valgus); minimum 3 parallel quad loops preserve volume in flexion."
+    },
+    {
+      "region_id": "REG-07_LOWER_LEG_ANKLE_FOOT",
+      "z_band_cm": [0.0, 44.0],
+      "skeletal_structure": "Straight tibia/fibula (~40.1 cm observed in v003, crural index 0.926 preserving long-leg fashion line while maintaining femur > tibia), talocrural ankle pivot at Z~7.2 cm, arched barefoot tarsal/metatarsal frame.",
+      "muscular_anatomy": {
+        "primary_groups": [
+          {"muscle": "Gastrocnemius & Soleus", "hypertrophy": "low_sleek", "surface_effect": "High-set, slender calf curve (30-34 cm CXM) tapering cleanly into refined Achilles tendon; zero bulky square calf."},
+          {"muscle": "Tibialis Anterior", "hypertrophy": "low_straight", "surface_effect": "Clean straight anterior shin line."}
+        ]
+      },
+      "soft_tissue_distribution": {
+        "subcutaneous_layer": "Very thin smooth subcutaneous layer around ankles (19-22 cm CXM) and dorsal foot; soft plantar heel/forefoot pad flat on Z=0.000 m.",
+        "gravity_and_compression": "Plantar sole remains flush on floor Z=0 during standing & squat dorsiflexion."
+      },
+      "landmarks": ["LM-16L/R (Knee)", "LM-17L/R (Ankle Malleolus)", "LM-18L/R (Plantar Heel Floor)"],
+      "cross_section_signature": "Separated LEG_L/LEG_R sections: sleek calf oval narrowing dramatically to delicate ankle, flaring to plantar foot at Z=10 mm.",
+      "surface_morphology": "Clean Achilles tendon, delicate malleoli, slender barefoot toes with subtle nails, zero anklet in Step 3 baseline.",
+      "identity_signature": "Sleek elongated calves and ultra-delicate ankles completing DMV's 165 cm long-leg visual proportion.",
+      "deformation_laws": "Ankle dorsiflexion -20 deg to plantarflexion +45 deg; plantar heel floor Z=0.000 +/- 0.002 m in rest pose."
+    }
+  ]
+}

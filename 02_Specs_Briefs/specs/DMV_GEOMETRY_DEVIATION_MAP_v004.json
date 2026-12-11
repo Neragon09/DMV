@@ -1,0 +1,71 @@
+{
+  "map_id": "DMV_GEOMETRY_DEVIATION_MAP",
+  "version": "v004",
+  "created_local": "2026-12-09",
+  "candidate_observed": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v004\\3d\\DMV_BODY_QUAD_BASELINE_v004.blend",
+  "target_atlas": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_TARGET_GEOMETRY_ATLAS_v004.json",
+  "silhouette_overlay_2d_vs_3d": {
+    "front_silhouette_iou": 0.5538,
+    "right_silhouette_iou": 0.772,
+    "overlay_png": "d:\\Gitlab\\po-doc\\trjumph_project\\P1_DMV_Model\\06_Archive\\reviews_legacy\\DMV_BODY_QUAD_BASELINE_v004\\v004_qa\\silhouette_overlay_v003_vs_v005.png",
+    "note": "2D IoU includes hair occlusion in v005 (Head Lane Z > 1.39 m) and relaxed +6 deg arm clearance in v003; used for visual proportion comparison, never as physical tape Ground Truth."
+  },
+  "signed_deviations_observed_vs_target": [
+    {
+      "metric": "height_final_cm",
+      "target": 165.0,
+      "observed_v003": 165.0,
+      "delta": 0.0,
+      "status": "WITHIN_LOCKED_TOLERANCE"
+    },
+    {
+      "metric": "bust_cm",
+      "target": 92.0,
+      "observed_v003": 92.15,
+      "delta": 0.15,
+      "status": "WITHIN_LOCKED_TOLERANCE"
+    },
+    {
+      "metric": "waist_cm",
+      "target": 58.0,
+      "observed_v003": 57.97,
+      "delta": -0.03,
+      "status": "WITHIN_LOCKED_TOLERANCE"
+    },
+    {
+      "metric": "hip_cm",
+      "target": 94.0,
+      "observed_v003": 94.0,
+      "delta": 0.0,
+      "status": "WITHIN_LOCKED_TOLERANCE"
+    },
+    {
+      "metric": "underbust_imf_cm",
+      "target": 74.5,
+      "observed_v003": 75.82,
+      "delta": 1.32,
+      "status": "CXM_WITHIN_PROVISIONAL_RANGE"
+    },
+    {
+      "metric": "shoulder_width_cm",
+      "target": 37.5,
+      "observed_v003": 38.05,
+      "delta": 0.55,
+      "status": "CXM_WITHIN_PROVISIONAL_RANGE"
+    },
+    {
+      "metric": "inseam_cm",
+      "target": 76.0,
+      "observed_v003": 75.8,
+      "delta": -0.2,
+      "status": "CXM_WITHIN_PROVISIONAL_RANGE"
+    },
+    {
+      "metric": "crural_index",
+      "target": 0.9,
+      "observed_v003": 0.926,
+      "delta": 0.026,
+      "status": "CXM_WITHIN_ANATOMICAL_LONG_LEG_TARGET"
+    }
+  ]
+}

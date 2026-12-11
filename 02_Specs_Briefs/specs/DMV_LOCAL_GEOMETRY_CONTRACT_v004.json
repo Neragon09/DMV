@@ -1,0 +1,52 @@
+{
+  "contract_id": "DMV_LOCAL_GEOMETRY_CONTRACT",
+  "version": "v004",
+  "created_local": "2026-12-09",
+  "universal_protected_zones": [
+    {
+      "zone_id": "PROT-01_FROZEN_NECK_BAND",
+      "bounds": "Z in [1.360, 1.390] m (plus Head Lane Z > 1.390 m)",
+      "max_delta_m": 0.000003,
+      "enforcement": "ALL Body Lane mesh operations MUST hard-mask weight=0.0 for Z >= 1.358 m and assert max_delta <= 3 um before saving."
+    },
+    {
+      "zone_id": "PROT-02_LOCKED_CORE_GIRTHS",
+      "bounds": "Bust (92.0 +/- 0.5), Waist (58.0 +/- 0.5), Hip (94.0 +/- 0.5), Height (165.0 +/- 0.2 cm)",
+      "enforcement": "Any local sculpt outside a girth's region MUST NOT drift any locked girth outside tolerance."
+    }
+  ],
+  "edit_operation_contracts": [
+    {
+      "operation_id": "OP-01_WAIST_REFINEMENT",
+      "editable_region": "Torso-masked vertices Z in [0.99, 1.10] m",
+      "transition_region": "Smooth C1 cosine fade Z in [0.96, 0.99] m and [1.10, 1.13] m",
+      "protected_region": "Z < 0.96 m (hip/pelvis), Z > 1.13 m (IMF/bust/neck), all arm/hand vertices",
+      "tolerance": "Waist 58.0 +/- 0.50 cm; Bust & Hip drift <= 0.10 cm; Neck delta = 0.000000 m",
+      "mandatory_regression_check": ["audit_dmv_body_dna_v003.py (MP-02, MP-03)", "Neck lock assert"]
+    },
+    {
+      "operation_id": "OP-02_LEG_KNEE_PROPORTION_EDIT",
+      "editable_region": "Leg vertices & calf/foot bones Z in [0.15, 0.68] m",
+      "transition_region": "Smooth C1 cosine fade Z in [0.10, 0.15] m (above ankle) and [0.68, 0.74] m (below crotch)",
+      "protected_region": "Z < 0.05 m (plantar floor), Z >= 0.74 m (crotch/hip/waist/bust/neck)",
+      "tolerance": "Crural index in [0.85, 0.94]; Knee Z in [46.5, 49.5] cm; Height 165.0 +/- 0.20 cm; Hip/Inseam drift <= 0.20 cm",
+      "mandatory_regression_check": ["diagnose_v004_wp01_wp02.py", "audit_dmv_body_dna_v003.py", "validate_dmv_dynamic_v004.py (Squat sweep)"]
+    },
+    {
+      "operation_id": "OP-03_UNITARD_REBUILD_OR_OFFSET",
+      "editable_region": "DMV_Gray_Unitard_Quad mesh only",
+      "transition_region": "Tangential-only smoothing on open hems (neck, short sleeves, ankles)",
+      "protected_region": "DMV_Body_Quad (100% read-only during garment edit), Armature rest bones",
+      "tolerance": "0 neutral BVH overlaps; 100% Quad topology; 0 visible skin poke-through in 5 views & 5 poses",
+      "mandatory_regression_check": ["audit_dmv_body_dna_v003.py (MP-08)", "render_dmv_v003_qa.py + read_file Visual QA"]
+    },
+    {
+      "operation_id": "OP-04_SKINNING_WEIGHT_CLEANUP",
+      "editable_region": "Vertex group weights on DMV_Body_Quad & synced DMV_Gray_Unitard_Quad",
+      "transition_region": "Smooth 2-ring weight blend at axilla/deltoid boundary",
+      "protected_region": "All base vertex XYZ coordinates (delta = 0.000000 m), bone rest transforms",
+      "tolerance": "MP-07 medial bust upperarm bleed <= 0.01; weight sum = 1.0000 per vertex",
+      "mandatory_regression_check": ["audit_dmv_body_dna_v003.py (MP-07)", "validate_dmv_dynamic_v004.py (Arms_Raised sweep)"]
+    }
+  ]
+}

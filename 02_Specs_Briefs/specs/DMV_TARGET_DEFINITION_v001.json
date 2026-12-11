@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "status": "GON_AUTHORIZED_A_PRIME_PROVISIONAL_FOR_BUILD",
+  "date_local": "2026-12-05",
+  "purpose": "Keep Gon original target A as final authority and use Oci A-prime visual specification provisionally for candidate building.",
+  "production_paused_by_gon": false,
+  "production_resume_requires_explicit_gon_instruction": false,
+  "final_goal_unchanged": true,
+  "definition_owner": "Oci with Gon final decisions",
+  "production_author": "Gemini through direct IDE handoff",
+  "definition_ready_to_build": true,
+  "approved_by": null,
+  "approved_at": null,
+  "sources": {
+    "face_primary": {
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+      "sha256": "24f28bd367879c36a731489f1a44284ef9cb01c6ef7710cc65213440427f8c9f",
+      "role": "Priority 1 identity crop per references/INDEX.md; use with full original #6."
+    },
+    "profile": {
+      "path": "P1_DMV_Model/DMV_profile_v002.json",
+      "sha256": "2ed5f73921622d3d8ad6f475b623b9f9d5f9d64cbe87885d7e64e7526d721b3e",
+      "role": "Chosen design parameters, not physical measurements recovered from photos."
+    },
+    "standing_visual_target": {
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_body_turnaround_5views_v005.png",
+      "source": "Image attached by Gon in the conversation, labeled DMV / v005 / PROPORTION REVIEW, five standing views in gray unitard.",
+      "role": "Standing silhouette, gray outfit, pose, presentation quality; does not replace primary face identity.",
+      "local_original_file": "Current consolidated reference selected by INDEX; old path/hash remains historical.",
+      "sha256": "5f3a571fa7e4bb0d9dc5e51356f5a71fb1b566f9380cf2910f17ba4cfe328ec1",
+      "image_size_px": [
+        1664,
+        941
+      ]
+    },
+    "old_geometry_not_visual_target": {
+      "path": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_STANDING_v005_views.png",
+      "role": "Historical geometric study. Not the photographic gray five-view target."
+    },
+    "face_secondary": {
+      "path": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset.jpg",
+      "sha256": "43969462d7f60b39c00a00545ce06137c6d036add04ed7bd26fc50e01a354aab",
+      "role": "Priority 2 identity per references/INDEX.md; use with crop #1."
+    },
+    "head_hair_design_comparison": {
+      "path": "P1_DMV_Model/01_References/03_reference_sheets/DMV_head_3views_camera.png",
+      "sha256": "352ce99fd43e1fdc5a88d2ff216913b5848f8833fee5095cde74df5e78b30a8f",
+      "role": "Head/hair three-view design comparison per INDEX; not measured anatomy or calibrated photography."
+    },
+    "unitard_design": {
+      "path": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+      "sha256": "314067fb3be2de32e1756d3c5e76a5e52ae9244ef34578b1d9d8d7ae1cd1938c",
+      "role": "Gray unitard front/back costume design per INDEX."
+    }
+  },
+  "locked_design_values": {
+    "adult_female_ai_model": true,
+    "height_cm": 165,
+    "bust_cm": 92,
+    "waist_cm": 58,
+    "hip_cm": 94,
+    "measurement_status": "Design targets. Actual mesh must be independently checked under unchanged agreed protocol; existing FAIL/CXM cannot be relabeled PASS.",
+    "profile_weight_kg": 49
+  },
+  "parts": [
+    {
+      "id": "FACE",
+      "desired": "Recognizable as DMV under the INDEX reference hierarchy across front,3q,profile; retain its eye/nose/lip/chin relationships rather than generic East-Asian appearance.",
+      "reference": "face_primary",
+      "prohibited_shortcuts": [
+        "ArcFace threshold alone as approval",
+        "Copying the face from the gray panel when it conflicts with the INDEX primary identity source",
+        "Treating hair-occluded contour landmarks as measured skin"
+      ],
+      "status": "ANNOTATED_DRAFT_FOR_GON_REVIEW",
+      "status_before_visual_target": "NEEDS_VISUAL_ANNOTATION",
+      "definition_needed_at_intake": [
+        "Annotated primary face showing identity-critical contours/features and source occlusion",
+        "Which secondary photo controls each missing region; contradictions explicit",
+        "Expression and comparison pose for identity review"
+      ]
+    },
+    {
+      "id": "BODY",
+      "desired": "165cm and92-58-94; standing silhouette and natural anatomy consistent with Gon gray reference, shorter-back/longer-leg/raised-hip intention retained.",
+      "reference": "standing_visual_target + profile",
+      "unverified_linear_measurements_cm": {
+        "back_length": null,
+        "inseam": null,
+        "shoulder_width": null,
+        "underbust_circumference": null
+      },
+      "status": "ANNOTATED_DRAFT_FOR_GON_REVIEW",
+      "status_before_visual_target": "NEEDS_REFERENCE_LANDMARKS_NOT_GUESSED_CM",
+      "definition_needed_at_intake": [
+        "Visible anatomical landmarks and proportions for torso/pelvis/thigh/shin",
+        "Natural shoulder,arm,hand,finger,knee,ankle,foot,toe shapes by view",
+        "Separate approved design values from unknown lengths/depths and measurement semantics"
+      ]
+    },
+    {
+      "id": "HAIR",
+      "desired": "Long dark brown hair with soft loose waves and natural layered tapered ends; retain source1 identity framing. Exact silhouette to be drawn/selected before groom production.",
+      "reference": "face_primary; supplemental multi-angle views only where missing",
+      "not_accepted": [
+        "Straight flat sheets",
+        "Coarse broom-like chest ends",
+        "Random or uniformly repeated waves as substitute for designed lock shapes"
+      ],
+      "status": "ANNOTATED_DRAFT_FOR_GON_REVIEW",
+      "status_before_visual_target": "NEEDS_GUIDE_TARGET_DRAWINGS_NOT_MORE_FIBER_DEFORMATION",
+      "definition_needed_at_intake": [
+        "Parting and frontal framing boundaries",
+        "Routes of distinct front/side/back locks",
+        "Wave onset, overall volume and end shapes at selected views",
+        "Reference for rear silhouette and what remains an author estimate"
+      ]
+    },
+    {
+      "id": "OUTFIT",
+      "desired": "Lightweight matte 4-way stretch gray fitted short-sleeve round-neck unitard (thin second-skin knit, opaque/non-sheer, very low gloss) with ankle-length legs as standing reference; natural fabric tension and fit.",
+      "reference": "standing_visual_target + P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+      "status": "ANNOTATED_DRAFT_FOR_GON_REVIEW",
+      "status_before_visual_target": "NEEDS_VISUAL_CALLOUTS",
+      "definition_needed_at_intake": [
+        "Neckline,sleeve and ankle hems",
+        "Fit and visible tension/fold behavior at bust/waist/hip/crotch/knees",
+        "Gray fabric color/texture under fixed neutral studio light"
+      ]
+    },
+    {
+      "id": "POSE_AND_VIEWS",
+      "desired": "Stand upright, arms extended down along body, relaxed natural hands, barefeet; front/front3q/right/back/rear3q from same actor.",
+      "reference": "standing_visual_target",
+      "status": "ANNOTATED_DRAFT_FOR_GON_REVIEW",
+      "status_before_visual_target": "NEEDS_REVIEW_CAMERA_AND_POSE_REFERENCE",
+      "definition_needed_at_intake": [
+        "Hand orientation,finger relaxation,arm-body separation,foot separation",
+        "View naming and camera conventions; common framing and floor contact"
+      ]
+    },
+    {
+      "id": "FINAL_PRESENTATION",
+      "desired": "Reference-level believable human anatomy, skin,eyes,hair,fabric; neutral clear comparison images plus editable reusable native3D and validated exports.",
+      "status": "FINAL_GATES_RETAINED",
+      "status_before_visual_target": "FINAL_GATES_RETAINED",
+      "definition_needed_at_intake": [
+        "A reference image for each claimed quality level",
+        "Final same-model five-view and closeup acceptance checklist",
+        "Native blend/rig/material/scripts and OBJ/GLB readback, measurements/provenance QA"
+      ]
+    }
+  ],
+  "definition_review_sequence": [
+    "Standing reference located and visually matched. Review the annotated board alongside the INDEX primary and secondary identity references.",
+    "Build one side-by-side annotated reference board, using existing source pixels, with clearly assigned authority per component.",
+    "For each part specify what must match, what must not change, what is unknown, and how Gon will judge it.",
+    "Resolve conflicting references and missing information explicitly; no production guessing to hide ambiguity.",
+    "Gon has authorized provisional use of A-prime for building. Candidates await independent checks and final Gon approval; unresolved conflicts go to Gon."
+  ],
+  "work_allowed_now": [
+    "Read sources and checkpoint",
+    "Gemini produces and self-checks candidate revisions under A/A-prime and resource/interface constraints",
+    "Oci independently reviews when available; Gon final approval"
+  ],
+  "latest_retained_source": {
+    "path": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/face009_fit_v002.blend",
+    "sha256": "71dda20674161cb0b1f6caf91d908be94008e021908ee6b2575d1ba106d21fe8",
+    "scope": "Previous local retained operations only; full model not approved. Both HAIR009 style trials not accepted."
+  },
+  "review_board": "P1_DMV_Model/02_Specs_Briefs/DMV_TARGET_REVIEW_v001.html",
+  "visual_target_vi": {
+    "status": "Gon cho dùng tạm A′ để dựng; chờ duyệt hình thể và sản phẩm cuối",
+    "purpose": "Dựng một DMV dùng lại được để thử trang phục và pose. Riêng EXP-001, anh Gon cần nhìn năm góc của cùng một mẫu đứng trong bộ xám, nhận ra mặt từ nguồn theo INDEX (#6 ưu tiên 1; #1 ưu tiên 2), đọc được dáng từ vai tới bàn chân và kiểm chứng được số đo trên thân 3D.",
+    "face": [
+      {
+        "feature": "Mái và mắt",
+        "criterion": "Mái rẽ lệch, lọn dày quét qua phía trái ảnh, che một phần mắt bên đó. Ở mắt lộ rõ bên phải ảnh, so hướng đuôi mắt, độ mở mí và khoảng cách từ mí lên cung mày. Giữ bất đối xứng nhìn thấy khi so ở đúng góc ảnh tham chiếu tương ứng theo INDEX.",
+        "source_xy_px": [
+          277,
+          218
+        ]
+      },
+      {
+        "feature": "Mũi và môi",
+        "criterion": "So bề ngang hai cánh mũi với hai khóe môi, độ nhô của đầu mũi, cung môi trên và phần đầy ở giữa môi dưới. Khi so nhận diện, dùng môi hơi hé, hàm thư giãn như ảnh.",
+        "source_xy_px": [
+          324,
+          291
+        ]
+      },
+      {
+        "feature": "Má, hàm và cằm",
+        "criterion": "Theo đường sáng từ má phía phải ảnh xuống góc hàm rồi tới cằm tròn thu gọn. Dùng phần đường viền lộ rõ để so hình. Ranh tóc phủ má ở phía trái ảnh chưa cho biết mép da thật nằm ở đâu.",
+        "source_xy_px": [
+          338,
+          394
+        ]
+      }
+    ],
+    "views": [
+      {
+        "view": "Chính diện",
+        "criterion": "Đọc hết hai đường viền vai–eo–hông. Eo thắt ở phía trên bàn tay, hông mở dần xuống đầu đùi. Hai tay buông cạnh thân, ngón tay hơi cong và đầu ngón ngang phần trên đùi. Hai bàn chân trần cách nhau một khe nhỏ.",
+        "source_xy_px": [
+          136,
+          374
+        ]
+      },
+      {
+        "view": "3/4 trước",
+        "criterion": "Thấy đồng thời độ nhô ngực, eo phía gần máy và chỗ hông chuyển vào đùi. Khối ngực và thân nối tự nhiên dưới lớp vải. Tay gần máy vẫn để lộ đường eo. So đường bo cổ, gấu tay và mép vai khi xoay.",
+        "source_xy_px": [
+          590,
+          309
+        ]
+      },
+      {
+        "view": "Nghiêng phải",
+        "criterion": "Theo đường gáy–lưng–eo–điểm mông nhô nhất–mặt sau đùi. So cao độ điểm mông với đáy thân và gối. Theo đường bụng xuống đùi ở phía đối diện. Giữ dáng đứng thư giãn, gót và phần trước bàn chân cùng tựa sàn, mặt hướng sang phải ảnh.",
+        "source_xy_px": [
+          775,
+          464
+        ]
+      },
+      {
+        "view": "Mặt sau",
+        "criterion": "Thấy vai cân, thân thu vào eo rồi nở dần ở hông. Hai đùi tách dưới đáy thân, bắp chân thu về gót. Mảng tóc chính nằm giữa lưng, chia thành nhiều đuôi nhỏ đến vùng eo; mép tóc chừa cho người xem đọc được đường hông.",
+        "source_xy_px": [
+          1171,
+          369
+        ]
+      },
+      {
+        "view": "3/4 sau",
+        "criterion": "Thấy liên tục mặt bên hông, độ nhô mông và mặt sau đùi. Kiểm tra lọn tóc bên gần máy đi từ vai vào mảng tóc sau và rủ tự do. Cổ tay, bàn tay và bàn chân vẫn cùng một tư thế với bốn hình trước.",
+        "source_xy_px": [
+          1429,
+          471
+        ]
+      }
+    ],
+    "hair": {
+      "Phía trước": "Mái và khung mặt theo thứ tự nguồn trong INDEX; bảng đầu ba góc kiểm khối tóc, bộ xám kiểm chiều dài tóc trên thân. Không lấy tóc che làm bằng chứng hình sọ.",
+      "Nhìn nghiêng và sau": "Tóc tách khỏi gáy, đi theo lưng bằng sóng rộng và nhẹ. Cho thấy các lọn có hướng và độ dài khác nhau, phần đuôi mảnh dần quanh eo. Các đuôi cùng chỉa ngang ngực, bằng đầu như chổi, hoặc dính thành tấm là lý do trả lại.",
+      "Nếu hai ảnh cho độ dài khác nhau": "Giữ ưu tiên nguồn theo INDEX; ghi vùng/góc còn mâu thuẫn và CXM thay vì tự trộn thành chuẩn mới."
+    },
+    "outfit": {
+      "Dáng đồ": "Bộ liền thân xám trung tính, cổ tròn sát chân cổ viền mảnh, tay ngắn kết thúc ở phần trên cánh tay, ống ôm đến trên mắt cá. Bàn chân và bàn tay để trần. Gấu hai bên cùng cao độ khi so ở chính diện.",
+      "Bề mặt": "Vải dệt kim mỏng mịn co giãn 4 chiều (second-skin), kín đáo không xuyên thấu (opaque), độ bóng thấp (matte). Độ căng vải giúp đọc rõ khối ngực, độ thắt eo và hông dưới ánh sáng mềm. Nếp nhỏ tập trung ở khớp gối và gần gấu ống; tránh nếp sâu tỏa tròn trên bụng hoặc mảng bóng gắt như nhựa.",
+      "Costume tham chiếu": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg (2 mặt Trước – Sau ghost-mannequin).",
+      "Chi tiết khuất": "Hình xăm ở hông thuộc hồ sơ nhận diện và được bộ xám che (sẽ bổ sung riêng ở giai đoạn sau). Các đường may, khóa kéo và thành phần sợi không đọc được từ ảnh đứng đều để CẦN XÁC MINH nếu cần cho thiết kế sản phẩm."
+    },
+    "front_image_landmarks": {
+      "description": "Cao độ y tính từ mép trên ảnh gốc 1672 × 941. Tỉ lệ mang tính đối chiếu thị giác.",
+      "top_y_px": 92,
+      "floor_y_px": 876,
+      "approximate_y_px": {
+        "Eo hẹp nhất": 373,
+        "Đáy thân áo giữa hai đùi": 490,
+        "Nếp gối": 641
+      }
+    },
+    "review": {
+      "Duyệt dáng": "Đặt ảnh đích và ảnh dựng cùng chiều cao chỏm tóc–sàn, cùng chiều nhìn. So eo, đáy thân, gối ở chính diện rồi kiểm tra điểm nhô mông và độ cong lưng ở nghiêng phải. Đạt về dáng cần thấy đúng tương quan ở cả hai góc.",
+      "Duyệt nhận diện và tóc": "So một cận mặt cùng góc và biểu cảm với ảnh #6 ưu tiên 1 và #1 ưu tiên 2 theo INDEX, thêm một cận 3/4. Kiểm tra mái, mắt lộ, mũi–môi–cằm và ba đường tóc ở trước, nghiêng, sau. Nếu chưa giống, ghi đúng vùng và góc lệch trước lần sửa kế tiếp.",
+      "Duyệt năm góc": "Cùng một thân, đầu, tóc, trang phục và pose. Chỉ đổi hướng nhìn, giữ tỉ lệ khung, sàn, ánh sáng mềm và nền xám nhạt. Chụp đủ từ chỏm tóc đến ngón chân. Các nhãn FRONT, FRONT 3/4, RIGHT, BACK, REAR 3/4 theo ảnh. Góc xoay chính xác của máy tham chiếu chưa biết.",
+      "Duyệt kích thước và bàn giao": "Kiểm tra độc lập chiều cao 165 cm và ba vòng 92–58–94 cm trên thân theo quy trình đo của dự án. Lưu mặt cắt, kết quả và sai lệch. 49 kg là thông tin hồ sơ. Bàn giao nguồn .blend sửa được, bộ ảnh, kết quả kiểm và OBJ/GLB đã mở lại. Anh Gon duyệt hình thể và nhận diện."
+    },
+    "awaiting_decision": [
+      "Kiểm mái, khung mặt và khối tóc theo INDEX; ghi riêng vùng còn mâu thuẫn, không coi phương án kết hợp cũ là chuẩn ưu tiên.",
+      "Các mốc eo, đáy thân và gối dưới đây là số đọc xấp xỉ trên ảnh chính diện. Dài lưng, chân trong, rộng vai và vòng chân ngực theo cm vẫn CẦN XÁC MINH. Khi ảnh và số đo cho hai cách dựng khác nhau, giữ số đo v002, trình phần hình dáng còn lệch để Gon quyết định."
+    ]
+  },
+  "provisional_use_authorized_by": "Gon",
+  "provisional_use_date_local": "2026-12-05",
+  "final_visual_approval_pending": true,
+  "targets": {
+    "A": {
+      "status": "GON_ORIGINAL_FINAL_TARGET",
+      "description": "Đích A là yêu cầu gốc của Gon và là chuẩn nghiệm thu cuối. Dựng DMV trong workspace bằng nguồn 3D chỉnh sửa và tái sử dụng được, giữ identity theo INDEX (#6 ưu tiên 1; #1 ưu tiên 2), bộ số đo v002 165 cm và 92–58–94 cm, dáng đứng thẳng hai tay duỗi, bộ đồ xám và năm góc từ cùng model với chất lượng hình thể/nhận diện như ảnh tham chiếu, có QA, phép kiểm, nguồn tái dựng và OBJ/GLB mở lại được."
+    },
+    "A_prime": {
+      "status": "GON_AUTHORIZED_PROVISIONAL_BUILD_TARGET",
+      "definition": "P1_DMV_Model/02_Specs_Briefs/DMV_TARGET_DEFINITION_v001.json",
+      "board": "P1_DMV_Model/02_Specs_Briefs/DMV_TARGET_REVIEW_v001.html",
+      "priority": "A takes precedence; final visual approval pending Gon"
+    }
+  },
+  "execution_handoff": {
+    "mode": "GEMINI_DIRECT_IDE_HANDOFF",
+    "authorization": "Gon 2026-12-05 explicitly keeps A and authorizes A-prime provisionally for building; requests new goal and prompt for Gemini.",
+    "prompt": "P1_DMV_Model/02_Specs_Briefs/DMV_GEMINI_DIRECT_PROMPT_v001.md",
+    "producer": "Gemini",
+    "independent_reviewer": "Oci when available",
+    "final_approver": "Gon",
+    "checkpoint": ".runtime/dmv_gemini_integration/A_PRIME_DIRECT_v001/checkpoint.json",
+    "allow_candidate_iterations_without_oci_between_tickets": true,
+    "self_check_can_approve_master": false,
+    "managed_dispatch_enabled": false,
+    "external_executor_started_by_oci": false,
+    "resource_scheduler_required": true
+  },
+  "previous_definition_phase_limits": [
+    "New Gemini production dispatch",
+    "Model,groom,material or garment builds/renders/exports",
+    "Downloading/installing tools as substitute for target decisions",
+    "Promoting old candidates or target draft as Master/Approved"
+  ],
+  "reference_policy": {
+    "authority": "P1_DMV_Model/01_References/INDEX.md",
+    "primary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+    "primary_full_image": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front.jpg",
+    "secondary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset.jpg",
+    "secondary_crop": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset_crop.png",
+    "supporting_originals": [
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_02_night_front_soft.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_03_night_hair_cover.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_04_night_3q_right.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_05_night_hand_hair.jpg"
+    ],
+    "head_hair_design_comparison": "P1_DMV_Model/01_References/03_reference_sheets/DMV_head_3views_camera.png",
+    "standing_visual_target": "P1_DMV_Model/01_References/01_original_references/DMV_body_turnaround_5views_v005.png",
+    "unitard_design": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+    "limits": "INDEX controls source roles and priority. Design sheets and pose images are visual references, not measured anatomy or calibrated cameras. Historical receipts retain original inputs; this update does not approve a candidate or Master."
+  }
+}

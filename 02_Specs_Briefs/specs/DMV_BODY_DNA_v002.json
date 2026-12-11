@@ -1,0 +1,740 @@
+{
+  "spec_id": "DMV_BODY_DNA",
+  "version": "v002",
+  "spec_type": "Deep Digital Human Anatomy Specification",
+  "supersedes": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v001.json",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.36 m). Head Lane (Z > 1.39 m) excluded; Neck Band Z=[1.36, 1.39] m frozen.",
+  "status": "ACTIVE_SPEC_PENDING_GON_SIGN_OFF",
+  "companion_documents": {
+    "markdown_body_dna": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v002.md",
+    "technical_standard_json": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_TECH_STANDARD_v002.json",
+    "technical_standard_md": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_TECH_STANDARD_v002.md",
+    "acceptance_standard_json": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_ACCEPTANCE_v002.json",
+    "acceptance_standard_md": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_ACCEPTANCE_v002.md",
+    "automated_qa_script": "P1_DMV_Model/02_Specs_Briefs/tools/dmv_legacy_tools/audit_dmv_body_dna_v002.py"
+  },
+  "source_reliability_classification": {
+    "T1_LOCKED_DESIGN_SPEC": {
+      "code": "L",
+      "authority": "Authoritative locked design targets approved by Gon; MUST NOT be altered without explicit Gon approval.",
+      "sources": [
+        "P1_DMV_Model/DMV_profile_v002.json"
+      ]
+    },
+    "T2_VISUAL_PRIMARY_REF": {
+      "code": "V1",
+      "authority": "Primary visual proportions, silhouette & costume references; subject to perspective/lens/occlusion error (not physical tape measurements).",
+      "sources": [
+        "P1_DMV_Model/01_References/01_original_references/DMV_body_turnaround_5views_v005.png",
+        "P1_DMV_Model/01_References/03_reference_sheets/DMV_body_5views_aligned_check.png",
+        "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg"
+      ]
+    },
+    "T3_DYNAMIC_POSE_REF": {
+      "code": "V2",
+      "authority": "Qualitative dynamic pose and soft-tissue deformation references ONLY; MUST NOT override locked T1 dimensions.",
+      "sources": [
+        "P1_DMV_Model/01_References/02_pose_references/Elegant Gray Bodysuit Stretch Portrait.png",
+        "P1_DMV_Model/01_References/02_pose_references/Elegant Gray Forward Bend.png",
+        "P1_DMV_Model/01_References/02_pose_references/Elegant Gray Jumpsuit Studio Portrait.png",
+        "P1_DMV_Model/01_References/02_pose_references/Elegant Gray Minimalist Studio Squat Portrait.png"
+      ]
+    },
+    "T4_AI_UNVERIFIED_ESTIMATE": {
+      "code": "E_CXM",
+      "authority": "AI-generated anatomical estimates & provisional assumptions; MUST remain CXM until verified.",
+      "sources": [
+        "P1_DMV_Model/01_References/03_reference_sheets/DMV_anatomical_anthropometric_sheet_v005_AI_unverified.png"
+      ]
+    }
+  },
+  "v001_consistency_audit": {
+    "audited_file": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v001.json",
+    "findings": [
+      {
+        "id": "CONFLICT-01",
+        "attribute": "front_torso_width_cm at Z=120-124 cm (v001 listed 39.57-40.20 cm)",
+        "issue": "2D background subtraction merged outer sleeves/arms into torso width, contradicting shoulder_width_cm [35-38 cm].",
+        "resolution": "Reclassified as full_width_including_arms_2d_E; true torso-only bust width separated and tagged CXM (~27-30 cm estimated from 92 cm circumference)."
+      },
+      {
+        "id": "CONFLICT-02",
+        "attribute": "right_profile_depth_cm at Z=120 cm (v001 listed 29.43 cm)",
+        "issue": "v005 RIGHT profile includes hanging hair over back and arm contour at Z=116-124 cm, inflating apparent AP chest depth by ~3-4 cm.",
+        "resolution": "Reclassified as silhouette_depth_with_hair_2d_E; true hair-free torso AP depth at bust apex estimated ~24.0-26.5 cm and tagged CXM."
+      },
+      {
+        "id": "CONFLICT-03",
+        "attribute": "inseam_cm ([75-80 cm] in v001 vs [80-83 cm] on AI infographic vs 68.83 cm raw MPFB2)",
+        "issue": "AI infographic 80-83 cm (48.5-50.3% of 165 cm) conflicts with natural human range and v005 check sheet.",
+        "resolution": "Kept inseam_cm strictly as CXM; provisional build target set to 75.5-78.0 cm (45.8-47.3% of height) pending Gon visual sign-off."
+      },
+      {
+        "id": "CONFLICT-04",
+        "attribute": "head_to_body_ratio (6.6 heads on AI sheet vs ~7.2-7.5 heads visually in v005)",
+        "issue": "Internal contradiction between AI sheet diagram and v005 photo turnaround; also head Z > 1.39 m belongs to Head Lane.",
+        "resolution": "Logged as CXM and excluded from Body Lane hard gates."
+      },
+      {
+        "id": "CONFLICT-05",
+        "attribute": "underbust_cm (73-77 cm provisional vs null in DMV_profile_v002.json)",
+        "issue": "Gon authorized 73-77 cm on 2026-12-08 as a temporary build assumption, NOT a verified bra sizing measurement.",
+        "resolution": "Explicitly tagged PROVISIONAL_ASSUMPTION_CXM (target 74.5 +/- 1.5 cm for build, never reported as production bra size)."
+      },
+      {
+        "id": "CONFLICT-06",
+        "attribute": "Measurement protocol ambiguity (band-slice vs edge-plane vs arm-included hull)",
+        "issue": "v001 did not standardize torso-only vertex masking or edge-plane intersection, causing arm/hand contamination during automated eval.",
+        "resolution": "Standardized Protocol M1 (Torso-Only Edge-Plane 2D Convex Hull excluding arm/hand bone groups) across all specs and QA scripts."
+      }
+    ]
+  },
+  "standardized_measurement_protocols": {
+    "M1_TORSO_CONVEX_HULL": "Intersect all evaluated world-space mesh edges belonging to torso/pelvis/upper-thigh bone groups (excluding upperarm/lowerarm/hand/finger/head groups) with horizontal plane Z=z_target; compute 2D monotone-chain convex hull perimeter in cm.",
+    "M2_VERTICAL_EXTENT": "Evaluated world-space (max_z - min_z) * 100.0 in cm with floor normalized to Z=0.000 m.",
+    "M3_LINEAR_LANDMARK_SPAN": "Euclidean or axis-projected distance (cm) between named anatomical bone/mesh landmarks in rest pose.",
+    "M4_CROSS_SECTION_AXES": "At horizontal plane Z=z_target on torso-only slice, compute X-width (max_x - min_x), Y-depth (max_y - min_y), aspect ratio (width/depth), and front/back offset relative to spine centerline.",
+    "M5_BVH_CLEARANCE": "Triangulated evaluated BVHTree face-face overlap count + minimum signed normal distance (mm) from garment surface to body surface.",
+    "M6_POSE_DEFORMATION_CHECK": "Transient pose evaluation on 53-bone rig (not saved to file): count zero-area faces (<1e-10 m^2), max edge stretch ratio vs rest, bust/waist volume drift, and visual render inspection."
+  },
+  "invariance_taxonomy": {
+    "INVARIANT_IDENTITY": "Core anatomical traits of DMV that MUST remain constant across all poses, garments, lighting, and scenes (bone segment lengths, locked circumferences at rest, skeletal symmetry, base skin undertone, joint axis proportions).",
+    "SEMI_INVARIANT_FORM": "Anatomical mass and resting soft-tissue distribution (breast volume, gluteal volume, thigh fullness) whose volume stays constant while shape shifts lawfully under pose/gravity.",
+    "DYNAMIC_DEPENDENT": "Properties that legitimately change with pose, gravity, compression, or lighting (breast droop in forward bend, skin creases at flexed joints, fabric tension folds, specular/SSS light response)."
+  },
+  "layers": {
+    "layer_01_anthropometry_and_proportion": {
+      "description": "Core locked measurements and secondary segmental proportions defining DMV's macro scale.",
+      "attributes": {
+        "height": {
+          "definition": "Total standing vertical stature from barefoot heel floor plane (Z=0) to vertex crown.",
+          "value": 165.0,
+          "unit": "cm",
+          "source_basis": "DMV_profile_v002.json",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "M2_VERTICAL_EXTENT",
+          "tolerance": "+/- 0.20 cm",
+          "verification_status": "LOCKED",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "weight_metadata": {
+          "definition": "Design profile reference body mass (metadata only; not derivable from surface mesh without density model).",
+          "value": 49.0,
+          "unit": "kg",
+          "source_basis": "DMV_profile_v002.json",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "METADATA_ONLY",
+          "tolerance": "N/A",
+          "verification_status": "LOCKED_METADATA_ONLY",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "bust_circumference": {
+          "definition": "Maximum horizontal torso-only convex-hull circumference across breast apex (Z in [117, 126] cm).",
+          "value": 92.0,
+          "unit": "cm",
+          "source_basis": "DMV_profile_v002.json",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "M1_TORSO_CONVEX_HULL",
+          "tolerance": "+/- 0.50 cm",
+          "verification_status": "LOCKED",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "underbust_circumference": {
+          "definition": "Horizontal torso-only convex-hull circumference at inframammary fold directly below breast base (Z in [110, 116] cm).",
+          "value": 74.5,
+          "allowed_range": [73.0, 77.0],
+          "unit": "cm",
+          "source_basis": "Gon provisional approval 2026-12-08 + DMV_anatomical_anthropometric_sheet_v005_AI_unverified.png",
+          "reliability_tier": "T4_AI_UNVERIFIED_ESTIMATE",
+          "measurement_method": "M1_TORSO_CONVEX_HULL",
+          "tolerance": "+/- 1.50 cm (within 73-77 cm)",
+          "verification_status": "CXM_PROVISIONAL_BUILD_TARGET",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "waist_circumference": {
+          "definition": "Minimum horizontal torso-only convex-hull circumference at natural high waist (Z in [101, 112] cm).",
+          "value": 58.0,
+          "unit": "cm",
+          "source_basis": "DMV_profile_v002.json",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "M1_TORSO_CONVEX_HULL",
+          "tolerance": "+/- 0.50 cm",
+          "verification_status": "LOCKED",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "hip_circumference": {
+          "definition": "Maximum horizontal torso/pelvis convex-hull circumference across fullest gluteal/hip contour (Z in [82, 98] cm).",
+          "value": 94.0,
+          "unit": "cm",
+          "source_basis": "DMV_profile_v002.json",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "M1_TORSO_CONVEX_HULL",
+          "tolerance": "+/- 0.50 cm",
+          "verification_status": "LOCKED",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "WHR_waist_to_hip_ratio": {
+          "definition": "Derived ratio waist_circumference / hip_circumference defining hourglass contrast.",
+          "value": 0.617,
+          "unit": "ratio",
+          "source_basis": "Derived from T1_LOCKED_DESIGN_SPEC (58 / 94)",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "DERIVED_FROM_M1",
+          "tolerance": "+/- 0.010",
+          "verification_status": "LOCKED",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "WBR_waist_to_bust_ratio": {
+          "definition": "Derived ratio waist_circumference / bust_circumference.",
+          "value": 0.630,
+          "unit": "ratio",
+          "source_basis": "Derived from T1_LOCKED_DESIGN_SPEC (58 / 92)",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "DERIVED_FROM_M1",
+          "tolerance": "+/- 0.010",
+          "verification_status": "LOCKED",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "biacromial_shoulder_width": {
+          "definition": "Outer deltoid/shoulder breadth at shoulder joint Z-level.",
+          "value": 37.5,
+          "allowed_range": [35.0, 38.5],
+          "unit": "cm",
+          "source_basis": "DMV_body_turnaround_5views_v005.png + DMV_anatomical_anthropometric_sheet_v005_AI_unverified.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 1.50 cm",
+          "verification_status": "CXM_PROVISIONAL_BUILD_TARGET",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "inseam_crotch_height": {
+          "definition": "Vertical height from floor Z=0 to lowest medial crotch point (|X| < 2.5 cm).",
+          "value": 76.0,
+          "allowed_range": [74.5, 79.0],
+          "unit": "cm",
+          "source_basis": "v005 visual proportion reconciled against AI sheet (CONFLICT-03)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 2.00 cm",
+          "verification_status": "CXM_PROVISIONAL_BUILD_TARGET",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "limb_circumferences_provisional": {
+          "definition": "Estimated secondary limb girths (upper_arm 23-26, forearm 19-22, wrist 13-15, upper_thigh 51-57, mid_thigh 44-49, knee 30-34, calf 30-34, ankle 19-22).",
+          "value": {
+            "upper_arm_cm": [23.0, 26.0],
+            "forearm_cm": [19.0, 22.0],
+            "wrist_cm": [13.0, 15.0],
+            "upper_thigh_cm": [51.0, 57.0],
+            "mid_thigh_cm": [44.0, 49.0],
+            "knee_cm": [30.0, 34.0],
+            "calf_cm": [30.0, 34.0],
+            "ankle_cm": [19.0, 22.0]
+          },
+          "unit": "cm",
+          "source_basis": "DMV_anatomical_anthropometric_sheet_v005_AI_unverified.png",
+          "reliability_tier": "T4_AI_UNVERIFIED_ESTIMATE",
+          "measurement_method": "M1_TORSO_CONVEX_HULL (per-limb local slice)",
+          "tolerance": "Within listed ranges",
+          "verification_status": "CXM",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        }
+      }
+    },
+    "layer_02_anatomical_landmark_dna": {
+      "description": "Vertical Z-elevations (% of 165 cm height & cm from floor) of canonical anatomical landmarks in neutral standing rest pose.",
+      "attributes": {
+        "suprasternal_notch": {
+          "definition": "Top of sternum / anterior base of neck.",
+          "z_cm": 134.5,
+          "pct_height": 81.5,
+          "unit": "cm",
+          "source_basis": "DMV_body_5views_aligned_check.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 1.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "acromion_shoulder": {
+          "definition": "Lateral bony tip of shoulder joint.",
+          "z_cm": 133.0,
+          "pct_height": 80.6,
+          "unit": "cm",
+          "source_basis": "DMV_body_5views_aligned_check.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 1.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "bust_apex_thelion": {
+          "definition": "Anterior-most point of breast contour in neutral standing pose.",
+          "z_cm": 120.5,
+          "allowed_range_cm": [118.5, 123.5],
+          "pct_height": 73.0,
+          "unit": "cm",
+          "source_basis": "DMV_body_turnaround_5views_v005.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 2.0 cm",
+          "verification_status": "CXM",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        "inframammary_fold": {
+          "definition": "Lower crease where inferior breast curve meets thoracic wall.",
+          "z_cm": 112.0,
+          "allowed_range_cm": [110.5, 114.5],
+          "pct_height": 67.9,
+          "unit": "cm",
+          "source_basis": "DMV_body_turnaround_5views_v005.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 1.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        "natural_waist_narrowest": {
+          "definition": "Narrowest lateral torso indentation above iliac crest.",
+          "z_cm": 105.5,
+          "allowed_range_cm": [103.5, 108.0],
+          "pct_height": 63.9,
+          "unit": "cm",
+          "source_basis": "DMV_body_5views_aligned_check.png + v005",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M1_TORSO_CONVEX_HULL (min Z)",
+          "tolerance": "+/- 2.0 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "gluteal_apex_posterior": {
+          "definition": "Posterior-most projection of gluteal contour in right profile.",
+          "z_cm": 89.5,
+          "allowed_range_cm": [87.0, 92.5],
+          "pct_height": 54.2,
+          "unit": "cm",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (RIGHT)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M4_CROSS_SECTION_AXES (max +Y)",
+          "tolerance": "+/- 2.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        "outer_hip_trochanter_max": {
+          "definition": "Widest lateral hip/upper-thigh contour in FRONT/BACK views.",
+          "z_cm": 84.5,
+          "allowed_range_cm": [81.0, 88.0],
+          "pct_height": 51.2,
+          "unit": "cm",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (FRONT/BACK)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M4_CROSS_SECTION_AXES (max X-width)",
+          "tolerance": "+/- 3.0 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "patella_knee_center": {
+          "definition": "Center of knee joint / patella height.",
+          "z_cm": 49.5,
+          "allowed_range_cm": [47.0, 53.5],
+          "pct_height": 30.0,
+          "unit": "cm",
+          "source_basis": "DMV_body_5views_aligned_check.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 2.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "malleolus_ankle": {
+          "definition": "Ankle joint axis above barefoot sole.",
+          "z_cm": 7.1,
+          "allowed_range_cm": [6.5, 8.0],
+          "pct_height": 4.3,
+          "unit": "cm",
+          "source_basis": "DMV_body_5views_aligned_check.png + MPFB2 adult skeleton",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN",
+          "tolerance": "+/- 0.8 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        }
+      }
+    },
+    "layer_03_skeletal_dna": {
+      "description": "Underlying bony frame proportions, symmetry, pelvic tilt, and ribcage narrowness that anchor DMV's silhouette.",
+      "attributes": {
+        "bilateral_symmetry": {
+          "definition": "Left-right mirror symmetry of paired skeletal joints (clavicle, shoulder, elbow, wrist, hip, knee, ankle).",
+          "value": 0.0,
+          "unit": "mm",
+          "source_basis": "Canonical anatomical rig standard",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN (|abs(x_L) - abs(x_R)|)",
+          "tolerance": "<= 0.50 mm",
+          "verification_status": "LOCKED",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "clavicle_slope": {
+          "definition": "Gentle downward-lateral slope of clavicles from suprasternal notch to acromion creating delicate narrow shoulders.",
+          "value": "sloped_narrow_feminine",
+          "unit": "deg (qualitative_target ~5-10 deg)",
+          "source_basis": "DMV_body_turnaround_5views_v005.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN (clavicle bone angle)",
+          "tolerance": "3 to 12 deg",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "ribcage_taper": {
+          "definition": "Narrow lower thoracic cage tapering cleanly into 58 cm waist without wide flared lower ribs.",
+          "value": "narrow_conical_taper",
+          "unit": "cm (underbust 73-77 -> waist 58)",
+          "source_basis": "DMV_profile_v002.json + v005",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M1_TORSO_CONVEX_HULL (underbust - waist delta ~15-19 cm)",
+          "tolerance": "14.0 to 20.0 cm drop",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "pelvic_anterior_tilt_and_lordosis": {
+          "definition": "Subtle natural feminine lumbar curve (lordosis) and neutral-to-slight anterior pelvic tilt accentuating lifted gluteal shelf without hyper-swayback.",
+          "value": "natural_feminine_neutral_lordosis",
+          "unit": "deg (~10-15 deg pelvic tilt)",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (RIGHT)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "VISUAL_AND_SPINE_CURVE_AUDIT",
+          "tolerance": "No hyper-lordosis kink",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "limb_bone_alignment": {
+          "definition": "Straight femur-tibia alignment (slight natural female Q-angle ~12-15 deg, no knock-knees or bowlegs) and slim forearm-to-wrist taper.",
+          "value": "straight_slender_alignment",
+          "unit": "deg",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (FRONT/BACK)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M3_LINEAR_LANDMARK_SPAN + VISUAL_QA",
+          "tolerance": "Symmetric, zero varus/valgus deformity",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        }
+      }
+    },
+    "layer_04_muscular_dna": {
+      "description": "Low-hypertrophy, toned, smooth feminine musculature (49 kg slender-curvy archetype).",
+      "attributes": {
+        "muscle_definition_level": {
+          "definition": "Soft toned athletic-slender musculature; zero visible bodybuilding striations or boxy deltoid/bicep bulges.",
+          "value": "soft_toned_low_hypertrophy",
+          "unit": "normalized_scale_0_to_1 (~0.22-0.28)",
+          "source_basis": "DMV_profile_v002.json (49 kg) + v005",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "VISUAL_QA + SURFACE_CURVATURE_AUDIT",
+          "tolerance": "Smooth continuous limb curves",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "abdominal_and_back_tone": {
+          "definition": "Flat, taut anterior abdominal wall with soft linea alba; clean central spinal furrow on mid/lower back.",
+          "value": "taut_smooth_core",
+          "unit": "qualitative_verified_via_profile",
+          "source_basis": "DMV_body_turnaround_5views_v005.png + 02_pose_references",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "VISUAL_QA",
+          "tolerance": "Zero abdominal bulge or rib flare",
+          "verification_status": "CXM",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        "gluteal_and_calf_tone": {
+          "definition": "Firm, lifted gluteus maximus/medius contour; sleek gastrocnemius calf contour tapering cleanly into fine Achilles tendon.",
+          "value": "lifted_firm_glutes_sleek_calves",
+          "unit": "qualitative_verified_via_silhouette",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (RIGHT/BACK)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M4_CROSS_SECTION_AXES + VISUAL_QA",
+          "tolerance": "Smooth calf depth ~11.5-12.5 cm, ankle ~7.5-8.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        }
+      }
+    },
+    "layer_05_soft_tissue_dna": {
+      "description": "Subcutaneous adipose & mammary distribution governing DMV's signature hourglass volume.",
+      "attributes": {
+        "breast_morphology": {
+          "definition": "High-set, full, rounded upper-pole teardrop volume; cohesive forward projection (NOT low/pendulous, NOT splayed laterally into armpits). Smooth contour under calibration unitard with no pointed nipple protrusion.",
+          "value": "high_full_rounded_cohesive_92cm",
+          "unit": "cm (circumference 92.0; apex Z ~120.5 cm)",
+          "source_basis": "DMV_body_turnaround_5views_v005.png + 02_pose_references",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M1_TORSO_CONVEX_HULL + M4_CROSS_SECTION_AXES + VISUAL_QA",
+          "tolerance": "Bust 92.0 +/- 0.5 cm; apex Z 118.5-123.5 cm",
+          "verification_status": "LOCKED_GIRTH_CXM_SUBSHAPE",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        "hip_and_gluteal_adipose": {
+          "definition": "Smooth, continuous outer hip curve (violin-free, minimal hip-dip hollow) transitioning seamlessly into high-set round glutes and plush upper thighs.",
+          "value": "smooth_hourglass_dual_peak_94cm",
+          "unit": "cm (circumference 94.0; glute peak Z~89.5, outer hip Z~84.5)",
+          "source_basis": "DMV_body_turnaround_5views_v005.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M1_TORSO_CONVEX_HULL + M4_CROSS_SECTION_AXES",
+          "tolerance": "Hip 94.0 +/- 0.5 cm",
+          "verification_status": "LOCKED_GIRTH_CXM_SUBSHAPE",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        },
+        "inner_thigh_soft_tissue": {
+          "definition": "Plush, curved medial upper thighs forming a narrow, high, clean thigh gap in neutral standing pose without colliding mesh.",
+          "value": "narrow_high_clean_thigh_gap",
+          "unit": "mm (gap ~4-12 mm below crotch in neutral stance)",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (FRONT/BACK)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M5_BVH_CLEARANCE + VISUAL_QA",
+          "tolerance": "Zero self-intersection",
+          "verification_status": "CXM",
+          "invariance_class": "SEMI_INVARIANT_FORM"
+        }
+      }
+    },
+    "layer_06_cross_sectional_dna": {
+      "description": "Horizontal torso cross-section width (X), depth (Y), and aspect ratio (W/D) at key heights to prevent flat-pancake or barrel-cylinder distortion.",
+      "attributes": {
+        "bust_section_z120": {
+          "definition": "Torso-only horizontal cross-section at bust apex (excluding arms/hair).",
+          "width_x_cm_est": [27.5, 30.5],
+          "depth_y_cm_est": [24.0, 26.5],
+          "aspect_ratio_w_over_d": [1.08, 1.25],
+          "unit": "cm / ratio",
+          "source_basis": "Reconciled from 92 cm locked girth + v005 (CONFLICT-01/02)",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M4_CROSS_SECTION_AXES",
+          "tolerance": "Must satisfy M1 bust = 92.0 +/- 0.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "waist_section_z105": {
+          "definition": "Torso-only horizontal cross-section at narrowest waist.",
+          "width_x_cm_est": [20.5, 22.0],
+          "depth_y_cm_est": [15.5, 16.8],
+          "aspect_ratio_w_over_d": [1.25, 1.40],
+          "unit": "cm / ratio",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (FRONT 21.0 cm, RIGHT 16.0 cm) + 58 cm locked girth",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M4_CROSS_SECTION_AXES",
+          "tolerance": "Must satisfy M1 waist = 58.0 +/- 0.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "hip_section_z88": {
+          "definition": "Pelvis/hip horizontal cross-section at fullest hip/glute contour.",
+          "width_x_cm_est": [33.0, 35.0],
+          "depth_y_cm_est": [21.5, 23.5],
+          "aspect_ratio_w_over_d": [1.42, 1.60],
+          "unit": "cm / ratio",
+          "source_basis": "DMV_body_turnaround_5views_v005.png (FRONT 33.5-34.5 cm, RIGHT 22.1 cm) + 94 cm locked girth",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "M4_CROSS_SECTION_AXES",
+          "tolerance": "Must satisfy M1 hip = 94.0 +/- 0.5 cm",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        }
+      }
+    },
+    "layer_07_surface_morphology_dna": {
+      "description": "Fine macro-surface anatomical landmarks visible under studio lighting.",
+      "attributes": {
+        "clavicle_and_suprasternal_hollow": {
+          "definition": "Subtle, refined collarbone contour and gentle suprasternal hollow; not gaunt/emaciated.",
+          "value": "subtle_refined",
+          "unit": "qualitative",
+          "source_basis": "DMV_body_turnaround_5views_v005.png + DMV_face_origin_01_corset.jpg",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "VISUAL_QA",
+          "tolerance": "Soft natural highlight/shadow",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "hands_fingers_and_nails": {
+          "definition": "Slender feminine hands with smooth knuckles, slightly tapered fingers, subtle natural nails, relaxed thumbs tucked along palm.",
+          "value": "slender_relaxed_anatomical",
+          "unit": "cm (hand length 15-17 cm)",
+          "source_basis": "DMV_body_turnaround_5views_v005.png + 02_pose_references",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "VISUAL_QA_CLOSEUP",
+          "tolerance": "Zero thumb splay or faceted fingers",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "feet_toes_and_ankles": {
+          "definition": "Delicate ankles (~19-22 cm), clean Achilles tendon, straight natural toes with subtle nails, barefoot soles flat on Z=0.",
+          "value": "slender_barefoot_flat_floor",
+          "unit": "cm (foot length 22-24 cm)",
+          "source_basis": "DMV_body_turnaround_5views_v005.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "VISUAL_QA_CLOSEUP + M2_VERTICAL_EXTENT",
+          "tolerance": "Heels/forefeet flush at Z=0.000 +/- 0.002 m",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "identity_marks_baseline_rule": {
+          "definition": "Silver anklet temporarily removed; right-hip black butterfly + 'chiếc Vy' red tattoo deferred to post-Step-3 stage per Gon decision 2026-12-08.",
+          "value": "none_in_step3_baseline",
+          "unit": "boolean_state",
+          "source_basis": "Gon explicit decision 2026-12-08 (recorded in references/INDEX.md)",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "VISUAL_QA",
+          "tolerance": "Exact",
+          "verification_status": "LOCKED_FOR_STEP3",
+          "invariance_class": "INVARIANT_IDENTITY"
+        }
+      }
+    },
+    "layer_08_biomechanical_dna": {
+      "description": "Joint rotation limits, scapular/clavicular coupling, and kinematic constraints preventing impossible poses.",
+      "attributes": {
+        "shoulder_clavicle_coupling": {
+          "definition": "Raising upperarm above 60 deg MUST engage clavicle elevation (~20-30% of arm elevation) to prevent shoulder collapse or deltoid pinching.",
+          "value": "coupled_clavicle_elevation",
+          "unit": "ratio (0.20-0.30)",
+          "source_basis": "Human shoulder biomechanics + Elegant Gray Bodysuit Stretch Portrait.png",
+          "reliability_tier": "T3_DYNAMIC_POSE_REF",
+          "measurement_method": "M6_POSE_DEFORMATION_CHECK",
+          "tolerance": "Zero armpit self-intersection at 80-160 deg",
+          "verification_status": "CXM",
+          "invariance_class": "DYNAMIC_DEPENDENT"
+        },
+        "joint_rom_limits_deg": {
+          "definition": "Anatomical range-of-motion guardrails (elbow flexion 0-145 deg, knee flexion 0-140 deg, hip flexion 0-125 deg, lumbar flexion 0-55 deg).",
+          "value": {
+            "elbow_flex_deg": [0, 145],
+            "knee_flex_deg": [0, 140],
+            "hip_flex_deg": [0, 125],
+            "lumbar_flex_deg": [-20, 55]
+          },
+          "unit": "deg",
+          "source_basis": "Standard human biomechanics",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "RIG_CONSTRAINT_AUDIT",
+          "tolerance": "Hard physiological bounds",
+          "verification_status": "LOCKED_STANDARD",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "bust_weight_isolation": {
+          "definition": "Anterior/medial breast vertices MUST have 0.0 weight from upperarm_l/r bones so raising arms does not stretch or flatten the bust.",
+          "value": 0.0,
+          "unit": "skinning_weight",
+          "source_basis": "DMV Body Lane v006 lessons + Stretch pose reference",
+          "reliability_tier": "T1_LOCKED_DESIGN_SPEC",
+          "measurement_method": "VERTEX_WEIGHT_AUDIT",
+          "tolerance": "<= 0.01 max upperarm weight on medial bust",
+          "verification_status": "LOCKED_ENGINEERING_RULE",
+          "invariance_class": "INVARIANT_IDENTITY"
+        }
+      }
+    },
+    "layer_09_dynamic_deformation_dna": {
+      "description": "Lawful soft-tissue and garment deformation across 4 canonical test poses derived from 02_pose_references/.",
+      "attributes": {
+        "pose_1_arms_raised_80_to_160": {
+          "definition": "Smooth armpit fold, preserved rounded bust volume, slight upward thoracic lift, zero skin poke-through.",
+          "source_basis": "Elegant Gray Bodysuit Stretch Portrait.png",
+          "reliability_tier": "T3_DYNAMIC_POSE_REF",
+          "unit": "zero_area_faces & visual_qa",
+          "measurement_method": "M6_POSE_DEFORMATION_CHECK",
+          "tolerance": "0 zero-area faces; 0 visible skin poke-through",
+          "verification_status": "CXM_PER_REVISION",
+          "invariance_class": "DYNAMIC_DEPENDENT"
+        },
+        "pose_2_elbow_bend_90": {
+          "definition": "Clean inner-elbow crease without volume collapse or pinch; forearm and wrist proportions preserved.",
+          "source_basis": "Elegant Gray Jumpsuit Studio Portrait.png",
+          "reliability_tier": "T3_DYNAMIC_POSE_REF",
+          "unit": "zero_area_faces & visual_qa",
+          "measurement_method": "M6_POSE_DEFORMATION_CHECK",
+          "tolerance": "0 zero-area faces; smooth crease",
+          "verification_status": "CXM_PER_REVISION",
+          "invariance_class": "DYNAMIC_DEPENDENT"
+        },
+        "pose_3_forward_bend_45_to_90": {
+          "definition": "Smooth lumbar flexion; bust shifts naturally with gravity (in physics/pose morphs); glutes remain full and rounded; hamstrings taut.",
+          "source_basis": "Elegant Gray Forward Bend.png",
+          "reliability_tier": "T3_DYNAMIC_POSE_REF",
+          "unit": "zero_area_faces & visual_qa",
+          "measurement_method": "M6_POSE_DEFORMATION_CHECK",
+          "tolerance": "0 zero-area faces; no waist/hip kinking",
+          "verification_status": "CXM_PER_REVISION",
+          "invariance_class": "DYNAMIC_DEPENDENT"
+        },
+        "pose_4_deep_squat": {
+          "definition": "Clean hip flexion and knee bend without knee V-collapse, hip wing bulge, or crotch flap distortion.",
+          "source_basis": "Elegant Gray Minimalist Studio Squat Portrait.png",
+          "reliability_tier": "T3_DYNAMIC_POSE_REF",
+          "unit": "zero_area_faces & visual_qa",
+          "measurement_method": "M6_POSE_DEFORMATION_CHECK",
+          "tolerance": "0 zero-area faces; 0 visible poke-through; no V-collapse",
+          "verification_status": "CXM_PER_REVISION",
+          "invariance_class": "DYNAMIC_DEPENDENT"
+        }
+      }
+    },
+    "layer_10_skin_dna": {
+      "description": "Photorealistic optical and micro-surface properties of DMV's skin for Cycles AgX rendering.",
+      "attributes": {
+        "skin_base_tone": {
+          "definition": "Warm fair East Asian complexion (luminous ivory-peach, never olive-green, gray, or sunburned orange).",
+          "value_linear_rgb": [0.64, 0.45, 0.36],
+          "unit": "Linear RGB (Cycles AgX)",
+          "source_basis": "DMV_face_origin_01_corset.jpg + DMV_body_turnaround_5views_v005.png",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "SHADER_INSPECTION + VISUAL_QA",
+          "tolerance": "Must match Head Lane skin tone seamlessly across Z=1.36-1.39 m neck band",
+          "verification_status": "CXM_PENDING_HEAD_INTEGRATION",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "subsurface_scattering": {
+          "definition": "Random Walk SSS with warm peach-pink blood scattering radius so fingers, knees, elbows, and shoulders glow softly like living skin.",
+          "value": {
+            "weight": 0.25,
+            "scale_m": 0.006,
+            "radius_rgb": [1.0, 0.35, 0.22]
+          },
+          "unit": "Cycles Principled BSDF units",
+          "source_basis": "Physically based East Asian skin optics",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "SHADER_INSPECTION + VISUAL_QA",
+          "tolerance": "Zero waxy/plastic translucency",
+          "verification_status": "CXM",
+          "invariance_class": "INVARIANT_IDENTITY"
+        },
+        "roughness_and_micro_pores": {
+          "definition": "Natural semi-matte skin sheen (roughness 0.38-0.44, specular IOR 0.35-0.40) with subtle high-frequency micro-pore bump (strength <= 0.03).",
+          "value": {
+            "roughness": 0.41,
+            "specular_ior_level": 0.38,
+            "micro_bump_strength": 0.025
+          },
+          "unit": "BSDF scalar",
+          "source_basis": "Studio photographic skin finish in v005 & head_3views_2d",
+          "reliability_tier": "T2_VISUAL_PRIMARY_REF",
+          "measurement_method": "SHADER_INSPECTION + VISUAL_QA_CLOSEUP",
+          "tolerance": "Zero plastic shine or overly rough sand texture",
+          "verification_status": "CXM",
+          "invariance_class": "DYNAMIC_DEPENDENT"
+        }
+      }
+    }
+  },
+  "cxm_register": [
+    "underbust_circumference (73-77 cm provisional build target; not physical tape or bra-cup sizing)",
+    "biacromial_shoulder_width (35-38.5 cm visual estimate)",
+    "inseam_crotch_height (74.5-79.0 cm reconciled estimate; AI sheet 80-83 cm unverified)",
+    "head_to_body_ratio (6.6 vs 7.3 contradiction; Head Lane Z > 1.39 m)",
+    "all_secondary_limb_circumferences (upper arm, forearm, wrist, thigh, knee, calf, ankle from AI unverified sheet)",
+    "exact_torso_cross_section_W_and_D (hair/sleeve occlusion in v005 2D photos)",
+    "exact_landmark_Z_elevations (inframammary fold, bust apex, gluteal apex, patella)",
+    "skin_tone_final_neck_match (requires Head Lane integration across Z=1.36-1.39 m)",
+    "garment_fit_and_pattern_grading (images/3D meshes do not replace physical sample fitting)"
+  ]
+}

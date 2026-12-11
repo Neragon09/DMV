@@ -1,0 +1,42 @@
+﻿{
+  "asset":"DMV_HEAD_v001",
+  "review_date":"2026-12-11",
+  "reviewer":"qa_head_resume",
+  "independent_read_only_review":true,
+  "recording_note":"Root condensed the independent reviewer findings without changing verdicts.",
+  "overall_status":"FAIL",
+  "summary":"Ứng viên đầu–cổ riêng đã được dựng và kiểm. Nhận diện DMV chưa đạt; ghép với Body đang pose vẫn FAIL. Một ảnh Cycles của tổ hợp tĩnh đã weld đọc được bề mặt cổ liền, chưa chứng minh tích hợp rig.",
+  "reviewed_head_sha256":"3983fae258d34fee62eeabbc211967595957093254c63a05f42d43d532aaede7",
+  "reviewed_body_snapshot_sha256":"36a6fabf2f0871e88c9e63a55e912ddfa78da520761f96a1dd5a0918ed69c089",
+  "evidence":{
+    "source_priority":"references/INDEX.md: #6 crop trước, #1 crop sau",
+    "images_opened":"Sáu góc Cycles, baseline, source comparison, Before/After/Diff, zoom mắt/mũi/môi/cằm-cổ và hai mắt profile 4×; bốn context Workbench, diagnostic tắt bóng, ảnh cổ Cycles cuối.",
+    "reports_read":["geometry.json","interface.json","provenance.json","render_manifest.json","fresh_reopen.json","export_reimport.json","protected_integrity.json","body_context_manifest.json","neck_context_cycles_manifest.json"],
+    "scratch_diagnostics":".runtime/dmv_head_v001/qa_diagnostics/"
+  },
+  "criteria":[
+    {"id":1,"criterion":"Đúng số đo mẫu","status":"CXM","finding":"Đầu–cổ riêng không chứng minh toàn thân đạt 165 cm và 92–58–94 cm. Không có phép đo toàn thân độc lập trong lượt này; M01–M13 chưa có mục tiêu xác thực."},
+    {"id":2,"criterion":"Nhận diện người mẫu","status":"FAIL","finding":"Má mềm hơn baseline nhưng môi trên, hàm–cằm, mí/hốc mắt và gốc sống mũi còn mang hình khối phôi; chưa đạt nhận diện từ ảnh #6 và #1."},
+    {"id":3,"criterion":"Đúng thiết kế","status":"PASS","finding":"Đúng phạm vi cấu trúc đầu–cổ riêng, giữ mắt/mi/khoang miệng/phụ thuộc rig; fresh reopen không có mesh toàn thân ẩn. Chỉ đạt cấu trúc bản thử, chưa phải rig sạch hay Head Master."},
+    {"id":4,"criterion":"Biểu hiện chất liệu","status":"CXM","finding":"Clay xám phù hợp để đọc khối. Shader mắt/iris còn thô; nêm sáng ở mắt profile cần phân biệt vật liệu với tiếp xúc hình học. Chưa nghiệm thu da hoặc vật liệu mắt."},
+    {"id":5,"criterion":"Tư thế và giải phẫu","status":"FAIL","finding":"Không thấy rách mặt hoặc lỗ lớn qua sáu góc. Body đang pose còn lệch biên khoảng 6.2875 mm; biến dạng mắt–mí–miệng chưa kiểm. Ảnh Cycles tổ hợp tĩnh đã weld chỉ hỗ trợ một frame trung tính, không giải quyết pose."},
+    {"id":6,"criterion":"Đúng phạm vi sửa","status":"PASS","finding":"Nguồn RAW và 25 tệp references không đổi; Body không đổi từ snapshot lúc tiếp tục. Thay đổi Body upstream giữa các lượt trước được ghi riêng, không quy cho Head builder."},
+    {"id":7,"criterion":"Khả năng so sánh","status":"PASS","finding":"Baseline/candidate Cycles chính diện cùng camera, ánh sáng và độ phân giải; có Before/After/Diff. Ảnh gốc khác camera/ánh sáng/biểu cảm nên đối chiếu nguồn định tính; chưa so cùng biểu cảm hé môi."},
+    {"id":8,"criterion":"Đủ rõ để đánh giá","status":"PASS","finding":"Đã mở sáu góc 1080×1440, baseline, đối chiếu và zoom 4×. Không dùng tóc hoặc texture nhận diện để che lỗi; hình khối chính đọc được."},
+    {"id":9,"criterion":"Truy nguyên được","status":"PASS","finding":"Có nguồn/hash, tham số, mapping, interface, manifest render, fresh reopen và import OBJ/GLB. Manifest cổ Cycles cuối chỉ có một frame thực. Dựng lại cần RAW/Body snapshot trong Scratch; OBJ tĩnh, GLB không giữ driver/custom control Blender; quyền Amala CXM."}
+  ],
+  "defect_ledger":[
+    {"id":"D01","status":"FAIL","region":"Môi trên/Cupid/philtrum, front và 3q","observation":"Viền còn thẳng, môi trên hai bên mảnh và cứng.","next_check":"Tinh chỉnh vermilion/chuyển môi, đối chiếu biểu cảm tương ứng trước khi khóa neutral."},
+    {"id":"D02","status":"FAIL","region":"Hàm dưới/cằm, front và 3q","observation":"Khối còn vuông nặng, thiếu cảm nhận tròn gọn/chuyển hàm mềm.","next_check":"Sửa primary form và kiểm toàn mặt; không che bằng tóc hoặc ánh sáng."},
+    {"id":"D03","status":"FAIL","region":"Mí trên/hốc mắt/brow ridge/gốc sống mũi","observation":"Còn nặng, đặc điểm phôi rõ; chưa khớp chuyển mềm/nếp mí hẹp của nguồn.","next_check":"Sửa đồng bộ nhãn cầu và kiểm tiếp xúc mí front/3q."},
+    {"id":"D04","status":"CXM","region":"Mắt hai profile/iris","observation":"Nêm sáng phẳng dưới mí trên và cạnh góc iris; chưa đủ căn cứ quy thành lỗ/lật mesh.","next_check":"Kiểm riêng mắt–mí và lớp EyeMoisture/Eye."},
+    {"id":"D05","status":"RESOLVED_FOR_SINGLE_STATIC_CYCLES_FRAME_ONLY","region":"Cổ–xương đòn–vai tĩnh","observation":"Mảng tối Workbench không còn trong ảnh Cycles tổ hợp đã weld theo source ID.","evidence":"DMV_HEAD_v001_neck_context_cycles_3q.png","limits":"Chỉ một góc REST tĩnh đã weld; không xác nhận hai bề mặt subdivide độc lập hoặc rig đang pose."},
+    {"id":"D06","status":"FAIL","region":"Biên cổ với Body đang pose","observation":"Evaluated sai khác khoảng 0.0062875 m.","next_check":"Thống nhất rest/pose/bind/corrective Head–Body và kiểm tổ hợp thực sau biến dạng."}
+  ],
+  "gates":{
+    "NT01":"FAIL_IDENTITY_NOT_ACCEPTED","NT02":"NOT_TESTED","NT03":"NOT_TESTED","NT04":"NOT_TESTED_AS_FULL_COMBINED_GATE",
+    "fresh_file_reopen":"PASS_FILE_DATA_ONLY","OBJ_import":"PASS_IMPORT_DATA_ONLY","GLB_import":"PASS_IMPORT_DATA_ONLY",
+    "neutral_static_weld_visual":"PASS_LIMITED_TO_ONE_CYCLES_FRAME","current_posed_body_integration":"FAIL","master_approval":"NOT_GRANTED"
+  },
+  "remaining_limits":["Không có profile 90° hiệu chuẩn; sọ sau/tai/vùng tóc che CXM.","Camera/lật gương/kích thước đầu tuyệt đối chưa xác thực.","95 shape keys chủ yếu là corrective kế thừa, không phải 95 biểu cảm mặt đã kiểm.","Rig phụ thuộc chưa làm sạch hoặc kiểm facial deformation; chưa có tóc.","Chưa đủ điều kiện làm Head Master."]
+}

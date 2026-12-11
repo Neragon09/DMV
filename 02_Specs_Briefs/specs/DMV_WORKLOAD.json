@@ -1,0 +1,190 @@
+{
+  "version": 6,
+  "objective": "Dựng DMV 3D chuẩn chỉnh sửa và tái sử dụng được: giữ identity theo INDEX (#6 ưu tiên 1; #1 ưu tiên 2), số đo v002 (165 cm, 92–58–94 cm), dáng đứng thẳng, bộ đồ xám và 5 góc render đạt chất lượng tham chiếu. Thực thi nghiêm ngặt theo từng bước tuần tự (B1 -> B7), xong cổng nghiệm thu của bước hiện tại mới chuyển bước tiếp theo.",
+  "policy": {
+    "workflow_mode": "strict_sequential_stage_gate",
+    "strict_one_step_at_a_time": true,
+    "one_variable_group_per_iteration": true,
+    "lock_qa_thresholds_no_goalpost_moving": true,
+    "mandatory_closeup_4x_6x_before_pass": true,
+    "mandatory_before_after_diff_strip": true,
+    "two_tier_render_mode": "eevee_raytracing_fast_lookdev_then_cycles_final",
+    "gon_review_gates": [
+      "NT-B1_standing_anatomy",
+      "NT-B2_joint_deformation",
+      "NT-B3_pose_retarget_fidelity",
+      "NT-B4_garment_unitard_and_G01_G12",
+      "NT-04_master_head_body_integration"
+    ],
+    "auto_fix_technical_defects": true,
+    "execution_agents": 1,
+    "reviewer_agents": 1,
+    "parallel_heavy_blender_jobs": 1,
+    "preview_views": [
+      "front"
+    ],
+    "additional_views_only_after_visual_gain": true,
+    "final_views": [
+      "front",
+      "front_three_quarter",
+      "right",
+      "back",
+      "rear_three_quarter"
+    ],
+    "final_resolution": [
+      1080,
+      1440
+    ],
+    "final_samples": 64,
+    "same_method_trials_before_replan": 2,
+    "repeat_full_QA_only_when_dependencies_changed": true,
+    "full_QA_before_final_delivery": true,
+    "never_reuse_changed_geometry": true,
+    "never_promote_without_Gon": true,
+    "resource_policy": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_RESOURCE_POLICY.json"
+  },
+  "blender": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
+  "scratch": ".runtime/dmv_workload",
+  "canonical_scene": ".runtime/facefit/native_assembly_v791/study.blend",
+  "canonical_sha256": "250CDE080EDEAE5FB645534C3E09E5A5C5E4CBD25930672971E9532762C97BBB",
+  "profile": "P1_DMV_Model/DMV_profile_v002.json",
+  "profile_sha256": "2ED5F73921622D3D8AD6F475B623B9F9D5F9D64CBE87885D7E64E7526D721B3E",
+  "origin": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+  "origin_sha256": "24F28BD367879C36A731489F1A44284EF9CB01C6EF7710CC65213440427F8C9F",
+  "component_names": [
+    "Body",
+    "DMV_CSG_Head_v289",
+    "Eyes_v288",
+    "DMV_Cornea_Left_v288",
+    "DMV_Cornea_Right_v288",
+    "DMV_Origin_Aligned_Lashes_v658",
+    "DMV_Gray_Unitard"
+  ],
+  "current_task": {
+    "id": "DMV-BODY-SEQ-B2",
+    "stage": "B2_STANDING_ANATOMY_NT_B1",
+    "next_priority_stage": "B3_JOINT_DEFORMATION_SMPLX",
+    "status": "IN_PROGRESS",
+    "manual_prompt_handoff_required": true
+  },
+  "body_lane_workflow": {
+    "spec_qa_file": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_QA_SPEC_v001.json",
+    "smplx_runtime_dir": ".runtime/smplx",
+    "rule": "Chỉ làm từng bước, hoàn tất và chốt cổng nghiệm thu hiện tại mới được chuyển sang bước kế tiếp. Không gộp nhiều biến số trong một vòng sửa.",
+    "stages": [
+      {
+        "id": "B1",
+        "name": "Spec & Tham chiếu (QA Lock)",
+        "goal": "Chốt số đo 165 / 92-58-94 cm, khóa cứng ngưỡng QA không dời giữa chừng, và chốt ảnh tham chiếu đạt chuẩn từ Gon.",
+        "gate": "B1-LOCK",
+        "status": "passed_provisional"
+      },
+      {
+        "id": "B2",
+        "name": "Dáng chuẩn (Standing Anatomy)",
+        "goal": "Chốt tỷ lệ, đường nét giải phẫu, cổ tay ~13.2 cm, bàn tay, bàn chân và móng ở dáng đứng.",
+        "gate": "NT-B1",
+        "status": "in_progress"
+      },
+      {
+        "id": "B3",
+        "name": "Biến dạng khớp (Joint Deformation + SMPL-X Reference)",
+        "goal": "Xử lý dứt điểm trọng số xương & pose correctives (hông, gối, nách, ngực) tham chiếu giải phẫu SMPL-X; kiểm bằng EEVEE/Workbench nhanh + zoom cận 4x-6x + Before/After/Diff.",
+        "gate": "NT-B2",
+        "status": "next_priority"
+      },
+      {
+        "id": "B4",
+        "name": "Rig & Giới hạn khớp",
+        "goal": "Hoàn thiện IK/FK control rig và giới hạn góc xoay giải phẫu cho khớp khuỷu, gối, cổ tay, cổ chân, cột sống.",
+        "gate": "NT-B2",
+        "status": "pending"
+      },
+      {
+        "id": "B5",
+        "name": "Kho Pose & Chuyển đổi 2D->3D",
+        "goal": "Chuyển bộ RuiC-PoseAtlas (đa góc nhìn / SMPL-X) sang JSON 3D chuẩn, kiểm độ khớp bằng chồng hình lên ảnh gốc.",
+        "gate": "NT-B3",
+        "status": "pending"
+      },
+      {
+        "id": "B6",
+        "name": "Lớp áo (Unitard -> G01-G12)",
+        "goal": "Dựng và tinh chỉnh Unitard & trang phục G01-G12 sau khi biến dạng Body đã chốt xong ở NT-B2.",
+        "gate": "NT-B4",
+        "status": "pending"
+      },
+      {
+        "id": "B7",
+        "name": "Ghép Đầu-Thân (Master Integration)",
+        "goal": "Nối liền topology cổ với lane Đầu, gỡ bỏ hộp cắt Boolean, kiểm định chung 48 pose.",
+        "gate": "NT-04",
+        "status": "pending"
+      }
+    ]
+  },
+  "remaining": [
+    "Face identity / albedo / jaw geometry",
+    "Hair crown / flow / fuzz",
+    "Foot anatomy and nails",
+    "Gray cloth phom / material",
+    "Integrated clearance and five-view final QA"
+  ],
+  "rejected": [
+    "face831_extra_brow_tail",
+    "hair838_rope_locks",
+    "cloth842_skin_penetration"
+  ],
+  "selected_modules": {
+    "face_material": ".runtime/facefit/face_repair_v833/origin1_priority/study.blend",
+    "complete_actor_baseline": ".runtime/facefit/native_assembly_v791/study.blend",
+    "folded_gray": ".runtime/facefit/native_gray_source_v790/DMV_GRAY_UNITARD_spec.json"
+  },
+  "accepted_lowerface_operation": {
+    "script": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/repair_fit_photo_patched.py",
+    "script_sha256": "9a83a782f2ff8ba1cabf014cfaf76fd3d336f65b6f70c15c3ccc74d66458076f",
+    "delta": ".runtime/dmv_gemini_head/FACE009_PHOTO_PATCH_001/face009_fit_v002_delta.npy",
+    "delta_sha256": "b903b35a39aab6fcf7d66997a459f6ef969d5254c36d9ff751312dcfcbf812d9",
+    "native_body_world_sha256": "8db654be03ba3e0cb32a5780338746150d936669971cbe62584836128e8636be",
+    "domain": "lowerface only",
+    "source_sha256": "52821716935e88d443e362ab12e9779749919d6a1a5b93ac764b927a654db19d",
+    "review": "P1_DMV_Model/06_Archive/DMV_Reviews_And_Archive/briefs_and_tools_legacy/OCI_REVIEW/FACE009_fit_v002_review.json"
+  },
+  "collaboration_contract": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_COLLABORATION.json",
+  "lane_configs": {
+    "gemini_head": "P1_DMV_Model/02_Specs_Briefs/specs/head/WORKLOAD.json",
+    "gemini_body": "P1_DMV_Model/06_Archive/DMV_Reviews_And_Archive/briefs_and_tools_legacy/GEMINI_BODY/WORKLOAD.json",
+    "oci_review": "P1_DMV_Model/06_Archive/DMV_Reviews_And_Archive/briefs_and_tools_legacy/OCI_REVIEW/WORKLOAD.json"
+  },
+  "targets": {
+    "A": {
+      "status": "GON_ORIGINAL_FINAL_TARGET",
+      "description": "Đích A chuẩn nghiệm thu cuối: DMV 3D chỉnh sửa được, identity theo INDEX (#6 ưu tiên 1; #1 ưu tiên 2), 165 cm / 92–58–94 cm, dáng đứng thẳng, đồ xám, 5 góc đạt tham chiếu, có QA và OBJ/GLB mở lại được."
+    },
+    "A_prime": {
+      "status": "GON_AUTHORIZED_PROVISIONAL_BUILD_TARGET",
+      "definition": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_TARGET_DEFINITION_v001.json",
+      "board": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_TARGET_REVIEW_v001.html",
+      "priority": "A takes precedence; final visual approval pending Gon"
+    }
+  },
+  "updated_date_local": "2026-12-08",
+  "reference_policy": {
+    "authority": "P1_DMV_Model/01_References/INDEX.md",
+    "primary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front_crop.png",
+    "primary_full_image": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_06_night_front.jpg",
+    "secondary": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset.jpg",
+    "secondary_crop": "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_01_corset_crop.png",
+    "supporting_originals": [
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_02_night_front_soft.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_03_night_hair_cover.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_04_night_3q_right.jpg",
+      "P1_DMV_Model/01_References/01_original_references/DMV_face_origin_05_night_hand_hair.jpg"
+    ],
+    "head_hair_design_comparison": "P1_DMV_Model/01_References/03_reference_sheets/DMV_head_3views_camera.png",
+    "standing_visual_target": "P1_DMV_Model/01_References/01_original_references/DMV_body_turnaround_5views_v005.png",
+    "unitard_design": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+    "limits": "INDEX controls source roles and priority. Design sheets and pose images are visual references, not measured anatomy or calibrated cameras. Historical receipts retain original inputs; this update does not approve a candidate or Master."
+  },
+  "head_dna": "P1_DMV_Model/02_Specs_Briefs/specs/head/DMV_HEAD_DNA_v002.md"
+}

@@ -1,0 +1,145 @@
+{
+  "dna_id": "DMV_BODY_DNA",
+  "version": "v001",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.36 m); Head Lane (Z > 1.39 m) excluded; Neck Band 1.36-1.39 m frozen",
+  "status": "DRAFT_FOR_GON_APPROVAL",
+  "authoritative_sources": [
+    "P1_DMV_Model/DMV_profile_v002.json",
+    "P1_DMV_Model/01_References/01_original_references/DMV_body_turnaround_5views_v005.png",
+    "P1_DMV_Model/01_References/03_reference_sheets/DMV_body_5views_aligned_check.png",
+    "P1_DMV_Model/01_References/03_reference_sheets/DMV_anatomical_anthropometric_sheet_v005_AI_unverified.png",
+    "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+    "P1_DMV_Model/01_References/02_pose_references/ (4 gray bodysuit dynamic poses)"
+  ],
+  "pillar_1_anthropometrics": {
+    "locked_core_L": {
+      "height_cm": 165.0,
+      "weight_kg_metadata": 49.0,
+      "bust_cm": 92.0,
+      "waist_cm": 58.0,
+      "hip_cm": 94.0,
+      "WHR": 0.617,
+      "WBR": 0.630
+    },
+    "provisional_CXM": {
+      "underbust_cm_range": [73.0, 77.0],
+      "underbust_build_target_cm": 74.5
+    },
+    "secondary_reference_targets_E_CXM": {
+      "shoulder_width_cm": [35.0, 38.0],
+      "neck_circumference_cm": [29.0, 32.0],
+      "upper_arm_cm": [23.0, 26.0],
+      "forearm_cm": [19.0, 22.0],
+      "wrist_cm": [13.0, 15.0],
+      "hand_length_cm": [15.0, 17.0],
+      "upper_thigh_cm": [51.0, 57.0],
+      "mid_thigh_cm": [44.0, 49.0],
+      "knee_cm": [30.0, 34.0],
+      "calf_cm": [30.0, 34.0],
+      "ankle_cm": [19.0, 22.0],
+      "inseam_cm": [75.0, 80.0],
+      "foot_length_cm": [22.0, 24.0]
+    }
+  },
+  "pillar_2_v005_silhouette_profile_cm": {
+    "note": "Extracted directly from DMV_body_turnaround_5views_v005.png normalized to 165.0 cm height. Used for 3D-vs-2D silhouette overlay & shape fitting.",
+    "front_torso_width_cm_by_z": {
+      "132": 35.18,
+      "128": 38.32,
+      "124": 39.57,
+      "120": 40.20,
+      "112": 31.62,
+      "108": 20.94,
+      "104": 21.57,
+      "100": 25.34,
+      "96": 29.11,
+      "92": 31.62,
+      "88": 33.50,
+      "84": 34.55,
+      "80": 34.55,
+      "76": 33.71
+    },
+    "right_profile_depth_cm_by_z": {
+      "136": 18.08,
+      "132": 20.18,
+      "128": 23.96,
+      "124": 27.54,
+      "120": 29.43,
+      "116": 28.38,
+      "112": 24.38,
+      "108": 22.28,
+      "104": 15.97,
+      "100": 17.87,
+      "96": 20.60,
+      "92": 22.07,
+      "88": 22.07,
+      "84": 21.44,
+      "80": 19.97,
+      "76": 18.50,
+      "68": 16.82,
+      "60": 14.29,
+      "52": 11.56,
+      "44": 10.93,
+      "36": 11.77,
+      "28": 10.30,
+      "16": 7.78
+    }
+  },
+  "pillar_3_signature_anatomical_form": {
+    "bust": {
+      "placement": "High-set apex at Z=120-124 cm (NOT low/droopy)",
+      "shape": "Full, lifted, rounded upper-pole teardrop; cohesive central volume (NOT splayed outward)",
+      "profile_depth_cm": "28.4-29.4 cm at apex; sharp clean taper to 24.4 cm at underbust Z=112 cm",
+      "garment_surface_rule": "Smooth rounded contour under matte unitard; NO pointed nipple protrusion"
+    },
+    "shoulders_and_arms": {
+      "shoulders": "Delicate, gently sloped, narrow (35-38 cm); soft clavicle definition",
+      "arms": "Slender, feminine, smooth transition from deltoid to slim forearm and wrist (13-15 cm); zero boxy upper-arm bulge",
+      "hands": "Graceful slender palm and fingers; relaxed neutral rest pose with thumbs tucked naturally along palm"
+    },
+    "waist_and_torso": {
+      "waist": "High-set narrow waist at Z=104-108 cm (width ~21.0 cm, depth ~16.0 cm, circumference 58.0 cm)",
+      "back_curve": "Natural feminine lumbar lordosis flowing smoothly from mid-back into lifted glutes; zero lower-back bloat"
+    },
+    "hips_and_glutes": {
+      "dual_peak_silhouette": "High-lifted, round, projecting gluteal shelf peaking at Z=88-92 cm (depth 22.1 cm) paired with smooth, violin-free, rounded outer hips peaking at Z=80-88 cm (width 33.5-34.6 cm)",
+      "circumference_cm": 94.0
+    },
+    "legs_and_feet": {
+      "thighs": "Curvy, plush upper thighs tapering cleanly with a narrow, graceful high inner-thigh gap",
+      "knees_and_calves": "Straight, slender toned knees (Z=48-52 cm, depth ~11.2 cm), sleek calves (depth ~11.8 cm), very delicate ankles (Z=16 cm, depth ~7.8 cm)",
+      "feet": "Slender bare feet (22-24 cm) with natural straight toes and subtle nails, heels flat on Z=0.000"
+    }
+  },
+  "pillar_4_dynamic_pose_behavior": {
+    "arms_overhead_stretch": "Bust lifts slightly and stays full/cohesive; armpit/deltoid crease stays smooth without chest flattening or skin poke-through",
+    "forward_bend": "Natural gravity projection of bust; smooth lumbar/hamstring stretch; full rounded gluteal silhouette",
+    "hip_tilt_hand_on_hip": "Clean asymmetric waist cinch and smooth lateral hip expansion without ribcage/pelvis pinching",
+    "deep_squat": "Clean hip flexion and knee bend without knee V-collapse, hip wing bulge, or crotch flap distortion"
+  },
+  "pillar_5_surface_and_garment_dna": {
+    "skin": "Warm fair East Asian tone, subtle Random Walk SSS (warm peach-pink undertone), realistic micro-pore roughness, zero tattoos and zero anklet in Step 3 baseline",
+    "calibration_garment": {
+      "name": "Lightweight Matte 4-Way Stretch Gray Unitard",
+      "reference": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+      "spec": "Opaque non-sheer thin matte knit, neutral medium gray, snug round crew neck covering shoulders, short upper-arm sleeves, ankle-length hems, very low gloss, subtle tension folds only at joints"
+    }
+  },
+  "pillar_6_3d_quad_engineering_contract": {
+    "topology": "100% Quad (0 tris, 0 ngons, 0 non-manifold, 0 poles >= 6, >= 97% valence-4 vertices)",
+    "rig": "53-bone game_engine rig with clean symmetrical weights and CorrectiveSmooth",
+    "neck_seam_lock": {
+      "interface_version": "quad_v1",
+      "frozen_z_band_m": [1.36, 1.39],
+      "max_delta_m": 3e-6
+    },
+    "mandatory_qa_gates": [
+      "Identity: 1:1 silhouette overlay against v005 FRONT & RIGHT",
+      "Anatomy: symmetry, delicate hands/feet, smooth joint transitions",
+      "Proportion: exact 165 / 92 / 73-77 / 58 / 94 + shoulder 35-38 + inseam 75-80",
+      "Topology: 100% quad audit on .blend & .obj",
+      "Deformation: visual 4-pose render sheet + 0 zero-area faces + 0 visible poke-through"
+    ]
+  }
+}

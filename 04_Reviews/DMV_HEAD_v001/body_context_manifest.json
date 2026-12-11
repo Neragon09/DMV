@@ -1,0 +1,153 @@
+{
+  "engine": "BLENDER_WORKBENCH",
+  "purpose": "Static diagnostic of Head/Body scale and neutral neck interface; not full Body acceptance",
+  "body_snapshot": ".runtime\\dmv_head_v001\\body_context_36a6fabf2f08.blend",
+  "body_sha256": "36a6fabf2f0871e88c9e63a55e912ddfa78da520761f96a1dd5a0918ed69c089",
+  "head_blend_sha256": "3983fae258d34fee62eeabbc211967595957093254c63a05f42d43d532aaede7",
+  "pose": "Body armatures REST; all non-Basis keys and drivers muted in temporary scene; Body original untouched",
+  "resolution": [
+    720,
+    960
+  ],
+  "head_removed_from_body_context_by_source_material_ids": [
+    2,
+    4
+  ],
+  "views": [
+    {
+      "label": "body_context_front",
+      "file": "D:\\Gitlab\\po-doc\\trjumph_project\\05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_body_context_front.png",
+      "camera_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          -1.0,
+          -3.0
+        ],
+        [
+          0.0,
+          1.0,
+          -1.6292068494294654e-07,
+          0.8500000238418579
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale_m": 1.8
+    },
+    {
+      "label": "neck_context_3q",
+      "file": "D:\\Gitlab\\po-doc\\trjumph_project\\05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_neck_context_3q.png",
+      "camera_world": [
+        [
+          0.8320502638816833,
+          4.1028513919627585e-08,
+          0.5547002553939819,
+          0.800000011920929
+        ],
+        [
+          0.5547002553939819,
+          -2.5182208318597077e-08,
+          -0.8320502638816833,
+          -1.2000000476837158
+        ],
+        [
+          -2.016920674918765e-08,
+          1.0,
+          -4.371138828673793e-08,
+          1.3899999856948853
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale_m": 0.56
+    }
+  ],
+  "limitations": [
+    "Body current posed integration is FAIL; this preview uses standardized REST only",
+    "No welding or posed corrective compatibility qualification",
+    "No whole-body profile/garment acceptance claim"
+  ],
+  "unwelded_visual_join": "NOT_QUALIFIED_BY_WORKBENCH; dark collar patch was a Workbench shadow artifact, not proof of a geometry seam",
+  "welded_diagnostic": {
+    "purpose": "Static source-ID assembly with one shared Subsurf; does not alter Head/Body files or qualify rig integration",
+    "preweld_both_REST_zero_CBS_seam_max_m": 1.194999734487045e-07,
+    "subsurf_levels": 1,
+    "subsurf_render_levels": 1,
+    "shared_neck_vertices_welded": 60,
+    "full_body_base_vertices": 25182,
+    "full_body_polygons": 25156,
+    "source_mapping": "Head source_vertex_id replaces matching Body source vertex coordinates; shared IDs occur once in a single mesh",
+    "subdivision": "One common Catmull-Clark level1 after assembly",
+    "rig": "Not included in static welded diagnostic",
+    "neck_band_test": "Direct Body REST coordinates for source-Z <=1.445, smoothstep to unchanged Head by source-Z1.480; static test only, Head asset not yet changed",
+    "views": [
+      {
+        "label": "neck_context_welded_3q",
+        "file": "D:\\Gitlab\\po-doc\\trjumph_project\\05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_neck_context_welded_3q.png",
+        "camera_world": [
+          [
+            0.8320502638816833,
+            4.1028513919627585e-08,
+            0.5547002553939819,
+            0.800000011920929
+          ],
+          [
+            0.5547002553939819,
+            -2.5182208318597077e-08,
+            -0.8320502638816833,
+            -1.2000000476837158
+          ],
+          [
+            -2.016920674918765e-08,
+            1.0,
+            -4.371138828673793e-08,
+            1.3899999856948853
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "ortho_scale_m": 0.56
+      }
+    ]
+  },
+  "visible_context_objects": [
+    {
+      "name": "WELDED_NEUTRAL_PREVIEW_ONLY",
+      "type": "MESH"
+    },
+    {
+      "name": "Genesis 9 Eyes Mesh",
+      "type": "MESH"
+    },
+    {
+      "name": "Genesis 9 Mouth Mesh",
+      "type": "MESH"
+    },
+    {
+      "name": "Genesis 9 Eyelashes Mesh",
+      "type": "MESH"
+    }
+  ],
+  "diagnostic_status": "NON_AUTHORITATIVE_WORKBENCH_DIAGNOSTICS",
+  "authoritative_static_context": "DMV_HEAD_v001_neck_context_cycles_3q.png",
+  "diagnostic_warning": "Welded Workbench images include a discarded temporary neck-band test; permanent Head was rolled back. Use the Cycles context and its manifest for the final Head."
+}

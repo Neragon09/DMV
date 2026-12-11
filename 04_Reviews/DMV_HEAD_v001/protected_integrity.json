@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-11T07:05:16.951096+00:00",
+  "protected_files_checked": 27,
+  "source_and_references_unchanged": true,
+  "changes": [],
+  "missing": [],
+  "body_mutable_upstream_changes": [
+    {
+      "path": "04_Working\\EXP-001\\DMV_BODY_QUAD_v013.blend",
+      "before": "17fa44f21e08d1efc403089938e5b1231293b25f77ac71ba97bca4effacaea1e",
+      "after": "36a6fabf2f0871e88c9e63a55e912ddfa78da520761f96a1dd5a0918ed69c089"
+    }
+  ],
+  "body_note": "Head builder is prohibited from writing Body. Record any concurrent upstream change separately; integration pinned to interface.json Body hash.",
+  "body_resume_snapshot_hash": "36a6fabf2f0871e88c9e63a55e912ddfa78da520761f96a1dd5a0918ed69c089",
+  "body_unchanged_since_resume_snapshot": true
+}

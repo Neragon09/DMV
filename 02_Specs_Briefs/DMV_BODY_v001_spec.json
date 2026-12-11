@@ -1,0 +1,40 @@
+{
+  "spec_id": "DMV_BODY_v001",
+  "project_id": "P1_DMV_Model",
+  "lineage_note": "Renumbered cleanly from Genesis 9 candidate v013 under 4-file naming convention",
+  "status": "CANDIDATE_UNDER_REVIEW_NOT_MASTER_APPROVED",
+  "execution": "LOCAL_DETERMINISTIC_BLENDER_5_3",
+  "source": {
+    "path": "P1_DMV_Model/03_Working/_RAW_G9_Amala.blend",
+    "immutable": true,
+    "family": "Amala for Genesis 9"
+  },
+  "authority": {
+    "profile": "P1_DMV_Model/DMV_profile_v002.json",
+    "body_dna": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v005.md",
+    "references": "P1_DMV_Model/01_References/INDEX.md",
+    "four_file_architecture": "P1_DMV_Model/README.md#dmv-four-file-architecture"
+  },
+  "targets": {
+    "height_cm": {"target": 165.0, "tolerance_cm": 0.2},
+    "bust_no_arm_cm": {"target": 92.0, "tolerance_cm": 0.2},
+    "waist_cm": {"target": 58.0, "tolerance_cm": 0.2},
+    "hip_cm": {"target": 94.0, "tolerance_cm": 0.2},
+    "hip_wd_ratio": {"min": 1.50, "max": 1.60, "ideal": [1.52, 1.55]},
+    "true_crotch_inseam_cm": {"target": 79.0, "tolerance_cm": 0.3},
+    "outer_deltoid_shoulder_cm": {"min": 35.0, "max": 38.5},
+    "crural_index": {"max_exclusive": 1.0}
+  },
+  "tools": {
+    "build": "P1_DMV_Model/02_Specs_Briefs/tools/DMV_BODY_v001_build.py",
+    "verify": "P1_DMV_Model/02_Specs_Briefs/tools/DMV_BODY_v001_verify.py",
+    "render_5views": "P1_DMV_Model/02_Specs_Briefs/tools/DMV_BODY_v001_render_5views.py",
+    "stitch": "P1_DMV_Model/02_Specs_Briefs/tools/DMV_BODY_v001_stitch.py",
+    "flexion_test": "P1_DMV_Model/02_Specs_Briefs/tools/DMV_BODY_v001_flexion_test.py"
+  },
+  "cxm": [
+    "CXM-01: 4-pose JCM flexion test pending Gon go-ahead",
+    "CXM-02: Detailed female anatomical GeoGraft pending free/licensed asset",
+    "CXM-03: Neck interface seam handoff to DMV_HEAD / DMV_FULL assembly"
+  ]
+}

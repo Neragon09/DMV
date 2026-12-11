@@ -1,0 +1,39 @@
+{
+  "spec_id": "DMV_BODY_DNA",
+  "version": "v004",
+  "spec_type": "Anatomical Correction, Target Geometry & Identity Lock Specification",
+  "supersedes": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v003.json",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.360 m). Head Lane (Z > 1.390 m) excluded; Frozen Neck Band Z=[1.360, 1.390] m locked <= 3 um.",
+  "status": "ACTIVE_SPEC_PENDING_GON_REVIEW",
+  "architectural_separation": {
+    "body_dna_v004": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v004.json & .md",
+    "regional_anatomy_atlas": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_REGIONAL_ANATOMY_ATLAS_v004.json & .md",
+    "target_geometry_atlas": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_TARGET_GEOMETRY_ATLAS_v004.json",
+    "geometry_deviation_map": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_GEOMETRY_DEVIATION_MAP_v004.json",
+    "identity_lock_registry": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_IDENTITY_LOCK_REGISTRY_v004.json",
+    "local_geometry_contract": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_LOCAL_GEOMETRY_CONTRACT_v004.json",
+    "wp01_wp02_diagnosis": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_WP01_WP02_DIAGNOSIS_AND_CORRECTION_v004.json & .md",
+    "regression_report": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_REGRESSION_REPORT_v004.md",
+    "open_issues_register": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_OPEN_ISSUES_v004.json",
+    "technical_standard": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_TECH_STANDARD_v002.json",
+    "acceptance_standard": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_ACCEPTANCE_v002.json"
+  },
+  "executed_qa_evidence": {
+    "static_10_layer_qa": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v003/qa_audit_v003_report.json (14 PASS, 0 FAIL, 7 NOT_TESTED, 6 CXM)",
+    "dynamic_6_sweep_qa": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v003/v004_qa/dynamic_validation_v004_report.json (Rest Vol 46.74 L ~ 49.1 kg; flags 5.79% vol drift at 70 deg bend & >6x axillary stretch at 120 deg overhead)",
+    "silhouette_overlay": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v003/v004_qa/silhouette_overlay_v003_vs_v005.png (RIGHT IoU=0.771, FRONT IoU=0.554)"
+  },
+  "locked_core_summary": {
+    "height_cm": {"target": 165.0, "observed_v003": 165.0, "tolerance": "+/- 0.20 cm", "tier": "PROPORTION_LOCK"},
+    "weight_kg_metadata": {"target": 49.0, "observed_v003_vol_proxy_kg": 49.08, "note": "46.74 L * 1.05 kg/L proxy only; physical weight NOT_TESTED", "tier": "PROPORTION_LOCK"},
+    "bust_cm": {"target": 92.0, "observed_v003": 92.03, "tolerance": "+/- 0.50 cm", "tier": "PROPORTION_LOCK"},
+    "waist_cm": {"target": 58.0, "observed_v003": 57.97, "tolerance": "+/- 0.50 cm", "tier": "PROPORTION_LOCK"},
+    "hip_cm": {"target": 94.0, "observed_v003": 94.0, "tolerance": "+/- 0.50 cm", "tier": "PROPORTION_LOCK"},
+    "whr_ratio": {"target": 0.617, "observed_v003": 0.617, "tolerance": "+/- 0.010", "tier": "PROPORTION_LOCK"},
+    "wbr_ratio": {"target": 0.630, "observed_v003": 0.630, "tolerance": "+/- 0.010", "tier": "PROPORTION_LOCK"},
+    "crural_index": {"target_cxm_range": [0.85, 0.94], "observed_v002": 1.234, "observed_v003": 0.926, "tier": "ANATOMY_LOCK (femur > tibia strictly) / CXM_EXACT_VALUE"},
+    "neck_band_delta_m": {"target": "<= 0.000003", "observed_v003": 0.0, "tier": "ANATOMY_LOCK"},
+    "calibration_unitard": {"target": "short_sleeve_matte_gray_unitard", "status": "LOCKED_BY_GON_2026_12_09", "tier": "IDENTITY_LOCK"}
+  }
+}

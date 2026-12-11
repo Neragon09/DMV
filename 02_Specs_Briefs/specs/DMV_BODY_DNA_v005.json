@@ -1,0 +1,81 @@
+{
+  "spec_id": "DMV_BODY_DNA",
+  "version": "v005",
+  "spec_type": "Identity Master & Rest Mesh Validation Specification (Step 3 Exit Gate Candidate)",
+  "supersedes": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v004.json",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.360 m). Head Lane (Z > 1.390 m) excluded; Frozen Neck Band Z=[1.360, 1.390] m locked <= 3 um.",
+  "status": "PROPOSED_FOR_INDEPENDENT_REVIEW_NOT_APPROVED_GROUND_TRUTH",
+  "candidate_rest_mesh": {
+    "version_id": "DMV_BODY_QUAD_BASELINE_v005",
+    "blend_path": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v005/3d/DMV_BODY_QUAD_BASELINE_v005.blend",
+    "obj_path": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_BASELINE_v005/3d/DMV_BODY_QUAD_BASELINE_v005.obj",
+    "dynamic_companion_blend": "P1_DMV_Model/06_Archive/reviews_legacy/DMV_BODY_QUAD_DYNAMIC_v005/3d/DMV_BODY_QUAD_DYNAMIC_v005.blend"
+  },
+  "locked_core_parameters": {
+    "height_cm": {"target": 165.0, "observed_v005": 165.00, "tolerance_cm": 0.20, "status": "PASS", "tier": "PROPORTION_LOCK"},
+    "weight_kg_metadata": {"target": 49.0, "observed_v005": null, "volume_proxy_note": "Full mesh 46.75 L (~49.08 kg at 1.05 kg/L); Body Lane Z<1.36m = 42.61 L", "status": "NOT_TESTED", "tier": "PROPORTION_LOCK"},
+    "bust_cm": {"target": 92.0, "observed_v005": 92.12, "tolerance_cm": 0.50, "status": "PASS", "tier": "PROPORTION_LOCK"},
+    "waist_cm": {"target": 58.0, "observed_v005": 57.97, "tolerance_cm": 0.50, "status": "PASS", "tier": "PROPORTION_LOCK"},
+    "hip_cm": {"target": 94.0, "observed_v005": 94.00, "tolerance_cm": 0.50, "status": "PASS", "tier": "PROPORTION_LOCK"},
+    "whr_ratio": {"target": 0.617, "observed_v005": 0.617, "tolerance": 0.010, "status": "PASS", "tier": "PROPORTION_LOCK"},
+    "wbr_ratio": {"target": 0.630, "observed_v005": 0.629, "tolerance": 0.010, "status": "PASS", "tier": "PROPORTION_LOCK"},
+    "inseam_cm": {"target": 79.0, "observed_v012": 79.00, "tolerance_cm": 0.30, "status": "LOCKED_BY_GON_20261210", "tier": "PROPORTION_LOCK", "definition": "Floor (Z=0) to anatomical crotch intersection; locked at 79.0 cm by Gon on 2026-12-10"}
+  },
+  "unitard_design_policy": {
+    "decision_date": "2026-12-10",
+    "approved_by": "Gon",
+    "policy": "ACCEPT_THIN_FORM_FITTING_UNITARD_AS_V012",
+    "note": "Chấp nhận bộ Unitard mỏng bó sát tự nhiên như trên v012; không cần sửa thiết kế Unitard hay thêm cầu căng phẳng qua khe ngực."
+  },
+  "core_body_realism_goal": {
+    "decision_date": "2026-12-10",
+    "approved_by": "Gon",
+    "principle": "NUDE_CORE_FIRST_SURFACE_AND_DEEP_ANATOMY",
+    "summary": "Làm chắc nội tại Body trần (nude base mesh) đạt chuẩn cơ thể phụ nữ thật ở cả Tầng Nông và Tầng Sâu, kể cả khi cởi bỏ hoàn toàn lớp vải Unitard (không dùng vải, shader hay ánh sáng để che lỗi hình học).",
+    "tier_1_shallow_proportion_and_silhouette": [
+      "Chuẩn số đo 165.0 cm / 92.0-58.0-94.0 cm (±0.2 cm), Inseam 79.0 cm, Hip W/D ~ 1.52-1.55, Femur > Tibia (Crural < 1.00).",
+      "Đường cong eo-hông-đùi liền mạch 1 cung, 2 chân thẳng trục song song, dáng đứng thả lỏng theo trọng lực tự nhiên như v005."
+    ],
+    "tier_2_deep_anatomical_realism": [
+      "Giữ/đạt đầy đủ giải phẫu xương-cơ-mô mềm thật dưới da: xương đòn, hõm ức, xương bả vai, rãnh sống lưng, bầu ngực và khối mông mềm tự nhiên, khớp gối/xương bánh chè, mắt cá, gân gót, bàn tay và bàn chân có khớp gân thật.",
+      "Đủ độ bền giải phẫu và JCM khớp động để mặc lâu dài 12 bộ nội y/đồ ngủ (G01-G12) và đổi các pose khó (ngồi, nâng tay, vặn mình) mà không gãy khớp hay lộ cảm giác tượng nhựa."
+    ],
+    "base_mesh_strategy": {
+      "direction": "HIGH_REALISM_SCULPTED_ANATOMY_BASE (Genesis 8.1/9 Starter free -> Blender 5.3)",
+      "non_destructive_rule": "Chỉ nắn số đo bằng biến dạng tần số thấp (RBF/Lattice/Morph) để bảo toàn 100% chi tiết xương-cơ; tuyệt đối không dùng Laplacian Smooth làm phẳng lưới.",
+      "legacy_mpfb2_role": "Giữ MPFB2 (v012) làm bản đối chiếu/dự phòng và dùng cho nhân vật phụ hoặc bài toán cần CC0."
+    },
+    "mandatory_verification_gate": "Luôn nghiệm thu bằng chế độ Body trần 5 góc (Clay + Da thật, không mặc Unitard) đạt chuẩn Nông + Sâu trước khi mặc Unitard hay thử trang phục."
+  },
+  "anatomy_and_topology_invariants": {
+    "neck_band_delta_m": {"target": "<= 0.000003", "observed_v005": 0.0, "status": "PASS", "tier": "ANATOMY_LOCK"},
+    "bilateral_bone_symmetry_m": {"target": "<= 0.0005", "observed_v005": 0.0, "status": "PASS", "tier": "ANATOMY_LOCK"},
+    "torso_lr_asymmetry_pct": {"target": "<= 1.0", "observed_v005": 0.0, "status": "PASS", "tier": "ANATOMY_LOCK"},
+    "quad_topology_blend_and_obj": {"target": "100% Quad, 0 tris/ngons/non-manifold/poles>=6, >=97% val4", "observed_v005": "100.0% Quad (13378 base body quads; 97.61% val4; 0 poles>=6)", "status": "PASS", "tier": "ANATOMY_LOCK"},
+    "medial_bust_arm_bleed": {"target": "<= 0.01", "observed_v005": 0.0, "status": "PASS", "tier": "ANATOMY_LOCK"},
+    "neutral_bvh_overlaps": {"target": 0, "observed_v005": 0, "status": "PASS", "tier": "ANATOMY_LOCK"},
+    "femur_gt_tibia_order": {"target": "Femur > Tibia (crural < 1.00)", "observed_v005": "Femur 43.36 > Tibia 40.13 cm (crural 0.926)", "status": "CXM_ORDER_VERIFIED", "tier": "ANATOMY_LOCK"}
+  },
+  "volume_separation_wp01": {
+    "full_mesh_volume_L": 46.75,
+    "body_lane_volume_z_lt_136_L": 42.61,
+    "head_lane_placeholder_volume_L": 4.14
+  },
+  "five_view_silhouette_iou_v005": {
+    "FRONT": {"full_iou": 0.5539, "body_lane_z_lt_136_iou": 0.5471},
+    "FRONT 3/4": {"full_iou": 0.5796, "body_lane_z_lt_136_iou": 0.5697},
+    "RIGHT": {"full_iou": 0.7537, "body_lane_z_lt_136_iou": 0.7686},
+    "BACK": {"full_iou": 0.5429, "body_lane_z_lt_136_iou": 0.5284},
+    "REAR 3/4": {"full_iou": 0.5726, "body_lane_z_lt_136_iou": 0.5630}
+  },
+  "companion_specs": {
+    "regional_anatomy_atlas": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_REGIONAL_ANATOMY_ATLAS_v004.json",
+    "target_geometry_atlas": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_TARGET_GEOMETRY_ATLAS_v004.json",
+    "identity_lock_registry": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_IDENTITY_LOCK_REGISTRY_v004.json",
+    "local_geometry_contract": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_LOCAL_GEOMETRY_CONTRACT_v004.json",
+    "measurement_protocol": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_MEASUREMENT_PROTOCOL_v003.json",
+    "tech_standard": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_TECH_STANDARD_v002.json",
+    "acceptance_standard": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_ACCEPTANCE_v002.json"
+  }
+}

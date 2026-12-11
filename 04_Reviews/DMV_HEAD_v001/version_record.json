@@ -1,0 +1,100 @@
+{
+  "version_and_source": {
+    "version": "DMV_HEAD_v001",
+    "source": "04_Working\\EXP-001\\DMV_GENESIS_BASE_RAW.blend",
+    "source_sha256": "1151f21f7424c8d254671b51786b3939e4da7e91f0b7bb04b107d432e9f7a3fb"
+  },
+  "references": {
+    "model": [
+      {
+        "id": "REF-06C",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_06_night_front_crop.png"
+      },
+      {
+        "id": "REF-06",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_06_night_front.jpg"
+      },
+      {
+        "id": "REF-01",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_01_corset.jpg"
+      },
+      {
+        "id": "REF-01C",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_01_corset_crop.png"
+      },
+      {
+        "id": "REF-02",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_02_night_front_soft.jpg"
+      },
+      {
+        "id": "REF-03",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_03_night_hair_cover.jpg"
+      },
+      {
+        "id": "REF-04",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_04_night_3q_right.jpg"
+      },
+      {
+        "id": "REF-05",
+        "path": "02_Masters/Models/DMV/references/01_original_references/DMV_face_origin_05_night_hand_hair.jpg"
+      },
+      {
+        "id": "REF-3V",
+        "path": "02_Masters/Models/DMV/references/03_reference_sheets/DMV_head_3views_camera.png"
+      }
+    ],
+    "garment": null,
+    "pose": "Head rig rest state; body-current-pose checked separately",
+    "scene": "Fixed gray clay studio; no hair or identity texture"
+  },
+  "requested_change": {
+    "scope": "Steps 1-4: Genesis interface, separate head file, neutral identity fitting, no-hair clay review",
+    "steps": [
+      {
+        "id": 1,
+        "task": "Measure and record actual Genesis Head/Body integration interface; no legacy v791 assumptions"
+      },
+      {
+        "id": 2,
+        "task": "Extract separate head-neck asset with eye/lash/mouth dependencies and required rig; create new Working file"
+      },
+      {
+        "id": 3,
+        "task": "Fit primary then secondary facial forms under reference hierarchy; label occluded geometry assumptions CXM"
+      },
+      {
+        "id": 4,
+        "task": "Render no-hair clay and source comparisons; run geometry/interface/fresh-reopen checks and independent QA"
+      }
+    ]
+  },
+  "scope_lock": {
+    "protected_integrity": "protected_integrity.json",
+    "immutable_inputs": [
+      "01_Raw/**",
+      "02_Masters/Models/DMV/references/**",
+      "04_Working/EXP-001/DMV_GENESIS_BASE_RAW.blend",
+      "04_Working/EXP-001/DMV_BODY_QUAD_v013.blend",
+      "06_Approved/**"
+    ],
+    "raw_directory": "No writes authorized or performed; full 01_Raw rehash not part of this head pilot"
+  },
+  "method": {
+    "tool": "Blender 5.3 CPU; deterministic Python geometry",
+    "provenance": "provenance.json",
+    "build_script": "04_Working\\EXP-001\\DMV_HEAD_v001_build.py",
+    "ml_on_daz_content": false
+  },
+  "visual_qa": {
+    "report": "qa_review.json",
+    "status": "FAIL",
+    "neutral_identity_approval": "PENDING_GON"
+  },
+  "decision": {
+    "reviewer": "Gon",
+    "status": "PENDING_GON_REVIEW_NOT_APPROVED",
+    "master_promotion": false,
+    "approved_purpose": null,
+    "prepared_local_date": "2026-12-11"
+  }
+}

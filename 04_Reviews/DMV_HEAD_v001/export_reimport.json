@@ -1,0 +1,135 @@
+{
+  "purpose": "Fresh import verification of private Head interchange files; not facial or posed acceptance",
+  "formats": {
+    "obj": {
+      "path": "04_Working\\EXP-001\\DMV_HEAD_v001.obj",
+      "exists": true,
+      "importer_generated_bone_widgets": [],
+      "imported_object_driver_count": 0,
+      "imported_shape_key_driver_count": 0,
+      "authoritative_Blender_driver_source": "DMV_HEAD_v001.blend; GLB does not preserve Blender driver/control logic",
+      "status": "PASS_IMPORT_DATA_ONLY",
+      "sha256": "5dccb6cfc1ecdfe34e7e6bf4694505511030e1085941709e602a1758a7546199",
+      "mesh_objects": 4,
+      "armature_objects": 0,
+      "meshes": [
+        {
+          "name": "DMV_HEAD_CORE",
+          "vertices": 5857,
+          "polygons": 5802,
+          "UV_layers": 1,
+          "shape_keys": 0,
+          "armature_modifiers": 0
+        },
+        {
+          "name": "Genesis_9_Eyelashes_Mesh",
+          "vertices": 2028,
+          "polygons": 858,
+          "UV_layers": 1,
+          "shape_keys": 0,
+          "armature_modifiers": 0
+        },
+        {
+          "name": "Genesis_9_Eyes_Mesh",
+          "vertices": 2120,
+          "polygons": 2112,
+          "UV_layers": 1,
+          "shape_keys": 0,
+          "armature_modifiers": 0
+        },
+        {
+          "name": "Genesis_9_Mouth_Mesh",
+          "vertices": 5079,
+          "polygons": 5000,
+          "UV_layers": 1,
+          "shape_keys": 0,
+          "armature_modifiers": 0
+        }
+      ],
+      "bounds_world_m": [
+        [
+          -0.09989800304174423,
+          -0.11721590161323547,
+          1.3197599649429321
+        ],
+        [
+          0.09989800304174423,
+          0.10999512672424316,
+          1.649999976158142
+        ]
+      ],
+      "missing_images": [],
+      "limitations": [
+        "OBJ is static geometry only; no morph or rig contract"
+      ]
+    },
+    "glb": {
+      "path": "04_Working\\EXP-001\\DMV_HEAD_v001.glb",
+      "exists": true,
+      "importer_generated_bone_widgets": [
+        "Icosphere",
+        "Icosphere.001",
+        "Icosphere.002",
+        "Icosphere.003"
+      ],
+      "GLB_asset_mesh_definitions": 4,
+      "imported_object_driver_count": 0,
+      "imported_shape_key_driver_count": 0,
+      "authoritative_Blender_driver_source": "DMV_HEAD_v001.blend; GLB does not preserve Blender driver/control logic",
+      "status": "PASS_IMPORT_DATA_ONLY",
+      "sha256": "ad05157e14ee4323fd28bb6dcbc1a43acb1e94afed411440dea3d3a03bf6061e",
+      "mesh_objects": 4,
+      "armature_objects": 4,
+      "meshes": [
+        {
+          "name": "DMV_HEAD_CORE",
+          "vertices": 6086,
+          "polygons": 11604,
+          "UV_layers": 1,
+          "shape_keys": 95,
+          "armature_modifiers": 1
+        },
+        {
+          "name": "Genesis 9 Eyelashes Mesh",
+          "vertices": 2028,
+          "polygons": 1716,
+          "UV_layers": 1,
+          "shape_keys": 0,
+          "armature_modifiers": 1
+        },
+        {
+          "name": "Genesis 9 Eyes Mesh",
+          "vertices": 2216,
+          "polygons": 4224,
+          "UV_layers": 1,
+          "shape_keys": 0,
+          "armature_modifiers": 1
+        },
+        {
+          "name": "Genesis 9 Mouth Mesh",
+          "vertices": 5976,
+          "polygons": 10000,
+          "UV_layers": 1,
+          "shape_keys": 0,
+          "armature_modifiers": 1
+        }
+      ],
+      "bounds_world_m": [
+        [
+          -0.09989812970161438,
+          -0.11721585690975189,
+          1.3197603225708008
+        ],
+        [
+          0.09989811480045319,
+          0.10999498516321182,
+          1.6500004529953003
+        ]
+      ],
+      "missing_images": [],
+      "limitations": [
+        "GLB rig/morph export is an unqualified dependency-preserving trial; no facial expression fidelity or cleaned rig acceptance"
+      ]
+    }
+  }
+}

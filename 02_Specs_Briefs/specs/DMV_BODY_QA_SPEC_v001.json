@@ -1,0 +1,49 @@
+{
+  "schema": "dmv_body_qa_spec_v1",
+  "status": "LOCKED_PROVISIONAL_BY_GON",
+  "updated_date_local": "2026-12-08",
+  "rule": "Ngưỡng QA khóa cứng sau khi Gon duyệt; tuyệt đối không thay đổi ngưỡng giữa các vòng để làm đẹp tỷ lệ PASS.",
+  "interface_v1_lock": {
+    "frozen_zone_z_m": [1.36, 1.39],
+    "max_frozen_world_delta_m": 1e-5,
+    "cloth_max_z_m_strict_lt": 1.36,
+    "canonical_baseline_untouched": ".runtime/facefit/native_assembly_v791/study.blend"
+  },
+  "standing_measurements_target_cm": {
+    "height": { "target": 165.0, "tol": 0.5 },
+    "bust": { "target": 92.0, "tol": 1.0 },
+    "waist": { "target": 58.0, "tol": 0.8 },
+    "hip": { "target": 94.0, "tol": 1.0 },
+    "wrist": { "target": 13.2, "tol": 0.6 }
+  },
+  "deformation_gate_NT_B2": {
+    "fixed_test_poses": [
+      "full_sexy_P001",
+      "full_sexy_P011",
+      "full_sexy_P014",
+      "full_sexy_P016",
+      "full_sexy_P018",
+      "full_sexy_P031",
+      "full_sexy_P070",
+      "full_sexy_P075"
+    ],
+    "mandatory_closeup_zones": [
+      "hip_pelvis_fold",
+      "armpit_shoulder_bust",
+      "knee_flexion",
+      "crotch_inner_thigh",
+      "sleeve_and_ankle_hems"
+    ],
+    "numeric_gates_surface_only_no_solidify": {
+      "finite_vertices": true,
+      "mean_edge_stretch_lt": 1.12,
+      "p95_edge_stretch_lt": 1.38,
+      "skin_cloth_visible_poke_through": 0,
+      "modifier_vertex_mismatch_warnings": 0
+    },
+    "visual_evidence_required": [
+      "4x_to_6x_closeup_crops_per_defect_zone",
+      "before_after_pixel_diff_strip_1to1"
+    ]
+  }
+}

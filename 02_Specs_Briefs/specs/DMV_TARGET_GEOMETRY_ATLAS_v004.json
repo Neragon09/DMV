@@ -1,0 +1,97 @@
+{
+  "atlas_id": "DMV_TARGET_GEOMETRY_ATLAS",
+  "version": "v004",
+  "created_local": "2026-12-09",
+  "governance_rule": "Strictly separates TARGET GEOMETRY (derived from locked T1 profile, T2 visual references with explicit 2D uncertainty, and Gon approvals) from OBSERVED GEOMETRY (v002/v003 meshes). Unapproved 3D meshes are NEVER used as Ground Truth.",
+  "target_dimensions_and_uncertainty": [
+    {
+      "target_id": "TGT-01_HEIGHT",
+      "metric": "height_final_cm",
+      "target_value": 165.0,
+      "tolerance_cm": 0.20,
+      "uncertainty_2d_sigma_cm": 0.0,
+      "source_basis": "DMV_profile_v002.json (T1 LOCKED)",
+      "status": "LOCKED_DESIGN_TARGET"
+    },
+    {
+      "target_id": "TGT-02_BUST",
+      "metric": "bust_circumference_cm",
+      "target_value": 92.0,
+      "tolerance_cm": 0.50,
+      "uncertainty_2d_sigma_cm": 0.0,
+      "source_basis": "DMV_profile_v002.json (T1 LOCKED)",
+      "status": "LOCKED_DESIGN_TARGET"
+    },
+    {
+      "target_id": "TGT-03_WAIST",
+      "metric": "waist_circumference_cm",
+      "target_value": 58.0,
+      "tolerance_cm": 0.50,
+      "uncertainty_2d_sigma_cm": 0.0,
+      "source_basis": "DMV_profile_v002.json (T1 LOCKED)",
+      "status": "LOCKED_DESIGN_TARGET"
+    },
+    {
+      "target_id": "TGT-04_HIP",
+      "metric": "hip_circumference_cm",
+      "target_value": 94.0,
+      "tolerance_cm": 0.50,
+      "uncertainty_2d_sigma_cm": 0.0,
+      "source_basis": "DMV_profile_v002.json (T1 LOCKED)",
+      "status": "LOCKED_DESIGN_TARGET"
+    },
+    {
+      "target_id": "TGT-05_UNDERBUST_IMF",
+      "metric": "underbust_imf_cm",
+      "target_value": 74.5,
+      "provisional_range_cm": [73.0, 77.0],
+      "uncertainty_2d_sigma_cm": 1.5,
+      "source_basis": "Gon provisional approval 2026-12-08 (CXM-01)",
+      "status": "CXM_PROVISIONAL_TARGET"
+    },
+    {
+      "target_id": "TGT-06_SHOULDER_BIDELTOID",
+      "metric": "shoulder_width_cm",
+      "target_value": 37.5,
+      "provisional_range_cm": [35.0, 38.5],
+      "uncertainty_2d_sigma_cm": 1.2,
+      "source_basis": "DMV_body_turnaround_5views_v005.png (2D perspective/sleeve uncertainty +/-1.2 cm)",
+      "status": "CXM_VISUAL_TARGET"
+    },
+    {
+      "target_id": "TGT-07_INSEAM",
+      "metric": "inseam_crotch_z_cm",
+      "target_value": 76.0,
+      "provisional_range_cm": [74.5, 79.0],
+      "uncertainty_2d_sigma_cm": 1.8,
+      "source_basis": "v005 visual proportion reconciled vs AI sheet (CONF-03)",
+      "status": "CXM_VISUAL_TARGET"
+    },
+    {
+      "target_id": "TGT-08_KNEE_Z_AND_CRURAL",
+      "metric": "knee_z_cm & crural_index",
+      "target_value": {"knee_z_cm": 47.5, "crural_index": 0.90},
+      "provisional_range": {"knee_z_cm": [46.5, 49.5], "crural_index": [0.85, 0.94]},
+      "uncertainty_2d_sigma_cm": 1.5,
+      "source_basis": "WP-02 anatomical correction preserving DMV long-leg v005 proportion (femur > tibia strictly)",
+      "status": "CXM_ANATOMICAL_TARGET"
+    },
+    {
+      "target_id": "TGT-09_CROSS_SECTION_WD_BANDS",
+      "metric": "torso_cross_section_width_depth_cm",
+      "target_value": {
+        "bust_z119": {"width_cm": [27.5, 30.5], "depth_cm": [24.0, 26.5], "uncertainty_note": "High 2D uncertainty (+/-2.0 cm) due to hair/sleeve occlusion in v005"},
+        "waist_z106": {"width_cm": [20.5, 22.0], "depth_cm": [14.0, 16.5], "uncertainty_note": "Low 2D uncertainty (+/-0.8 cm), unobstructed in v005"},
+        "hip_z88": {"width_cm": [33.5, 36.0], "depth_cm": [20.0, 23.0], "uncertainty_note": "Moderate 2D uncertainty (+/-1.0 cm)"}
+      },
+      "source_basis": "v005 FRONT & RIGHT reconciled with locked 92-58-94 girths",
+      "status": "CXM_VISUAL_TARGET"
+    }
+  ],
+  "uncertainty_zones_unverifiable_from_2d": [
+    {"zone": "Bust AP depth & lateral breast root", "uncertainty_cm": "+/- 2.0 cm", "cause": "Hanging hair on back & arms in v005 RIGHT/FRONT views (CONF-01/02)"},
+    {"zone": "Inframammary fold exact Z & bra cup volume", "uncertainty_cm": "+/- 1.5 cm", "cause": "Unitard compression & shadow in 2D photos (CXM-01)"},
+    {"zone": "Pelvic anterior tilt & lumbar lordosis exact angle", "uncertainty_deg": "+/- 4.0 deg", "cause": "Soft tissue/glute curvature masks bony sacrum in 2D profile"},
+    {"zone": "Inner-thigh gap & crotch exact Z", "uncertainty_cm": "+/- 1.8 cm", "cause": "Unitard fabric bridging & stance variation"}
+  ]
+}

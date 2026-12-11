@@ -1,0 +1,50 @@
+{
+  "status": "PASS_FILE_DATA_REOPEN_ONLY",
+  "blend_sha256": "3983fae258d34fee62eeabbc211967595957093254c63a05f42d43d532aaede7",
+  "source_sha256": "1151f21f7424c8d254671b51786b3939e4da7e91f0b7bb04b107d432e9f7a3fb",
+  "source_unchanged": true,
+  "head_vertices": 5857,
+  "head_polygons": 5802,
+  "shape_keys": 95,
+  "topology_unchanged": true,
+  "boundary_reopen_max_difference_m": 0.0,
+  "objects": [
+    "DMV_Head_ReviewCamera",
+    "Key",
+    "Fill",
+    "Rim",
+    "DMV_HEAD_CORE",
+    "Amala for Genesis 9",
+    "Genesis 9 Eyes Mesh",
+    "Genesis 9 Eyes",
+    "Genesis 9 Mouth Mesh",
+    "Genesis 9 Mouth",
+    "Genesis 9 Eyelashes Mesh",
+    "Genesis 9 Eyelashes"
+  ],
+  "mesh_datablocks": [
+    {
+      "name": "DMV_HEAD_CORE_GenesisMapped",
+      "vertices": 5857,
+      "users": 1
+    },
+    {
+      "name": "Genesis9Eyelashes",
+      "vertices": 2028,
+      "users": 1
+    },
+    {
+      "name": "Genesis9Eyes",
+      "vertices": 2120,
+      "users": 1
+    },
+    {
+      "name": "Genesis9Mouth",
+      "vertices": 5079,
+      "users": 1
+    }
+  ],
+  "no_full_body_mesh": true,
+  "missing_images": [],
+  "NT04": "NOT_TESTED_HAIR_AND_EXPRESSIONS_NOT_QUALIFIED"
+}

@@ -1,0 +1,130 @@
+{
+  "spec_id": "DMV_BODY_TECH_STANDARD",
+  "version": "v002",
+  "spec_type": "3D Technical Implementation Standard (Body Lane)",
+  "created_local": "2026-12-09",
+  "scope": "BODY_LANE_ONLY (Z < 1.36 m). Strictly separated from anatomical definitions (DMV_BODY_DNA_v002.json) and pass/fail gates (DMV_BODY_ACCEPTANCE_v002.json).",
+  "companion_documents": {
+    "body_dna_json": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_DNA_v002.json",
+    "acceptance_standard_json": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_BODY_ACCEPTANCE_v002.json",
+    "collaboration_contract": "P1_DMV_Model/02_Specs_Briefs/specs/DMV_COLLABORATION.json",
+    "automated_qa_script": "P1_DMV_Model/02_Specs_Briefs/tools/dmv_legacy_tools/audit_dmv_body_dna_v002.py"
+  },
+  "runtime_environment": {
+    "blender_executable": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+    "blender_version_required": "5.3.x",
+    "cli_flags_standard": ["--background", "--factory-startup", "-t", "4"],
+    "forbidden_versions": ["Blender 4.5 portable"],
+    "coordinate_system": {
+      "units": "METRIC (1 BU = 1.0 m)",
+      "up_axis": "+Z",
+      "front_axis": "-Y",
+      "right_axis": "-X (subject right) / +X (subject left)",
+      "floor_plane_z_m": 0.0,
+      "symmetry_plane_x_m": 0.0
+    }
+  },
+  "base_mesh_and_topology_contract": {
+    "canonical_generator": "MPFB2 v2.0.18 (MakeHuman Plugin for Blender 2)",
+    "generator_baseline_phenotype": {
+      "gender": "0.0 (female)",
+      "age": "0.50 (~25yo young adult; NEVER 0.22 which produces child proportions)",
+      "race_asian": "1.0",
+      "rig_preset": "game_engine (53 deform bones)"
+    },
+    "topology_rules": {
+      "polygon_type": "100% pure quads (0 triangles, 0 n-gons) on both Body and calibration Unitard base & evaluated meshes",
+      "manifold_integrity": "0 non-manifold edges, 0 non-manifold vertices, 0 loose vertices, 0 duplicate faces",
+      "pole_governance": {
+        "valence_4_ratio_min_pct": 97.0,
+        "valence_6_or_higher_poles_max": 0,
+        "e_poles_and_n_poles_placement": "Valence-3 and valence-5 redirection poles permitted ONLY in low-deformation transition zones; forbidden directly on breast apex, inframammary crease, or primary joint fold lines"
+      },
+      "edge_flow_requirements": {
+        "shoulder_deltoid": "Concentric loops wrapping clavicular-deltoid-axilla transition",
+        "bust_and_imf": "Radial/concentric breast loops anchored cleanly to horizontal thoracic rings along inframammary fold",
+        "waist_and_pelvis": "Evenly spaced horizontal circumferential loops across ribcage, waist, iliac crest, and hip",
+        "elbow_and_knee": "Minimum 3 parallel joint-hinge loops at elbow and knee creases to prevent volume collapse",
+        "gluteal_and_crotch": "Continuous under-gluteal and inguinal loop flow without starburst poles"
+      },
+      "subdivision_strategy": {
+        "base_mesh_quads_reference": {
+          "body_base_quads": 13378,
+          "unitard_base_quads": 2872
+        },
+        "render_subdivision": "Catmull-Clark Subdivision modifier (levels=1 viewport, render_levels=1 or 2) stacked AFTER Armature and CorrectiveSmooth"
+      }
+    },
+    "scaling_and_transform_rule": "When adjusting global height, scale ONLY the root Armature object (never both rig and parented mesh simultaneously, which causes double-scaling); apply Scale transforms cleanly and normalize floor to Z=0.000 m."
+  },
+  "split_lane_neck_interface": {
+    "interface_id": "quad_v1",
+    "body_lane_ownership": "Z < 1.360 m",
+    "head_lane_ownership": "Z > 1.390 m (external ChatGPT/GitHub collaborator)",
+    "frozen_neck_band_z_m": [1.360, 1.390],
+    "max_allowed_boundary_delta_m": 0.000003,
+    "enforcement_rule": "All Body Lane sculpting, proportion fitting, lattice/proportional edits, and smoothing MUST mask out vertices with Z >= 1.360 m (weight = 0.0) so neck seam geometry remains bit-exact within 3 um."
+  },
+  "rigging_and_skinning_standard": {
+    "armature_object_name": "DMV_Rig (or MPFB2 game_engine rig)",
+    "bone_count_required": 53,
+    "rest_pose": "Relaxed anatomical A-pose / natural standing arms-down reference pose with palms facing medially",
+    "bilateral_bone_symmetry_max_delta_m": 0.0005,
+    "skinning_rules": {
+      "weight_normalization": "All vertex weights normalized (sum = 1.0, max 4 bone influences per vertex for game/DCC portability)",
+      "medial_bust_arm_bleed_max": 0.01,
+      "medial_bust_zone_definition": "Body vertices in Z in [1.10, 1.28] m, Y < -0.02 m, |X| < 0.13 m must have combined upperarm_l + upperarm_r weight <= 0.01 to prevent breast tearing when arms raise",
+      "breast_and_torso_binding": "Medial/lateral bust bound cleanly to spine_02 / spine_03 (and optional dedicated breast helper bones if added in future revision); zero accidental clavicle/upperarm pull across sternum"
+    },
+    "modifier_stack_order": [
+      "1. Armature (preserve_volume=True)",
+      "2. CorrectiveSmooth (smooth_type='LENGTH_WEIGHTED', factor=0.5, iterations=4-6, rest_source='ORCO')",
+      "3. Subdivision Surface (Catmull-Clark, level=1)"
+    ]
+  },
+  "calibration_garment_standard": {
+    "garment_id": "DMV_UNITARD_GRAY_CALIBRATION_v002",
+    "reference_sheet": "P1_DMV_Model/01_References/03_reference_sheets/DMV_unitard_gray_ghost_mannequin.jpg",
+    "construction_method": {
+      "topology_inheritance": "Extracted directly from Body quad topology (100% quad, matching edge flow) across torso, short upper-arm sleeves (per Gon confirmation 2026-12-09 matching ghost mannequin ref), and full-length legs to ankle",
+      "forbidden_method": "DO NOT use Shrinkwrap OUTSIDE_SURFACE across inner-thigh gap (causes cross-leg snapping and self-intersection)",
+      "approved_offset_method": "Vertex-normal Displace (uniform thin clearance ~1.2-2.0 mm, tapered cleanly at neckline/wrists/ankles) + Solidify (thickness ~0.6-1.0 mm, offset=+1.0) sharing IDENTICAL Armature weights and CorrectiveSmooth stack as Body",
+      "inner_thigh_clearance_fix_rule": "At narrow medial thigh crease (|X| < 0.035 m, Z in [0.60, 0.76] m), cap outward normal displacement to prevent left/right thigh fabric self-contact; verify with M5_BVH_CLEARANCE."
+    },
+    "material_and_shader": {
+      "render_engine": "Cycles",
+      "color_management": "AgX (Base Contrast)",
+      "fabric_type": "Lightweight Matte 4-Way Stretch Knit (Nylon/Spandex calibration look)",
+      "base_color_srgb_hex": "#7E8287 (neutral medium heather gray, CXM tunable within #70747A - #8C9096)",
+      "roughness": "0.78 - 0.85 (strictly matte, low specular highlight)",
+      "sheen_weight": "0.15 - 0.25 (subtle micro-fiber grazing rim)",
+      "specular_ior_level": "0.25 - 0.35"
+    }
+  },
+  "studio_lighting_and_camera_standard": {
+    "render_engine": "CYCLES (CPU, denoiser=OPENIMAGEDENOISE)",
+    "color_space": "AgX",
+    "backdrop": "Neutral matte studio gray (#808080 - #999999) with seamless cyclorama curve",
+    "lighting_rig": "Soft 3-point neutral studio (Key 45 deg softbox 5600K, Fill opposite softbox 5600K at 45-55% intensity, Rim/Hair separation light from rear-top) calibrated to reveal bust/waist/hip volume without harsh specular clipping",
+    "canonical_cameras": {
+      "five_views": ["FRONT (0 deg)", "FRONT_3Q (+35 deg)", "RIGHT (+90 deg)", "BACK (180 deg)", "REAR_3Q (+145 deg)"],
+      "focal_length_mm": "85 mm (low perspective distortion for anatomical evaluation)",
+      "closeup_cameras": ["Bust/Underbust/Waist 3/4", "Shoulder/Axilla/Arm", "Pelvis/Hip/Inseam", "Hands & Feet"]
+    }
+  },
+  "export_and_provenance_contract": {
+    "master_source_format": ".blend (Blender 5.3, packed external textures if any, zero .blend1 backups)",
+    "quad_exchange_format": ".obj + .mtl (preserves 100% quad faces for external DCC/ZBrush/Marvelous/Head-Lane merge)",
+    "realtime_preview_format": ".glb (glTF 2.0 — NOTE: glTF specification triangulates polygons on export; quad compliance is NEVER judged on .glb, only on .blend and .obj)",
+    "clean_workspace_rule": "Zero .blend1, temp, or debug renders left inside P<N>_<Project>/03_Working/ or 02_Masters/; all intermediate QA strips go to session Scratch.",
+    "provenance_7_fields_required": [
+      "version_id",
+      "timestamp_local",
+      "author_agent",
+      "source_inputs_and_sha256",
+      "tool_and_runtime_version",
+      "key_parameters_and_changes",
+      "qa_verdict_and_approval_status"
+    ]
+  }
+}

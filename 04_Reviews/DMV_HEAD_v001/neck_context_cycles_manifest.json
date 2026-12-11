@@ -1,0 +1,102 @@
+{
+  "engine": "CYCLES",
+  "device": "CPU",
+  "resolution": [
+    720,
+    960
+  ],
+  "samples": 32,
+  "denoising": true,
+  "adaptive_sampling": true,
+  "adaptive_threshold": 0.025,
+  "threads": 4,
+  "purpose": "Physical-light static source-ID welded Head/Body context only; not posed rig or full Body acceptance",
+  "head_blend_sha256": "3983fae258d34fee62eeabbc211967595957093254c63a05f42d43d532aaede7",
+  "body_snapshot": ".runtime\\dmv_head_v001\\body_context_36a6fabf2f08.blend",
+  "body_sha256": "36a6fabf2f0871e88c9e63a55e912ddfa78da520761f96a1dd5a0918ed69c089",
+  "pose": "Both Head and Body armatures REST; non-Basis keys zero/drivers muted only in temporary context scene",
+  "color_management": {
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0
+  },
+  "lights": {
+    "Key": {
+      "energy_W": 6.0,
+      "size_m": 0.6499999761581421,
+      "location": [
+        -0.41999998688697815,
+        -0.6499999761581421,
+        1.9600000381469727
+      ]
+    },
+    "Fill": {
+      "energy_W": 1.5,
+      "size_m": 0.550000011920929,
+      "location": [
+        0.47999998927116394,
+        -0.44999998807907104,
+        1.649999976158142
+      ]
+    },
+    "Rim": {
+      "energy_W": 5.0,
+      "size_m": 0.47999998927116394,
+      "location": [
+        0.2800000011920929,
+        0.3799999952316284,
+        1.8600000143051147
+      ]
+    }
+  },
+  "world_strength": 0.1,
+  "subdivision": {
+    "method": "One common Catmull-Clark modifier after source-ID static assembly",
+    "levels": 1,
+    "render_levels": 1
+  },
+  "source_vertex_ID_neck_weld_count": 60,
+  "preweld_neutral_seam_max_m": 1.194999734487045e-07,
+  "static_visual_observation": "Physical-light Cycles context does not show the hard dark Workbench collar patch. This supports the static assembly only.",
+  "limits": [
+    "No posed rig or corrective compatibility qualification",
+    "Separate independently subdivided surfaces were not physically qualified",
+    "No Head Master or identity acceptance",
+    "Workbench diagnostics are recorded separately in body_context_manifest.json"
+  ],
+  "views": [
+    {
+      "label": "neck_context_cycles_3q",
+      "file": "05_Reviews\\EXP-001\\DMV_HEAD_v001\\DMV_HEAD_v001_neck_context_cycles_3q.png",
+      "camera_world": [
+        [
+          0.8320502638816833,
+          4.1028513919627585e-08,
+          0.5547002553939819,
+          0.800000011920929
+        ],
+        [
+          0.5547002553939819,
+          -2.5182208318597077e-08,
+          -0.8320502638816833,
+          -1.2000000476837158
+        ],
+        [
+          -2.016920674918765e-08,
+          1.0,
+          -4.371138828673793e-08,
+          1.3899999856948853
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ortho_scale_m": 0.56,
+      "sha256": "bcb4ea0742848eb8497e48d6fb2cccc2a1f127621af0d81f164bb1e2668fc0d4"
+    }
+  ]
+}
